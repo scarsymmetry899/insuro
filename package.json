@@ -1,0 +1,34 @@
+{
+  "name": "insuro",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.139",
+    "@supabase/supabase-js": "^2.120.0",
+    "ai": "^7.1.5",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.91.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

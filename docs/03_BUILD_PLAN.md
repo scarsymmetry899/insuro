@@ -9,13 +9,13 @@ Global acceptance for every phase: `npm run build` and `npm run lint` pass; type
 ---
 
 ## Phase 0 · Scaffold and design system  [P0]
-- [ ] `npx create-next-app@latest` (App Router, TypeScript, Tailwind, ESLint, `src/` dir optional). Add Framer Motion, `zod`, `ai` (Vercel AI SDK) + provider package, `@supabase/supabase-js`.
-- [ ] Fonts via `next/font/google`: Manrope, Noto Sans Devanagari, Noto Sans Telugu.
-- [ ] Tailwind tokens + globals from [02_DESIGN_SYSTEM.md](02_DESIGN_SYSTEM.md) (colours, glass cards, chips, buttons, rings).
-- [ ] Base components: `PhoneShell` (desktop phone frame), `ScreenHeader`, `GlassCard`, `HeroCard`, `Chip` (ben/red/fine/amb/soft), `Button` (pri/aqua/sec), `ScoreRing`, `Segmented`, `TabBar` with centre voice button, `SimulatedBadge`, `SampleBadge`, `Logo`.
-- [ ] Routes stubbed for all 16 screens (see route map in 02 §7) with static sample data, so the UI can be compared to the mockups early.
-- [ ] PWA manifest + icons; copy `design/assets/3d/*.png` to `public/3d/`.
-- [ ] `.env.example` → `.env.local` (never commit values). Add a `DEMO_MODE` flag.
+- [x] `npx create-next-app@latest` (App Router, TypeScript, Tailwind, ESLint, `src/` dir optional). Add Framer Motion, `zod`, `ai` (Vercel AI SDK) + provider package, `@supabase/supabase-js`.
+- [x] Fonts via `next/font/google`: Manrope, Noto Sans Devanagari, Noto Sans Telugu.
+- [x] Tailwind tokens + globals from [02_DESIGN_SYSTEM.md](02_DESIGN_SYSTEM.md) (colours, glass cards, chips, buttons, rings).
+- [x] Base components: `PhoneShell` (desktop phone frame), `ScreenHeader`, `GlassCard`, `HeroCard`, `Chip` (ben/red/fine/amb/soft), `Button` (pri/aqua/sec), `ScoreRing`, `Segmented`, `TabBar` with centre voice button, `SimulatedBadge`, `SampleBadge`, `Logo`.
+- [x] Routes stubbed for all 16 screens (see route map in 02 §7) with static sample data, so the UI can be compared to the mockups early.
+- [x] PWA manifest + icons; copy `design/assets/3d/*.png` to `public/3d/`.
+- [x] `.env.example` → `.env.local` (never commit values). Add a `DEMO_MODE` flag.
 - [ ] Push to GitHub and connect Vercel early so every phase is deployed.
 - **Acceptance:** all 16 routes render the static design close to the mockups; deployed preview URL works on a phone.
 
