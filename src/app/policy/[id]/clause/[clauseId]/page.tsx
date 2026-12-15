@@ -10,7 +10,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { DisclaimerNote } from "@/components/ui/Badges";
-import { DEMO_POLICIES } from "@/lib/demo/seedData";
+import { findPolicySync } from "@/lib/demo/policyLookup";
 
 export default function ClauseDetailPage({
   params,
@@ -18,7 +18,7 @@ export default function ClauseDetailPage({
   params: Promise<{ id: string; clauseId: string }>;
 }) {
   const { id, clauseId } = use(params);
-  const policy = DEMO_POLICIES.find((p) => p.id === id) ?? DEMO_POLICIES[0];
+  const policy = findPolicySync(id);
   const clause =
     policy.clauses.find((c) => c.id === clauseId) ?? policy.clauses[0];
 

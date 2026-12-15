@@ -1,8 +1,8 @@
 "use client";
 
-import React, { use, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, ShieldAlert } from "lucide-react";
+import { ChevronRight, ShieldAlert, HelpCircle } from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { HeroCard, GlassCard } from "@/components/ui/GlassCard";
@@ -11,7 +11,8 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { DisclaimerNote } from "@/components/ui/Badges";
-import { DEMO_POLICIES } from "@/lib/demo/seedData";
+import type { DemoPolicy } from "@/lib/demo/seedData";
+import { findPolicySync } from "@/lib/demo/policyLookup";
 import { formatLakhs } from "@/lib/format";
 
 export default function PolicyXrayPage({
@@ -20,8 +21,20 @@ export default function PolicyXrayPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const policy = DEMO_POLICIES.find((p) => p.id === id) ?? DEMO_POLICIES[0];
+  const [policy, setPolicy] = useState<DemoPolicy>(() => findPolicySync(id));
   const [tab, setTab] = useState<"red_flag" | "benefit" | "fine_print">("red_flag");
+  const [showHowScore, setShowHowScore] = useState(false);
+
+  useEffect(() => {
+    setPolicy(findPolicySync(id));
+    fetch("/api/policies")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const found = (data?.policies as DemoPolicy[] | undefined)?.find((p) => p.id === id);
+        if (found) setPolicy(found);
+      })
+      .catch(() => {});
+  }, [id]);
 
   const clauses = policy.clauses.filter((c) => c.type === tab);
 
@@ -45,9 +58,18 @@ export default function PolicyXrayPage({
         <div className="flex items-center gap-4">
           <ScoreRing score={policy.insuro_score} size={76} strokeWidth={7} dark />
           <div className="min-w-0 flex-1">
-            <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-aqua-light">
-              Insuro verdict
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-aqua-light">
+                Insuro verdict
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowHowScore((v) => !v)}
+                className="inline-flex items-center gap-1 text-[10.5px] font-bold text-white/70 hover:text-white cursor-pointer"
+              >
+                <HelpCircle size={12} /> How score works
+              </button>
+            </div>
             <h2 className="text-[19px] font-extrabold text-white leading-tight mt-0.5">
               {policy.verdict}
             </h2>
@@ -56,6 +78,16 @@ export default function PolicyXrayPage({
             </p>
           </div>
         </div>
+
+        {showHowScore ? (
+          <div className="mt-3 pt-3 border-t border-white/15 text-[11.5px] text-white/80 space-y-1">
+            <p className="font-bold text-aqua-light">Insuro Score (0–100) weighs 4 factors:</p>
+            <p>1. Coverage breadth (benefits &amp; restoration)</p>
+            <p>2. Red-flag weight (room caps, co-pay, sub-limits)</p>
+            <p>3. Value for money (real payout vs premium)</p>
+            <p>4. Claim ease (intimation &amp; day-care clarity)</p>
+          </div>
+        ) : null}
       </HeroCard>
 
       {/* Tabs */}
@@ -73,11 +105,17 @@ export default function PolicyXrayPage({
       {/* Clauses list */}
       <div className="space-y-2.5 mb-4">
         {clauses.length === 0 ? (
-          <GlassCard className="text-center py-6">
-            <ShieldAlert size={22} className="mx-auto text-muted mb-2" />
+          <GlassCard className="text-center py-6 space-y-2">
+            <ShieldAlert size={22} className="mx-auto text-muted" />
             <p className="text-[13px] font-bold text-ink-2">
-              Run full ingestion to populate all clauses for this policy.
+              Summary counts loaded from library manifest.
             </p>
+            <Link
+              href="/library/ingest"
+              className="inline-block text-[12px] font-extrabold text-indigo-600 hover:underline"
+            >
+              Upload PDF to inspect every clause →
+            </Link>
           </GlassCard>
         ) : (
           clauses.map((clause) => (
@@ -91,7 +129,13 @@ export default function PolicyXrayPage({
                   <div className="flex items-center gap-1.5 flex-wrap mb-1">
                     {clause.type === "red_flag" ? (
                       <Chip
-                        variant={clause.severity === "medium" ? "amb" : clause.severity === "low" ? "fine" : "red"}
+                        variant={
+                          clause.severity === "medium"
+                            ? "amb"
+                            : clause.severity === "low"
+                              ? "fine"
+                              : "red"
+                        }
                         sm
                         icon
                       >

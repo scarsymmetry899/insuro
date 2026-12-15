@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { PhoneShell } from "@/components/ui/PhoneShell";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -9,11 +10,27 @@ import { ScoreRing } from "@/components/ui/ScoreRing";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { SampleBadge, DisclaimerNote } from "@/components/ui/Badges";
-import { DEMO_POLICIES } from "@/lib/demo/seedData";
+import { ALL_SEED_POLICIES } from "@/lib/demo/catalog";
+import { computeRealCoverValue } from "@/lib/cover-value/engine";
 import { formatINR } from "@/lib/format";
 
-export default function ComparePage() {
-  const policies = [DEMO_POLICIES[1], DEMO_POLICIES[0], DEMO_POLICIES[2]];
+function CompareInner() {
+  const searchParams = useSearchParams();
+  const idsParam = searchParams.get("ids") || "optima-secure-5l,family-floater-care,arogya-plus-5l";
+  const ids = idsParam.split(",").filter(Boolean).slice(0, 3);
+
+  const selected = ids
+    .map((id) => ALL_SEED_POLICIES.find((p) => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  const policies = selected.length >= 2 ? selected : [ALL_SEED_POLICIES[1], ALL_SEED_POLICIES[0], ALL_SEED_POLICIES[2]];
+
+  const ranked = [...policies]
+    .map((p) => ({
+      policy: p,
+      value: computeRealCoverValue(p, "knee", 420000, 8000, 35),
+    }))
+    .sort((a, b) => b.value.effectivePayout - a.value.effectivePayout);
 
   return (
     <PhoneShell
@@ -26,16 +43,14 @@ export default function ComparePage() {
     >
       <ScreenHeader
         title="Compare on Real Value"
-        subtitle="₹5L Family Floater · Knee surgery"
+        subtitle="₹5L Family Floater · ₹4.2L Knee surgery"
         backHref="/library"
         right={<SampleBadge />}
       />
 
       <div className="space-y-3 mb-4">
-        {policies.map((p, idx) => {
+        {ranked.map(({ policy: p, value }, idx) => {
           const isBest = idx === 0;
-          const payout = p.id === "optima-secure-5l" ? 420000 : p.id === "family-floater-care" ? 261500 : 198000;
-
           return (
             <GlassCard
               key={p.id}
@@ -64,7 +79,7 @@ export default function ComparePage() {
                 <div>
                   <p className="text-[10.5px] font-bold text-muted">₹4.2L Payout</p>
                   <p className="num text-[14px] font-extrabold text-ink">
-                    {formatINR(payout)}
+                    {formatINR(value.effectivePayout)}
                   </p>
                 </div>
                 <div>
@@ -82,11 +97,7 @@ export default function ComparePage() {
               </div>
 
               <p className="text-[12px] text-ink-2 bg-paper rounded-xl px-3 py-2">
-                {p.id === "optima-secure-5l"
-                  ? "No room-rent cap & consumables covered — pays ₹1.58L more on a ₹4.2L surgery."
-                  : p.id === "family-floater-care"
-                    ? "Good day-care & restore, but 1% room cap cuts payouts in private rooms."
-                    : "Lowest premium, but 1% room cap + 20% co-pay heavily cuts payouts."}
+                {p.verdict}
               </p>
             </GlassCard>
           );
@@ -95,5 +106,13 @@ export default function ComparePage() {
 
       <DisclaimerNote />
     </PhoneShell>
+  );
+}
+
+export default function ComparePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-navy-950" />}>
+      <CompareInner />
+    </Suspense>
   );
 }

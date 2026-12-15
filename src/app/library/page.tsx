@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Search, Plus, GitCompare } from "lucide-react";
+import { Search, Plus, GitCompare, ExternalLink } from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Chip } from "@/components/ui/Chip";
 import { ScoreRing } from "@/components/ui/ScoreRing";
 import { HonestyBanner } from "@/components/ui/Badges";
-import { DEMO_POLICIES } from "@/lib/demo/seedData";
+import { ALL_SEED_POLICIES } from "@/lib/demo/catalog";
+import type { DemoPolicy } from "@/lib/demo/seedData";
 import { formatLakhs } from "@/lib/format";
 
 const CATEGORIES = [
@@ -18,18 +19,33 @@ const CATEGORIES = [
   { id: "motor", label: "Motor" },
   { id: "life", label: "Life" },
   { id: "travel", label: "Travel" },
+  { id: "accident", label: "Accident" },
+  { id: "home", label: "Home" },
+  { id: "shop", label: "Shop" },
+  { id: "cyber", label: "Cyber" },
 ] as const;
 
 export default function PolicyLibraryPage() {
+  const [policies, setPolicies] = useState<DemoPolicy[]>(ALL_SEED_POLICIES);
   const [cat, setCat] = useState<string>("all");
   const [query, setQuery] = useState("");
 
-  const filtered = DEMO_POLICIES.filter((p) => {
+  useEffect(() => {
+    fetch("/api/policies")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.policies?.length) setPolicies(data.policies);
+      })
+      .catch(() => {});
+  }, []);
+
+  const filtered = policies.filter((p) => {
     const matchCat = cat === "all" || p.category === cat;
     const matchQ =
       !query.trim() ||
       p.display_name.toLowerCase().includes(query.toLowerCase()) ||
-      p.insurer.toLowerCase().includes(query.toLowerCase());
+      p.insurer.toLowerCase().includes(query.toLowerCase()) ||
+      p.uin.toLowerCase().includes(query.toLowerCase());
     return matchCat && matchQ;
   });
 
@@ -38,7 +54,7 @@ export default function PolicyLibraryPage() {
       <ScreenHeader
         dark
         title="Policy Library"
-        subtitle={`${DEMO_POLICIES.length} wordings decoded`}
+        subtitle={`${policies.length} wordings decoded`}
         backHref="/"
         right={
           <Link
@@ -60,7 +76,7 @@ export default function PolicyLibraryPage() {
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search policy or insurer..."
+          placeholder="Search policy, insurer, or UIN..."
           className="w-full h-11 rounded-2xl bg-white/[0.08] border border-white/15 pl-10 pr-4 text-[13.5px] text-white placeholder:text-white/45 focus:outline-none focus:border-aqua"
         />
       </div>
@@ -111,8 +127,9 @@ export default function PolicyLibraryPage() {
                       {formatLakhs(policy.default_sum_insured)}
                     </Chip>
                   </div>
-                  <p className="text-[11px] text-white/60 truncate mt-0.5">
-                    {policy.insurer} · {policy.fetched_at}
+                  <p className="text-[11px] text-white/60 truncate mt-0.5 flex items-center gap-1">
+                    <span>{policy.insurer} · {policy.fetched_at}</span>
+                    {policy.source_url ? <ExternalLink size={10} /> : null}
                   </p>
                   <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
                     <Chip variant="ben" dark sm icon>

@@ -1,0 +1,10 @@
+insurer,product,category,source_url,fetched_at,uin
+HDFC ERGO,Optima Secure,health,https://www.hdfcergo.com/docs/default-source/downloads/policy-wordings/health/optima-secure-pw.pdf,2026-12-01,HDFHLIP22049V022122
+Niva Bupa,ReAssure 2.0,health,https://www.nivabupa.com/health-insurance-plans/reassure-2-0.html,2026-12-01,NBHHLIP23151V012223
+Star Health,Star Comprehensive,health,https://www.starhealth.in/health-insurance/comprehensive-plan,2026-12-01,SHAHLIP22028V072122
+Care Health,Care Supreme,health,https://www.careinsurance.com/product/care-supreme,2026-12-01,CHIHLIP23128V012223
+ICICI Lombard,Elevate Health,health,https://www.icicilombard.com/health-insurance/elevate,2026-12-01,ICIHLIP25014V012425
+HDFC Life,Click 2 Protect Super,life,https://www.hdfclife.com/term-insurance-plans/click-2-protect-super,2026-12-01,101N145V04
+LIC of India,LIC Tech Term,life,https://licindia.in/lic-s-tech-term,2026-12-01,512N333V02
+IRDAI Standard,Bharat Griha Raksha,home,https://irdai.gov.in/bharat-griha-raksha,2026-12-01,IRDAI-BGR-STD
+IRDAI Standard,Bharat Sookshma Udyam Suraksha,shop,https://irdai.gov.in/bharat-sookshma-udyam-suraksha,2026-12-01,IRDAI-BSUS-STD

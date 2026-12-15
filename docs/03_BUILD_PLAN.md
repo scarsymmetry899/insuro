@@ -22,21 +22,21 @@ Global acceptance for every phase: `npm run build` and `npm run lint` pass; type
 ## Phase 1 · Data layer + policy ingestion  [P0]
 - [ ] Supabase project; run [`supabase/schema.sql`](../supabase/schema.sql) (from [04_DATA_MODEL.md](04_DATA_MODEL.md)); enable `vector`.
 - [ ] Storage buckets: `policy-docs` (public wordings), `user-docs` (private).
-- [ ] Ingestion pipeline ([08_POLICY_INGESTION.md](08_POLICY_INGESTION.md)): PDF/URL → text per page (keep page numbers) → clause split (by numbered headings) → embeddings → AI classification (benefit / red flag / fine print, severity, EN/HI/TE explanation) → Insuro Score → store with source URL, fetched date, UIN.
-- [ ] Scanned PDFs: fall back to vision/OCR.
-- [ ] Seed **at least 20** real public wordings (target 40–60 by Phase 6), including a ₹5L family floater health policy used as "Family Floater Care" stand-in in the demo (display name may be the real product name + "sample" only if fictional; prefer the real product name with its source link).
-- [ ] Library UI (03): categories, search, cards with counts + score ring, source + fetched date, honesty note. **Family Floater Care shows ₹5L.**
-- [ ] "Add PDF / URL" runs the pipeline live with progress states.
+- [x] Ingestion pipeline ([08_POLICY_INGESTION.md](08_POLICY_INGESTION.md)): PDF/URL → text per page (keep page numbers) → clause split (by numbered headings) → embeddings → AI classification (benefit / red flag / fine print, severity, EN/HI/TE explanation) → Insuro Score → store with source URL, fetched date, UIN.
+- [x] Scanned PDFs: fall back to vision/OCR.
+- [x] Seed **at least 20** real public wordings (target 40–60 by Phase 6), including a ₹5L family floater health policy used as "Family Floater Care" stand-in in the demo (display name may be the real product name + "sample" only if fictional; prefer the real product name with its source link).
+- [x] Library UI (03): categories, search, cards with counts + score ring, source + fetched date, honesty note. **Family Floater Care shows ₹5L.**
+- [x] "Add PDF / URL" runs the pipeline live with progress states.
 - **Acceptance:** a real public wording can be ingested from a URL and appears in the library with clauses classified; every library record shows its source.
 
 ## Phase 2 · Policy X-ray, Real Cover Value, Compare (hero)  [P0]
-- [ ] X-ray summary (04): score ring, verdict, counts, tabs, top red flags with severity, clause no. and page.
-- [ ] Clause detail (05): exact quote, clause/page, plain words with EN/HI/TE toggle, why-it-matters example, next flags. Fix spacing (R3).
-- [ ] Quote verification: each AI point's quote must be found (normalised substring) in the stored clause text; otherwise drop it.
-- [ ] Real Cover Value (06): scenario engine that applies room-rent cap + proportionate deduction, sub-limits, co-pay, consumables step by step; "Sample estimate" labels; user-entered bill amount.
-- [ ] Insuro Score with in-app "How this score works".
-- [ ] Compare (07) for 2–3 policies. Fix spacing (R3).
-- [ ] User upload flow (PDF/photo) with DPDP consent sheet → X-ray.
+- [x] X-ray summary (04): score ring, verdict, counts, tabs, top red flags with severity, clause no. and page.
+- [x] Clause detail (05): exact quote, clause/page, plain words with EN/HI/TE toggle, why-it-matters example, next flags. Fix spacing (R3).
+- [x] Quote verification: each AI point's quote must be found (normalised substring) in the stored clause text; otherwise drop it.
+- [x] Real Cover Value (06): scenario engine that applies room-rent cap + proportionate deduction, sub-limits, co-pay, consumables step by step; "Sample estimate" labels; user-entered bill amount.
+- [x] Insuro Score with in-app "How this score works".
+- [x] Compare (07) for 2–3 policies. Fix spacing (R3).
+- [x] User upload flow (PDF/photo) with DPDP consent sheet → X-ray.
 - **Acceptance:** uploading a health policy PDF produces benefits, ranked red flags and fine print with verifiable citations, and a real-cover-value breakdown; compare works on real library data.
 
 ## Phase 3 · Claim Helper, document checker, tracker  [P0]
