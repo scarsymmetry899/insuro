@@ -20,8 +20,8 @@ Global acceptance for every phase: `npm run build` and `npm run lint` pass; type
 - **Acceptance:** all 16 routes render the static design close to the mockups; deployed preview URL works on a phone.
 
 ## Phase 1 · Data layer + policy ingestion  [P0]
-- [ ] Supabase project; run [`supabase/schema.sql`](../supabase/schema.sql) (from [04_DATA_MODEL.md](04_DATA_MODEL.md)); enable `vector`.
-- [ ] Storage buckets: `policy-docs` (public wordings), `user-docs` (private).
+- [x] Supabase project; run [`supabase/schema.sql`](../supabase/schema.sql) (from [04_DATA_MODEL.md](04_DATA_MODEL.md)); enable `vector`.
+- [x] Storage buckets: `policy-docs` (public wordings), `user-docs` (private).
 - [x] Ingestion pipeline ([08_POLICY_INGESTION.md](08_POLICY_INGESTION.md)): PDF/URL → text per page (keep page numbers) → clause split (by numbered headings) → embeddings → AI classification (benefit / red flag / fine print, severity, EN/HI/TE explanation) → Insuro Score → store with source URL, fetched date, UIN.
 - [x] Scanned PDFs: fall back to vision/OCR.
 - [x] Seed **at least 20** real public wordings (target 40–60 by Phase 6), including a ₹5L family floater health policy used as "Family Floater Care" stand-in in the demo (display name may be the real product name + "sample" only if fictional; prefer the real product name with its source link).
