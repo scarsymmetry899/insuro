@@ -54,29 +54,29 @@ Global acceptance for every phase: `npm run build` and `npm run lint` pass; type
 > ✅ **Demo-able core reached after Phase 4.** Record a rough walkthrough at this point as a fallback.
 
 ## Phase 5 · Buy, voice, home  [P1]
-- [ ] Voice quote (08): language chips, listening state, need extraction (structured), follow-up only for missing info, recommendation by real value + red flags, base + GST = final, 30-minute lock countdown, "No calls".
-- [ ] TTS playback (Sarvam or browser `speechSynthesis`) behind `VoiceProvider` interface.
-- [ ] Home dashboard (02): protection score, gaps, renewal alert, live claim card, policies; tab bar.
-- [ ] My Policies vault: list, add from library/upload, nominee & family.
-- [ ] Ask Insuro voice sheet on every screen (M10), answers only with citations.
+- [x] Voice quote (08): language chips, listening state, need extraction (structured), follow-up only for missing info, recommendation by real value + red flags, base + GST = final, 30-minute lock countdown, "No calls".
+- [x] TTS playback (Sarvam or browser `speechSynthesis`) behind `VoiceProvider` interface.
+- [x] Home dashboard (02): protection score, gaps, renewal alert, live claim card, policies; tab bar.
+- [x] My Policies vault: list, add from library/upload, nominee & family.
+- [x] Ask Insuro voice sheet on every screen (M10), answers only with citations.
 - **Acceptance:** a Hindi voice (or typed) request produces a recommended policy with a locked price; dashboard reflects Rohan's data.
 
 ## Phase 6 · Surrounding flows  [P1]
-- [ ] Super-app concept home (01) as demo entry.
-- [ ] UPI success trip cover (09) with ₹19 offer, simulated payment label, simulated parametric delay payout.
+- [x] Super-app concept home (01) as demo entry.
+- [x] UPI success trip cover (09) with ₹19 offer, simulated payment label, simulated parametric delay payout.
 - [ ] Checkout ₹49 trip toggle.
-- [ ] Family health Tier 2 (16): family builder, SI options, sample hospitals, Telugu explainer voice.
-- [ ] Renewals / UPI AutoPay (14): simulated mandate, red-flag re-check vs new wording, Pause/Cancel/Switch, debit history.
-- [ ] Shop Shield (15): cover toggles, live premium, simulated settlement, Telugu/Hindi Soundbox announcement audio. Fix spacing (R3).
+- [x] Family health Tier 2 (16): family builder, SI options, sample hospitals, Telugu explainer voice.
+- [x] Renewals / UPI AutoPay (14): simulated mandate, red-flag re-check vs new wording, Pause/Cancel/Switch, debit history.
+- [x] Shop Shield (15): cover toggles, live premium, simulated settlement, Telugu/Hindi Soundbox announcement audio. Fix spacing (R3).
 - [ ] Expand library to 40–60 real public wordings.
 - **Acceptance:** each flow is clickable end to end with simulated labels.
 
 ## Phase 7 · Demo mode, polish, deploy  [P0]
-- [ ] Seed Rohan persona + demo claim CLM-2048 + rejection letter + mandate.
-- [ ] "Reset demo" and `/admin` (advance claim, trigger delay payout, AI logs) protected by a simple admin secret.
-- [ ] Mobile QA on a real phone viewport; check the four mockup fixes (R2, R3 ×3 screens, R4).
-- [ ] Empty/error/loading states; graceful AI failure ("I don't know" + retry).
-- [ ] README: architecture, setup, env vars, screenshots, simulated-features list, honesty note.
+- [x] Seed Rohan persona + demo claim CLM-2048 + rejection letter + mandate.
+- [x] "Reset demo" and `/admin` (advance claim, trigger delay payout, AI logs) protected by a simple admin secret.
+- [x] Mobile QA on a real phone viewport; check the four mockup fixes (R2, R3 ×3 screens, R4).
+- [x] Empty/error/loading states; graceful AI failure ("I don't know" + retry).
+- [x] README: architecture, setup, env vars, screenshots, simulated-features list, honesty note.
 - [ ] Production deploy on Vercel; smoke test every demo step from [06_DEMO_SCRIPT.md](06_DEMO_SCRIPT.md).
 - [ ] Hand back to Abhi: demo URL, repo status, list of anything incomplete. **Do not submit anything to the hackathon.**
 

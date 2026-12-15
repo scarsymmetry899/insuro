@@ -9,6 +9,7 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { SampleBadge } from "@/components/ui/Badges";
+import { speakWithProvider } from "@/lib/voice/provider";
 import { DEMO_ROHAN, WARANGAL_HOSPITALS } from "@/lib/demo/seedData";
 import { formatLakhs } from "@/lib/format";
 
@@ -16,14 +17,10 @@ export default function FamilyHealthTier2Page() {
   const [si, setSi] = useState(500000);
 
   const speakTelugu = () => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(
-        "ఈ ఫ్యామిలీ హెల్త్ ప్లాన్ వరంగల్‌లోని క్యాష్‌లెస్ ఆసుపత్రులలో మీ కుటుంబానికి ₹5 లక్షల రక్షణ ఇస్తుంది."
-      );
-      utter.lang = "te-IN";
-      window.speechSynthesis.speak(utter);
-    }
+    void speakWithProvider(
+      "ఈ ఫ్యామిలీ హెల్త్ ప్లాన్ వరంగల్‌లోని క్యాష్‌లెస్ ఆసుపత్రులలో మీ కుటుంబానికి ₹5 లక్షల రక్షణ ఇస్తుంది.",
+      "te"
+    );
   };
 
   return (

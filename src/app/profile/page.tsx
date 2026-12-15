@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ShieldCheck, Trash2, Check } from "lucide-react";
+import { ShieldCheck, Trash2, Check, Users } from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -17,19 +17,45 @@ export default function ProfilePage() {
   });
   const [deleted, setDeleted] = useState(false);
 
+  const handleDeleteData = () => {
+    if (typeof window !== "undefined") {
+      Object.keys(sessionStorage)
+        .filter((k) => k.startsWith("insuro_"))
+        .forEach((k) => sessionStorage.removeItem(k));
+    }
+    setDeleted(true);
+  };
+
   return (
     <PhoneShell theme="light" showTabBar>
-      <ScreenHeader title="Profile & Privacy" subtitle="DPDP Act Controls" backHref="/" />
+      <ScreenHeader title="Profile & Vault" subtitle="Family · Nominee · DPDP" backHref="/" />
 
-      <GlassCard className="mb-3.5 space-y-2">
+      <GlassCard className="mb-3.5 space-y-2.5">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-[16px] font-extrabold text-ink">{DEMO_ROHAN.name}</h2>
-            <p className="text-[12px] text-muted">{DEMO_ROHAN.city} · Demo Persona</p>
+            <p className="text-[12px] text-muted">{DEMO_ROHAN.city} · Sample Persona</p>
           </div>
           <Chip variant="soft" sm>
             Nominee: Priya
           </Chip>
+        </div>
+
+        <div className="pt-2 border-t border-line space-y-1.5">
+          <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted flex items-center gap-1">
+            <Users size={12} /> Insured Family
+          </p>
+          <div className="grid grid-cols-2 gap-1.5">
+            {DEMO_ROHAN.family.map((m) => (
+              <div
+                key={m.id}
+                className="rounded-xl bg-paper px-2.5 py-1.5 text-[12px] flex items-center justify-between"
+              >
+                <span className="font-bold text-ink truncate">{m.name}</span>
+                <span className="text-[11px] text-muted shrink-0">{m.age}y</span>
+              </div>
+            ))}
+          </div>
         </div>
       </GlassCard>
 
@@ -75,11 +101,11 @@ export default function ProfilePage() {
         </p>
         <Button
           variant="sec"
-          onClick={() => setDeleted(true)}
+          onClick={handleDeleteData}
           className="text-danger border-danger/30"
         >
           {deleted ? <Check size={16} /> : <Trash2 size={16} />}
-          {deleted ? "Demo data cleared" : "Delete my data"}
+          {deleted ? "User data cleared" : "Delete my data"}
         </Button>
       </GlassCard>
     </PhoneShell>

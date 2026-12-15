@@ -7,6 +7,7 @@ import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { HeroCard, GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { SampleBadge, SimulatedBadge } from "@/components/ui/Badges";
+import { speakWithProvider } from "@/lib/voice/provider";
 import { formatINR } from "@/lib/format";
 
 const COVERS = [
@@ -30,14 +31,10 @@ export default function ShopShieldPage() {
 
   const playSoundbox = () => {
     setSaved(true);
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(
-        `షాప్ షీల్డ్ కవర్ అప్‌డేట్ అయింది. నెలవారీ ప్రీమియం ${monthly} రూపాయలు.`
-      );
-      utter.lang = "te-IN";
-      window.speechSynthesis.speak(utter);
-    }
+    void speakWithProvider(
+      `షాప్ షీల్డ్ కవర్ అప్‌డేట్ అయింది. నెలవారీ ప్రీమియం ${monthly} రూపాయలు.`,
+      "te"
+    );
   };
 
   return (

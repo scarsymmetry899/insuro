@@ -4,7 +4,39 @@
 
 Built for the **Paytm Build for India AI Hackathon – Bengaluru** by team **Insuro**. Theme: *Insurance: from afterthought to default* (+ *Conversations, not screens*, *Trust as a product feature*).
 
-> **Status:** specification + approved-direction design handoff. The application code has not been written yet. This repo is the brief for an AI coding agent (Google Antigravity) to build it.
+> **Status:** functional Next.js App Router prototype built with Tailwind CSS, Framer Motion, Vercel AI SDK (`@ai-sdk/google`), Supabase-ready schema, and `VoiceProvider` (Sarvam AI + browser Web Speech fallback).
+
+## Architecture & Setup
+```
+src/app/                 16 screen routes + /profile + /admin + /api/* routes
+src/components/ui/       Design system (PhoneShell, GlassCard, HeroCard, ScoreRing, Chip, TabBar, AskInsuroSheet)
+src/lib/ai/              Vercel AI SDK provider config, Zod schemas, quote verification, ai_logs
+src/lib/ingest/          PDF extraction (unpdf + vision OCR fallback), clause splitting, classification
+src/lib/cover-value/     Deterministic Real Cover Value payout maths
+src/lib/voice/           VoiceProvider (Sarvam AI TTS + Web Speech fallback)
+src/lib/supabase/        Browser & server service-role clients
+src/lib/demo/            Rohan Warangal persona, 22-policy catalog, IRDAI regulation excerpts
+```
+
+### Local Setup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and set:
+   - `GOOGLE_GENERATIVE_AI_API_KEY` (required for live AI Policy X-ray, Claim Helper, Claim Advocate, Voice Quote, Ask Insuro)
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (optional — app runs with in-memory/seed fallback if unset)
+   - `SARVAM_API_KEY` (optional — falls back to browser Web Speech API if unset)
+   - `ADMIN_SECRET` (optional — protects `/admin` and `/api/admin`)
+3. Run dev server:
+   ```bash
+   npm run dev
+   ```
+
+### Simulated & Honesty Notes
+- **Simulated (labelled in UI):** UPI payments, UPI AutoPay mandate, Soundbox settlement, insurer/TPA APIs, and email sending (`mailto:` / copy only — Insuro never sends emails).
+- **Library honesty:** Library is growing; always verify with the insurer's latest wording.
+- **No Paytm logo:** Super-app integration screen (`/superapp`) is labelled "Sample super-app" and "Super-app integration (concept)".
 
 ## Deadlines (IST)
 | What | When |

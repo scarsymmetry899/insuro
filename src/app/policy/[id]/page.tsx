@@ -26,7 +26,6 @@ export default function PolicyXrayPage({
   const [showHowScore, setShowHowScore] = useState(false);
 
   useEffect(() => {
-    setPolicy(findPolicySync(id));
     fetch("/api/policies")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
