@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{
+ --navy-950:#05081A; --navy-900:#080D24; --navy-850:#0C1230; --navy-800:#111A42; --navy-700:#1A2660;
+ --indigo:#4B5BFF; --indigo-600:#3B49E6; --indigo-400:#7C88FF; --aqua:#43E3D0; --aqua-600:#12B5A3;
+ --ink:#0B1130; --ink-2:#3A4368; --muted:#6B7394; --line:#E6E9F5; --paper:#F4F6FC;
+ --ok:#16B37E; --warn:#F5A524; --danger:#E5484D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+svg{flex:none}
+body{font-family:'Manrope','Noto Sans Devanagari','Noto Sans Telugu',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01','cv11'}
+.hi{font-family:'Noto Sans Devanagari','Manrope',sans-serif}
+.te{font-family:'Noto Sans Telugu','Manrope',sans-serif}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* stage */
+body.stage{width:var(--W);height:var(--H);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background:
+  radial-gradient(60% 45% at 15% 8%, rgba(92,104,255,.55) 0%, rgba(92,104,255,0) 70%),
+  radial-gradient(50% 40% at 90% 85%, rgba(67,227,208,.28) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(70% 60% at 70% 20%, rgba(30,40,110,.9) 0%, rgba(30,40,110,0) 70%),
+  linear-gradient(160deg,#0B1133 0%,#070A1F 55%,#040612 100%);}
+body.stage.light{
+ background:
+  radial-gradient(55% 40% at 12% 5%, rgba(124,136,255,.45) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(45% 40% at 95% 90%, rgba(67,227,208,.35) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(50% 40% at 85% 10%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%),
+  linear-gradient(160deg,#E9EDFB 0%,#F4F6FC 50%,#E3E8F8 100%);}
+body.stage:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.stage.light:after{opacity:.06;mix-blend-mode:multiply}
+.stagewrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.cap{margin-top:34px;text-align:center;max-width:760px}
+.cap .k{font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#7FE9DC}
+.cap b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:#fff;margin-top:8px}
+.cap span{display:block;font-size:17px;color:rgba(255,255,255,.62);margin-top:6px;font-weight:500}
+.light .cap .k{color:#3B49E6}.light .cap b{color:#0B1130}.light .cap span{color:#4A537A}
+/* frames */
+.shadow{filter:drop-shadow(0 60px 70px rgba(0,0,0,.55)) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.light .shadow{filter:drop-shadow(0 60px 60px rgba(20,28,80,.30)) drop-shadow(0 16px 20px rgba(20,28,80,.18))}
+.ip{position:relative;width:424px;height:878px;border-radius:64px;padding:7px;
+ background:linear-gradient(145deg,#5b5e66 0%,#2a2c31 18%,#6d7078 38%,#1d1f24 60%,#55585f 82%,#2c2e33 100%);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22), inset 0 0 0 4px #0a0a0c}
+.ip .bz{position:relative;width:410px;height:864px;border-radius:58px;background:#000;padding:10px}
+.ip .scr{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden}
+.ip .island{position:absolute;top:21px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:50}
+.ip .island:after{content:'';position:absolute;right:12px;top:11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1d2748,#05060c 70%)}
+.ip .sidekey{position:absolute;background:linear-gradient(90deg,#3a3c42,#6a6d75,#3a3c42);border-radius:3px}
+.px{position:relative;width:420px;height:876px;border-radius:52px;padding:5px;
+ background:linear-gradient(145deg,#8b8e96 0%,#3c3e44 20%,#a3a6ad 42%,#303238 64%,#7d8087 86%,#3a3c41 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), inset 0 0 0 3px #0b0b0d}
+.px .bz{position:relative;width:410px;height:866px;border-radius:48px;background:#000;padding:10px}
+.px .scr{position:relative;width:390px;height:846px;border-radius:38px;overflow:hidden}
+.px .hole{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1c2442,#03040a 70%);z-index:50;box-shadow:0 0 0 2px #000}
+/* screen base */
+.s{position:absolute;inset:0;overflow:hidden;color:var(--ink)}
+.s.light{background:
+  radial-gradient(70% 40% at 100% 0%, rgba(124,136,255,.22) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(60% 35% at 0% 30%, rgba(67,227,208,.12) 0%, rgba(67,227,208,0) 70%),
+  linear-gradient(180deg,#F7F8FD 0%,#EEF1FA 100%)}
+.s.dark{color:#fff;background:
+  radial-gradient(90% 45% at 80% -5%, rgba(91,104,255,.55) 0%, rgba(91,104,255,0) 65%),
+  radial-gradient(70% 40% at -10% 35%, rgba(67,227,208,.20) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(80% 50% at 50% 110%, rgba(75,60,200,.35) 0%, rgba(75,60,200,0) 70%),
+  linear-gradient(180deg,#0A0F2C 0%,#06091C 100%)}
+.s:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;z-index:40;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sb{position:relative;z-index:45;height:54px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.sb .r{display:flex;gap:6px;align-items:center}
+.content{position:relative;z-index:5;padding:0 20px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 34px -16px rgba(18,26,80,.28),0 2px 6px rgba(18,26,80,.05);border-radius:24px}
+.dglass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.045));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -20px rgba(0,0,0,.7);border-radius:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;letter-spacing:.005em;white-space:nowrap}
+.light .chip.soft{background:#EEF0FF;color:#3340C9}
+.light .chip.ok{background:#E2F7EF;color:#0B7A55}
+.light .chip.warn{background:#FFF3DC;color:#9A6208}
+.dark .chip.soft{background:rgba(124,136,255,.18);color:#C3CAFF;border:1px solid rgba(160,170,255,.18)}
+.dark .chip.ok{background:rgba(67,227,208,.14);color:#7FE9DC;border:1px solid rgba(67,227,208,.22)}
+.dark .chip.warn{background:rgba(245,165,36,.16);color:#FFCB73;border:1px solid rgba(245,165,36,.25)}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.01em;position:relative;overflow:hidden}
+.btn.pri{color:#fff;background:linear-gradient(135deg,#6B78FF 0%,#4452F0 50%,#2E39C9 100%);box-shadow:0 16px 30px -12px rgba(59,73,230,.7), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn.pri:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 50%)}
+.btn.aqua{color:#04141A;background:linear-gradient(135deg,#7DF0E1,#2FD3C0 60%,#16B5A4);box-shadow:0 16px 34px -12px rgba(67,227,208,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #E1E5F2;box-shadow:0 6px 16px -10px rgba(18,26,80,.3)}
+.btn.dsec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.h-title{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.muted{color:var(--muted)}
+.dark .muted{color:rgba(255,255,255,.6)}
+.small{font-size:12px;font-weight:600}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.iconbtn{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.light .iconbtn{background:rgba(255,255,255,.8);border:1px solid #E6E9F5;box-shadow:0 4px 12px -6px rgba(18,26,80,.25)}
+.dark .iconbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.035em}
+.mark{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#7C88FF,#3B49E6 60%,#222C9E);box-shadow:0 8px 18px -8px rgba(59,73,230,.8), inset 0 1px 0 rgba(255,255,255,.4)}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;height:68px;border-radius:26px;display:flex;align-items:center;justify-content:space-around;z-index:30;padding:0 8px}
+.tabbar .t{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:700;width:62px}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:46}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;position:relative;flex:none}
+/* final semantic pills */
+.light .chip.ben{background:#E2F7EF;color:#0B7A55;border:1px solid #C6EEDD}
+.dark .chip.ben{background:rgba(62,214,168,.15);color:#6EE7BE;border:1px solid rgba(62,214,168,.28)}
+.light .chip.red{background:#FFECEE;color:#C2323A;border:1px solid #FFD3D6}
+.dark .chip.red{background:rgba(255,107,107,.15);color:#FF9A9A;border:1px solid rgba(255,107,107,.3)}
+.light .chip.fine{background:#F1F2F7;color:#5B6386;border:1px solid #E1E4EF}
+.dark .chip.fine{background:rgba(255,255,255,.08);color:#C6CBE3;border:1px solid rgba(255,255,255,.14)}
+.light .chip.fine.amb{background:#FFF3DC;color:#9A6208;border-color:#F8E1B0}
+.dark .chip.fine.amb{background:rgba(245,165,36,.15);color:#FFCB73;border-color:rgba(245,165,36,.28)}
+.sm{font-size:10.5px!important;padding:4px 8px!important;gap:4px!important}
+
+html,body{background:transparent!important} .shadow{filter:none!important} body{margin:0;padding:0;display:inline-block}</style></head><body><div class="shadow"><div class="ip"><div class="sidekey" style="left:-3px;top:170px;width:4px;height:32px"></div><div class="sidekey" style="left:-3px;top:222px;width:4px;height:58px"></div><div class="sidekey" style="left:-3px;top:292px;width:4px;height:58px"></div><div class="sidekey" style="right:-3px;top:250px;width:4px;height:92px"></div><div class="bz"><div class="scr"><div class="sb" style="color:#fff;"><span style="margin-left:6px">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".6" y=".6" width="22" height="11.8" rx="3.6" fill="none" stroke="#fff" opacity=".4"/><rect x="2.2" y="2.2" width="16" height="8.6" rx="2.2" fill="#fff"/><path d="M24.4 4.4v4.2c1-.4 1.6-1.1 1.6-2.1s-.6-1.7-1.6-2.1z" fill="#fff" opacity=".45"/></svg></span></div>
+<div class="s light" style="position:absolute;inset:0">
+<div style="position:absolute;top:0;left:0;right:0;height:140px;background:radial-gradient(80% 80% at 85% 0%,rgba(91,104,255,.75),transparent 60%),radial-gradient(60% 60% at 0% 40%,rgba(67,227,208,.28),transparent 65%),linear-gradient(170deg,#0A0F2C,#121A4A 70%,#18225E);border-radius:0 0 36px 36px"></div>
+<div style="height:54px"></div>
+<div class="content row between" style="margin-top:4px;color:#fff">
+ <div class="iconbtn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+ <div style="text-align:center;min-width:0"><div style="font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap">Letter draft</div><div style="font-size:11.5px;font-weight:600;color:rgba(255,255,255,.62);margin-top:1px;white-space:nowrap">To the Grievance Officer</div></div>
+ <div class="iconbtn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div></div>
+<div class="content row between" style="margin-top:12px;color:#fff">
+ <div class="row" style="gap:6px"><span class="chip" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16);font-size:11px">Tone: Firm</span><span class="chip" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16);font-size:11px">English</span></div>
+ <span class="chip ok sm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7FE9DC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg> Insuro AI</span></div>
+
+<div class="content" style="margin-top:10px"><div class="glass" style="padding:16px;border-radius:22px;background:#fff;position:relative;overflow:hidden">
+ <div style="font-size:12px;font-weight:600;color:#5B6386;line-height:1.5"><b style="color:#0B1130">To:</b> Grievance Officer, Sample General Insurance<br><b style="color:#0B1130">Subject:</b> Appeal · claim CLM-2048</div>
+ <div style="height:1px;background:#ECEEF7;margin:10px 0"></div>
+ <div style="position:relative;height:150px;overflow:hidden">
+  <div style="font-size:12.5px;line-height:1.6;color:#232B55;font-weight:500">Dear Sir/Madam,<br>
+  I formally appeal the rejection of claim CLM-2048.<br>
+  <b>1. Waiting period:</b> policy began 3 Jan 2023; the 24-month wait ended Jan 2025 <span style="color:#3340C9;font-weight:700">(Cl. 4.2, p.13)</span>.<br>
+  <b>2. Pre-authorisation:</b> sent 8 Dec 2026, before admission <span style="color:#3340C9;font-weight:700">(Cl. 5.1, p.15)</span>.<br>
+  <b>3. Lens charges:</b> please share the benchmark used…</div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 85%)"></div>
+ </div>
+ <div class="row between" style="margin-top:6px"><span class="chip fine sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5B6386" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg> 4 attachments</span><span class="row" style="gap:4px;font-size:12px;font-weight:800;color:#3B49E6">Expand <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B49E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></span></div>
+</div></div>
+
+<div class="content" style="margin-top:12px"><div class="glass" style="padding:14px 14px 14px;border-radius:22px">
+ <div class="row between" style="margin-bottom:14px"><b style="font-size:13.5px">Escalation timeline</b><span class="chip fine amb sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9A6208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg> Reminders</span></div>
+ <div class="row" style="align-items:flex-start">
+  <div style="flex:1;text-align:center;position:relative"><div style="position:relative;width:36px;height:36px;border-radius:50%;margin:0 auto;background:linear-gradient(145deg,#FF8A8F,#E5484D);display:flex;align-items:center;justify-content:center;border:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="font-size:11.5px;font-weight:800;margin-top:7px;line-height:1.2">Insurer</div><div style="font-size:10px;font-weight:700;color:#6B7394;margin-top:2px">16 Dec</div></div><div style="flex:1;text-align:center;position:relative"><div style="position:absolute;top:17px;right:50%;width:100%;height:3px;background:#4B5BFF"></div><div style="position:relative;width:36px;height:36px;border-radius:50%;margin:0 auto;background:linear-gradient(145deg,#7C88FF,#3B49E6);display:flex;align-items:center;justify-content:center;border:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div><div style="font-size:11.5px;font-weight:800;margin-top:7px;line-height:1.2">Grievance<br>officer</div><div style="font-size:10px;font-weight:700;color:#6B7394;margin-top:2px">Now</div></div><div style="flex:1;text-align:center;position:relative"><div style="position:absolute;top:17px;right:50%;width:100%;height:3px;background:#DDE2FF"></div><div style="position:relative;width:36px;height:36px;border-radius:50%;margin:0 auto;background:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #C9CFE3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B49E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 2.8v5.9c0 4.6-3.1 8.2-7.5 9.7-4.4-1.5-7.5-5.1-7.5-9.7V5.6z"/></svg></div><div style="font-size:11.5px;font-weight:800;margin-top:7px;line-height:1.2">Bima<br>Bharosa</div><div style="font-size:10px;font-weight:700;color:#6B7394;margin-top:2px">+15 days</div></div><div style="flex:1;text-align:center;position:relative"><div style="position:absolute;top:17px;right:50%;width:100%;height:3px;background:#DDE2FF"></div><div style="position:relative;width:36px;height:36px;border-radius:50%;margin:0 auto;background:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #C9CFE3"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3B49E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v17M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></svg></div><div style="font-size:11.5px;font-weight:800;margin-top:7px;line-height:1.2">Ombudsman</div><div style="font-size:10px;font-weight:700;color:#6B7394;margin-top:2px">+30 days</div></div>
+ </div></div></div>
+
+<div class="content" style="margin-top:12px"><div class="glass" style="padding:12px 13px;border-radius:20px">
+ <div class="row between"><b style="font-size:13px">Attachments</b><span class="chip fine sm">4 files</span></div>
+ <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="chip soft sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#3340C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg> Policy PDF</span><span class="chip soft sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#3340C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg> Rejection letter</span><span class="chip soft sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#3340C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg> Pre-auth · 8 Dec</span><span class="chip soft sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#3340C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg> Discharge summary</span></div>
+</div></div>
+
+<div style="position:absolute;left:20px;right:20px;bottom:26px">
+ <div class="row" style="justify-content:center;gap:5px;margin-bottom:8px;font-size:11px;font-weight:700;color:#8A5706"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A5706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg> You review and send · Insuro never sends</div>
+ <div class="row">
+ <div class="btn sec" style="width:54px;height:54px;border-radius:18px;margin-right:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg></div>
+ <div class="btn pri" style="flex:1;height:54px;border-radius:18px;font-size:15.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg> Open in mail app</div>
+</div>
+</div><div class="island"></div><div class="home-ind" style="background:rgba(11,17,48,.8)"></div></div></div></div></div></body></html>

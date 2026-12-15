@@ -1,0 +1,176 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{
+ --navy-950:#05081A; --navy-900:#080D24; --navy-850:#0C1230; --navy-800:#111A42; --navy-700:#1A2660;
+ --indigo:#4B5BFF; --indigo-600:#3B49E6; --indigo-400:#7C88FF; --aqua:#43E3D0; --aqua-600:#12B5A3;
+ --ink:#0B1130; --ink-2:#3A4368; --muted:#6B7394; --line:#E6E9F5; --paper:#F4F6FC;
+ --ok:#16B37E; --warn:#F5A524; --danger:#E5484D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+svg{flex:none}
+body{font-family:'Manrope','Noto Sans Devanagari','Noto Sans Telugu',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01','cv11'}
+.hi{font-family:'Noto Sans Devanagari','Manrope',sans-serif}
+.te{font-family:'Noto Sans Telugu','Manrope',sans-serif}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* stage */
+body.stage{width:var(--W);height:var(--H);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background:
+  radial-gradient(60% 45% at 15% 8%, rgba(92,104,255,.55) 0%, rgba(92,104,255,0) 70%),
+  radial-gradient(50% 40% at 90% 85%, rgba(67,227,208,.28) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(70% 60% at 70% 20%, rgba(30,40,110,.9) 0%, rgba(30,40,110,0) 70%),
+  linear-gradient(160deg,#0B1133 0%,#070A1F 55%,#040612 100%);}
+body.stage.light{
+ background:
+  radial-gradient(55% 40% at 12% 5%, rgba(124,136,255,.45) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(45% 40% at 95% 90%, rgba(67,227,208,.35) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(50% 40% at 85% 10%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%),
+  linear-gradient(160deg,#E9EDFB 0%,#F4F6FC 50%,#E3E8F8 100%);}
+body.stage:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.stage.light:after{opacity:.06;mix-blend-mode:multiply}
+.stagewrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.cap{margin-top:34px;text-align:center;max-width:760px}
+.cap .k{font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#7FE9DC}
+.cap b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:#fff;margin-top:8px}
+.cap span{display:block;font-size:17px;color:rgba(255,255,255,.62);margin-top:6px;font-weight:500}
+.light .cap .k{color:#3B49E6}.light .cap b{color:#0B1130}.light .cap span{color:#4A537A}
+/* frames */
+.shadow{filter:drop-shadow(0 60px 70px rgba(0,0,0,.55)) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.light .shadow{filter:drop-shadow(0 60px 60px rgba(20,28,80,.30)) drop-shadow(0 16px 20px rgba(20,28,80,.18))}
+.ip{position:relative;width:424px;height:878px;border-radius:64px;padding:7px;
+ background:linear-gradient(145deg,#5b5e66 0%,#2a2c31 18%,#6d7078 38%,#1d1f24 60%,#55585f 82%,#2c2e33 100%);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22), inset 0 0 0 4px #0a0a0c}
+.ip .bz{position:relative;width:410px;height:864px;border-radius:58px;background:#000;padding:10px}
+.ip .scr{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden}
+.ip .island{position:absolute;top:21px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:50}
+.ip .island:after{content:'';position:absolute;right:12px;top:11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1d2748,#05060c 70%)}
+.ip .sidekey{position:absolute;background:linear-gradient(90deg,#3a3c42,#6a6d75,#3a3c42);border-radius:3px}
+.px{position:relative;width:420px;height:876px;border-radius:52px;padding:5px;
+ background:linear-gradient(145deg,#8b8e96 0%,#3c3e44 20%,#a3a6ad 42%,#303238 64%,#7d8087 86%,#3a3c41 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), inset 0 0 0 3px #0b0b0d}
+.px .bz{position:relative;width:410px;height:866px;border-radius:48px;background:#000;padding:10px}
+.px .scr{position:relative;width:390px;height:846px;border-radius:38px;overflow:hidden}
+.px .hole{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1c2442,#03040a 70%);z-index:50;box-shadow:0 0 0 2px #000}
+/* screen base */
+.s{position:absolute;inset:0;overflow:hidden;color:var(--ink)}
+.s.light{background:
+  radial-gradient(70% 40% at 100% 0%, rgba(124,136,255,.22) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(60% 35% at 0% 30%, rgba(67,227,208,.12) 0%, rgba(67,227,208,0) 70%),
+  linear-gradient(180deg,#F7F8FD 0%,#EEF1FA 100%)}
+.s.dark{color:#fff;background:
+  radial-gradient(90% 45% at 80% -5%, rgba(91,104,255,.55) 0%, rgba(91,104,255,0) 65%),
+  radial-gradient(70% 40% at -10% 35%, rgba(67,227,208,.20) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(80% 50% at 50% 110%, rgba(75,60,200,.35) 0%, rgba(75,60,200,0) 70%),
+  linear-gradient(180deg,#0A0F2C 0%,#06091C 100%)}
+.s:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;z-index:40;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sb{position:relative;z-index:45;height:54px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.sb .r{display:flex;gap:6px;align-items:center}
+.content{position:relative;z-index:5;padding:0 20px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 34px -16px rgba(18,26,80,.28),0 2px 6px rgba(18,26,80,.05);border-radius:24px}
+.dglass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.045));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -20px rgba(0,0,0,.7);border-radius:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;letter-spacing:.005em;white-space:nowrap}
+.light .chip.soft{background:#EEF0FF;color:#3340C9}
+.light .chip.ok{background:#E2F7EF;color:#0B7A55}
+.light .chip.warn{background:#FFF3DC;color:#9A6208}
+.dark .chip.soft{background:rgba(124,136,255,.18);color:#C3CAFF;border:1px solid rgba(160,170,255,.18)}
+.dark .chip.ok{background:rgba(67,227,208,.14);color:#7FE9DC;border:1px solid rgba(67,227,208,.22)}
+.dark .chip.warn{background:rgba(245,165,36,.16);color:#FFCB73;border:1px solid rgba(245,165,36,.25)}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.01em;position:relative;overflow:hidden}
+.btn.pri{color:#fff;background:linear-gradient(135deg,#6B78FF 0%,#4452F0 50%,#2E39C9 100%);box-shadow:0 16px 30px -12px rgba(59,73,230,.7), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn.pri:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 50%)}
+.btn.aqua{color:#04141A;background:linear-gradient(135deg,#7DF0E1,#2FD3C0 60%,#16B5A4);box-shadow:0 16px 34px -12px rgba(67,227,208,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #E1E5F2;box-shadow:0 6px 16px -10px rgba(18,26,80,.3)}
+.btn.dsec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.h-title{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.muted{color:var(--muted)}
+.dark .muted{color:rgba(255,255,255,.6)}
+.small{font-size:12px;font-weight:600}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.iconbtn{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.light .iconbtn{background:rgba(255,255,255,.8);border:1px solid #E6E9F5;box-shadow:0 4px 12px -6px rgba(18,26,80,.25)}
+.dark .iconbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.035em}
+.mark{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#7C88FF,#3B49E6 60%,#222C9E);box-shadow:0 8px 18px -8px rgba(59,73,230,.8), inset 0 1px 0 rgba(255,255,255,.4)}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;height:68px;border-radius:26px;display:flex;align-items:center;justify-content:space-around;z-index:30;padding:0 8px}
+.tabbar .t{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:700;width:62px}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:46}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;position:relative;flex:none}
+/* final semantic pills */
+.light .chip.ben{background:#E2F7EF;color:#0B7A55;border:1px solid #C6EEDD}
+.dark .chip.ben{background:rgba(62,214,168,.15);color:#6EE7BE;border:1px solid rgba(62,214,168,.28)}
+.light .chip.red{background:#FFECEE;color:#C2323A;border:1px solid #FFD3D6}
+.dark .chip.red{background:rgba(255,107,107,.15);color:#FF9A9A;border:1px solid rgba(255,107,107,.3)}
+.light .chip.fine{background:#F1F2F7;color:#5B6386;border:1px solid #E1E4EF}
+.dark .chip.fine{background:rgba(255,255,255,.08);color:#C6CBE3;border:1px solid rgba(255,255,255,.14)}
+.light .chip.fine.amb{background:#FFF3DC;color:#9A6208;border-color:#F8E1B0}
+.dark .chip.fine.amb{background:rgba(245,165,36,.15);color:#FFCB73;border-color:rgba(245,165,36,.28)}
+.sm{font-size:10.5px!important;padding:4px 8px!important;gap:4px!important}
+
+html,body{margin:0;width:2520px;height:5180px;position:relative;overflow:hidden;background:#040612}
+body:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;z-index:90;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}</style></head><body>
+<div style="position:absolute;inset:0;background:
+ radial-gradient(40% 30% at 10% 0%, rgba(91,104,255,.5) 0%, rgba(91,104,255,0) 70%),
+ radial-gradient(35% 25% at 95% 100%, rgba(67,227,208,.25) 0%, rgba(67,227,208,0) 70%),
+ linear-gradient(160deg,#0B1133 0%,#070A1F 55%,#040612 100%)"></div>
+<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 80%)"></div>
+<div style="position:absolute;left:110px;right:110px;top:80px;display:flex;justify-content:space-between;align-items:flex-end">
+ <div><div style="display:flex;align-items:center;gap:16px"><div class="mark" style="width:60px;height:60px;border-radius:18.6px"><svg width="37.2" height="37.2" viewBox="0 0 24 24"><path d="M12 2.6l7.6 2.9v5.8c0 4.7-3.1 8.4-7.6 10.1-4.5-1.7-7.6-5.4-7.6-10.1V5.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" opacity=".95"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2" fill="none" stroke="#7DF0E1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span style="font-size:40px;font-weight:800;letter-spacing:-.04em;color:#fff">insuro<span style="color:#43E3D0">.</span></span></div>
+  <div style="margin-top:26px;font-size:76px;font-weight:800;letter-spacing:-.045em;color:#fff;line-height:1">Insurance, <span style="background:linear-gradient(90deg,#7DF0E1,#7C88FF);-webkit-background-clip:text;background-clip:text;color:transparent">by default.</span></div>
+  <div style="margin-top:16px;font-size:24px;color:rgba(255,255,255,.62);font-weight:500">Final UI/UX prototype · 16 screens across all modules · Paytm Build for India AI Hackathon · all names, policies and amounts are fictional</div></div>
+ <div style="display:flex;gap:22px;align-items:flex-end">
+  <div style="text-align:center;padding-right:26px;border-right:1px solid rgba(255,255,255,.12)"><div style="font-size:64px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1">Aa</div><div style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6);margin-top:8px">Manrope</div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.45);margin-top:2px"><span class="hi">हिन्दी</span> · <span class="te">తెలుగు</span></div></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:20px;background:#070A1F;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)"></div><span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6)">Midnight</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:20px;background:#1B2368;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)"></div><span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6)">Indigo</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:20px;background:#4B5BFF;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)"></div><span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6)">Electric</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:20px;background:#43E3D0;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)"></div><span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6)">Aqua</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:20px;background:#3ED6A8;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)"></div><span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6)">Benefits</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:20px;background:#FF7A7E;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)"></div><span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6)">Red flags</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:20px;background:#FFCB73;border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)"></div><span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.6)">Fine print</span></div></div>
+</div>
+<div style="position:absolute;left:110px;top:400px;width:520px;text-align:center">
+      <img src="../screens/01_superapp_home.png" style="width:520px;transform:rotate(-2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">01</span>Super-app home (concept)</div>
+    </div><div style="position:absolute;left:690px;top:400px;width:520px;text-align:center">
+      <img src="../screens/02_home_dashboard.png" style="width:520px;transform:rotate(1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">02</span>Insuro home dashboard</div>
+    </div><div style="position:absolute;left:1270px;top:400px;width:520px;text-align:center">
+      <img src="../screens/03_policy_library.png" style="width:520px;transform:rotate(-1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">03</span>Policy Library</div>
+    </div><div style="position:absolute;left:1850px;top:400px;width:520px;text-align:center">
+      <img src="../screens/04_xray_summary.png" style="width:520px;transform:rotate(2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">04</span>Policy X-ray</div>
+    </div><div style="position:absolute;left:110px;top:1580px;width:520px;text-align:center">
+      <img src="../screens/05_xray_clause_detail.png" style="width:520px;transform:rotate(2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">05</span>X-ray clause detail</div>
+    </div><div style="position:absolute;left:690px;top:1580px;width:520px;text-align:center">
+      <img src="../screens/06_real_cover_value.png" style="width:520px;transform:rotate(-1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">06</span>Real Cover Value</div>
+    </div><div style="position:absolute;left:1270px;top:1580px;width:520px;text-align:center">
+      <img src="../screens/07_compare.png" style="width:520px;transform:rotate(1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">07</span>Compare 3 policies</div>
+    </div><div style="position:absolute;left:1850px;top:1580px;width:520px;text-align:center">
+      <img src="../screens/08_voice_quote_hindi.png" style="width:520px;transform:rotate(-2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">08</span>Voice quote in Hindi</div>
+    </div><div style="position:absolute;left:110px;top:2760px;width:520px;text-align:center">
+      <img src="../screens/09_upi_success_trip_cover.png" style="width:520px;transform:rotate(-2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">09</span>UPI success · ₹19 trip cover</div>
+    </div><div style="position:absolute;left:690px;top:2760px;width:520px;text-align:center">
+      <img src="../screens/10_claim_helper.png" style="width:520px;transform:rotate(1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">10</span>Claim Helper</div>
+    </div><div style="position:absolute;left:1270px;top:2760px;width:520px;text-align:center">
+      <img src="../screens/11_document_checker_tracker.png" style="width:520px;transform:rotate(-1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">11</span>Document checker & tracker</div>
+    </div><div style="position:absolute;left:1850px;top:2760px;width:520px;text-align:center">
+      <img src="../screens/12_claim_advocate.png" style="width:520px;transform:rotate(2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">12</span>Claim Advocate</div>
+    </div><div style="position:absolute;left:110px;top:3940px;width:520px;text-align:center">
+      <img src="../screens/13_advocate_letter_draft.png" style="width:520px;transform:rotate(2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">13</span>Advocate letter draft</div>
+    </div><div style="position:absolute;left:690px;top:3940px;width:520px;text-align:center">
+      <img src="../screens/14_autopay_renewal_recheck.png" style="width:520px;transform:rotate(-1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">14</span>UPI AutoPay renewal</div>
+    </div><div style="position:absolute;left:1270px;top:3940px;width:520px;text-align:center">
+      <img src="../screens/15_shop_shield.png" style="width:520px;transform:rotate(1.2deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">15</span>Shop Shield</div>
+    </div><div style="position:absolute;left:1850px;top:3940px;width:520px;text-align:center">
+      <img src="../screens/16_family_health_tier2.png" style="width:520px;transform:rotate(-2.0deg);filter:drop-shadow(0 50px 50px rgba(0,0,0,.6))">
+      <div style="margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;letter-spacing:-.01em"><span style="color:#7DF0E1">16</span>Family health · Tier 2</div>
+    </div>
+</body></html>

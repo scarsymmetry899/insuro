@@ -1,0 +1,161 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{
+ --navy-950:#05081A; --navy-900:#080D24; --navy-850:#0C1230; --navy-800:#111A42; --navy-700:#1A2660;
+ --indigo:#4B5BFF; --indigo-600:#3B49E6; --indigo-400:#7C88FF; --aqua:#43E3D0; --aqua-600:#12B5A3;
+ --ink:#0B1130; --ink-2:#3A4368; --muted:#6B7394; --line:#E6E9F5; --paper:#F4F6FC;
+ --ok:#16B37E; --warn:#F5A524; --danger:#E5484D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+svg{flex:none}
+body{font-family:'Manrope','Noto Sans Devanagari','Noto Sans Telugu',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01','cv11'}
+.hi{font-family:'Noto Sans Devanagari','Manrope',sans-serif}
+.te{font-family:'Noto Sans Telugu','Manrope',sans-serif}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* stage */
+body.stage{width:var(--W);height:var(--H);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background:
+  radial-gradient(60% 45% at 15% 8%, rgba(92,104,255,.55) 0%, rgba(92,104,255,0) 70%),
+  radial-gradient(50% 40% at 90% 85%, rgba(67,227,208,.28) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(70% 60% at 70% 20%, rgba(30,40,110,.9) 0%, rgba(30,40,110,0) 70%),
+  linear-gradient(160deg,#0B1133 0%,#070A1F 55%,#040612 100%);}
+body.stage.light{
+ background:
+  radial-gradient(55% 40% at 12% 5%, rgba(124,136,255,.45) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(45% 40% at 95% 90%, rgba(67,227,208,.35) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(50% 40% at 85% 10%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%),
+  linear-gradient(160deg,#E9EDFB 0%,#F4F6FC 50%,#E3E8F8 100%);}
+body.stage:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.stage.light:after{opacity:.06;mix-blend-mode:multiply}
+.stagewrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.cap{margin-top:34px;text-align:center;max-width:760px}
+.cap .k{font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#7FE9DC}
+.cap b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:#fff;margin-top:8px}
+.cap span{display:block;font-size:17px;color:rgba(255,255,255,.62);margin-top:6px;font-weight:500}
+.light .cap .k{color:#3B49E6}.light .cap b{color:#0B1130}.light .cap span{color:#4A537A}
+/* frames */
+.shadow{filter:drop-shadow(0 60px 70px rgba(0,0,0,.55)) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.light .shadow{filter:drop-shadow(0 60px 60px rgba(20,28,80,.30)) drop-shadow(0 16px 20px rgba(20,28,80,.18))}
+.ip{position:relative;width:424px;height:878px;border-radius:64px;padding:7px;
+ background:linear-gradient(145deg,#5b5e66 0%,#2a2c31 18%,#6d7078 38%,#1d1f24 60%,#55585f 82%,#2c2e33 100%);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22), inset 0 0 0 4px #0a0a0c}
+.ip .bz{position:relative;width:410px;height:864px;border-radius:58px;background:#000;padding:10px}
+.ip .scr{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden}
+.ip .island{position:absolute;top:21px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:50}
+.ip .island:after{content:'';position:absolute;right:12px;top:11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1d2748,#05060c 70%)}
+.ip .sidekey{position:absolute;background:linear-gradient(90deg,#3a3c42,#6a6d75,#3a3c42);border-radius:3px}
+.px{position:relative;width:420px;height:876px;border-radius:52px;padding:5px;
+ background:linear-gradient(145deg,#8b8e96 0%,#3c3e44 20%,#a3a6ad 42%,#303238 64%,#7d8087 86%,#3a3c41 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), inset 0 0 0 3px #0b0b0d}
+.px .bz{position:relative;width:410px;height:866px;border-radius:48px;background:#000;padding:10px}
+.px .scr{position:relative;width:390px;height:846px;border-radius:38px;overflow:hidden}
+.px .hole{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1c2442,#03040a 70%);z-index:50;box-shadow:0 0 0 2px #000}
+/* screen base */
+.s{position:absolute;inset:0;overflow:hidden;color:var(--ink)}
+.s.light{background:
+  radial-gradient(70% 40% at 100% 0%, rgba(124,136,255,.22) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(60% 35% at 0% 30%, rgba(67,227,208,.12) 0%, rgba(67,227,208,0) 70%),
+  linear-gradient(180deg,#F7F8FD 0%,#EEF1FA 100%)}
+.s.dark{color:#fff;background:
+  radial-gradient(90% 45% at 80% -5%, rgba(91,104,255,.55) 0%, rgba(91,104,255,0) 65%),
+  radial-gradient(70% 40% at -10% 35%, rgba(67,227,208,.20) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(80% 50% at 50% 110%, rgba(75,60,200,.35) 0%, rgba(75,60,200,0) 70%),
+  linear-gradient(180deg,#0A0F2C 0%,#06091C 100%)}
+.s:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;z-index:40;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sb{position:relative;z-index:45;height:54px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.sb .r{display:flex;gap:6px;align-items:center}
+.content{position:relative;z-index:5;padding:0 20px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 34px -16px rgba(18,26,80,.28),0 2px 6px rgba(18,26,80,.05);border-radius:24px}
+.dglass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.045));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -20px rgba(0,0,0,.7);border-radius:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;letter-spacing:.005em;white-space:nowrap}
+.light .chip.soft{background:#EEF0FF;color:#3340C9}
+.light .chip.ok{background:#E2F7EF;color:#0B7A55}
+.light .chip.warn{background:#FFF3DC;color:#9A6208}
+.dark .chip.soft{background:rgba(124,136,255,.18);color:#C3CAFF;border:1px solid rgba(160,170,255,.18)}
+.dark .chip.ok{background:rgba(67,227,208,.14);color:#7FE9DC;border:1px solid rgba(67,227,208,.22)}
+.dark .chip.warn{background:rgba(245,165,36,.16);color:#FFCB73;border:1px solid rgba(245,165,36,.25)}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.01em;position:relative;overflow:hidden}
+.btn.pri{color:#fff;background:linear-gradient(135deg,#6B78FF 0%,#4452F0 50%,#2E39C9 100%);box-shadow:0 16px 30px -12px rgba(59,73,230,.7), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn.pri:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 50%)}
+.btn.aqua{color:#04141A;background:linear-gradient(135deg,#7DF0E1,#2FD3C0 60%,#16B5A4);box-shadow:0 16px 34px -12px rgba(67,227,208,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #E1E5F2;box-shadow:0 6px 16px -10px rgba(18,26,80,.3)}
+.btn.dsec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.h-title{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.muted{color:var(--muted)}
+.dark .muted{color:rgba(255,255,255,.6)}
+.small{font-size:12px;font-weight:600}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.iconbtn{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.light .iconbtn{background:rgba(255,255,255,.8);border:1px solid #E6E9F5;box-shadow:0 4px 12px -6px rgba(18,26,80,.25)}
+.dark .iconbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.035em}
+.mark{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#7C88FF,#3B49E6 60%,#222C9E);box-shadow:0 8px 18px -8px rgba(59,73,230,.8), inset 0 1px 0 rgba(255,255,255,.4)}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;height:68px;border-radius:26px;display:flex;align-items:center;justify-content:space-around;z-index:30;padding:0 8px}
+.tabbar .t{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:700;width:62px}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:46}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;position:relative;flex:none}
+/* final semantic pills */
+.light .chip.ben{background:#E2F7EF;color:#0B7A55;border:1px solid #C6EEDD}
+.dark .chip.ben{background:rgba(62,214,168,.15);color:#6EE7BE;border:1px solid rgba(62,214,168,.28)}
+.light .chip.red{background:#FFECEE;color:#C2323A;border:1px solid #FFD3D6}
+.dark .chip.red{background:rgba(255,107,107,.15);color:#FF9A9A;border:1px solid rgba(255,107,107,.3)}
+.light .chip.fine{background:#F1F2F7;color:#5B6386;border:1px solid #E1E4EF}
+.dark .chip.fine{background:rgba(255,255,255,.08);color:#C6CBE3;border:1px solid rgba(255,255,255,.14)}
+.light .chip.fine.amb{background:#FFF3DC;color:#9A6208;border-color:#F8E1B0}
+.dark .chip.fine.amb{background:rgba(245,165,36,.15);color:#FFCB73;border-color:rgba(245,165,36,.28)}
+.sm{font-size:10.5px!important;padding:4px 8px!important;gap:4px!important}
+
+html,body{background:transparent!important} .shadow{filter:none!important} body{margin:0;padding:0;display:inline-block}</style></head><body><div class="shadow"><div class="ip"><div class="sidekey" style="left:-3px;top:170px;width:4px;height:32px"></div><div class="sidekey" style="left:-3px;top:222px;width:4px;height:58px"></div><div class="sidekey" style="left:-3px;top:292px;width:4px;height:58px"></div><div class="sidekey" style="right:-3px;top:250px;width:4px;height:92px"></div><div class="bz"><div class="scr"><div class="sb" style="color:#fff;"><span style="margin-left:6px">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".6" y=".6" width="22" height="11.8" rx="3.6" fill="none" stroke="#fff" opacity=".4"/><rect x="2.2" y="2.2" width="16" height="8.6" rx="2.2" fill="#fff"/><path d="M24.4 4.4v4.2c1-.4 1.6-1.1 1.6-2.1s-.6-1.7-1.6-2.1z" fill="#fff" opacity=".45"/></svg></span></div>
+<div class="s light" style="position:absolute;inset:0">
+<div style="position:absolute;top:0;left:0;right:0;height:128px;background:radial-gradient(80% 80% at 85% 0%,rgba(91,104,255,.75),transparent 60%),radial-gradient(60% 60% at 0% 40%,rgba(67,227,208,.28),transparent 65%),linear-gradient(170deg,#0A0F2C,#121A4A 70%,#18225E);border-radius:0 0 36px 36px"></div>
+<div style="height:54px"></div>
+<div class="content row between" style="margin-top:4px;color:#fff">
+ <div class="iconbtn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+ <div style="text-align:center;min-width:0"><div style="font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap">Renewals</div><div style="font-size:11.5px;font-weight:600;color:rgba(255,255,255,.62);margin-top:1px;white-space:nowrap">UPI AutoPay · sample</div></div>
+ <div class="iconbtn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg></div></div>
+
+<div class="content" style="margin-top:12px"><div style="position:relative;border-radius:26px;padding:16px 18px;overflow:hidden;background:radial-gradient(80% 90% at 100% 0%,rgba(67,227,208,.28),transparent 60%),linear-gradient(150deg,#10184A,#1E2A78 60%,#2E3DB0);color:#fff;box-shadow:0 24px 40px -20px rgba(11,17,48,.7), inset 0 1px 0 rgba(255,255,255,.16)">
+ <div style="position:absolute;right:-20px;bottom:-30px;width:150px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(124,136,255,.4),transparent 70%)"></div>
+ <div class="row between"><span class="row" style="gap:7px"><div class="mark" style="width:24px;height:24px;border-radius:7.4399999999999995px"><svg width="14.879999999999999" height="14.879999999999999" viewBox="0 0 24 24"><path d="M12 2.6l7.6 2.9v5.8c0 4.7-3.1 8.4-7.6 10.1-4.5-1.7-7.6-5.4-7.6-10.1V5.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" opacity=".95"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2" fill="none" stroke="#7DF0E1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b style="font-size:13px">UPI AutoPay</b></span><span class="chip ok sm">Active</span></div>
+ <div class="row" style="gap:12px;align-items:baseline;margin-top:14px"><span class="num" style="font-size:36px;font-weight:800;letter-spacing:-.03em">₹2,184</span><span style="font-size:12.5px;font-weight:700;color:rgba(255,255,255,.65)">/ year</span></div>
+ <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.7);margin-top:2px">Two-wheeler · Sample General Insurance</div>
+ <div class="row between" style="margin-top:16px">
+  <div><div class="eyebrow" style="font-size:9px;color:rgba(255,255,255,.55)">Next debit</div><div class="num" style="font-size:14px;font-weight:800;margin-top:2px">20 Dec 2026</div></div>
+  <div><div class="eyebrow" style="font-size:9px;color:rgba(255,255,255,.55)">Max amount</div><div class="num" style="font-size:14px;font-weight:800;margin-top:2px">₹5,000</div></div>
+  <div><div class="eyebrow" style="font-size:9px;color:rgba(255,255,255,.55)">Mandate</div><div class="num" style="font-size:14px;font-weight:800;margin-top:2px">•••• 4821</div></div>
+ </div></div></div>
+
+<div class="content" style="margin-top:12px"><div class="row" style="gap:12px;padding:11px 13px;border-radius:18px;background:linear-gradient(160deg,#FFF8EA,#FFF1D6);border:1px solid #F8E1B0;align-items:center">
+ <div style="position:relative;width:52px;height:52px;flex:none"><svg width="52" height="52" viewBox="0 0 52 52" style="transform:rotate(-90deg)"><defs><linearGradient id="rn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5A524"/><stop offset="1" stop-color="#E5484D"/></linearGradient></defs><circle cx="26.0" cy="26.0" r="23.5" stroke="#F3DFB4" stroke-width="5" fill="none"/><circle cx="26.0" cy="26.0" r="23.5" stroke="url(#rn)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="29.5 147.7"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:17px;font-weight:800;color:#6E4A0C;line-height:1">6</span><span style="font-size:7.5px;font-weight:800;color:#9A6208">DAYS</span></div></div>
+ <div style="flex:1"><b style="font-size:14px;color:#6E4A0C">Renewal in 6 days</b><div class="row" style="gap:5px;margin-top:5px"><span class="chip fine amb sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9A6208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg> Alert on</span><span class="chip fine sm">Pause anytime</span></div></div>
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A6208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</div></div>
+
+<div class="content" style="margin-top:12px"><div class="glass" style="padding:13px;border-radius:22px">
+ <div class="row between"><b style="font-size:13.5px">Red-flag re-check</b><span class="chip ok sm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/><path d="M4 12h16"/></svg> Done today</span></div>
+ <div class="row" style="gap:10px;margin-top:11px;padding:11px;border-radius:16px;background:#FFF4F4;border:1px solid #F8CFD2">
+  <span style="width:32px;height:32px;border-radius:11px;background:#FFECEE;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2323A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></span>
+  <div style="flex:1"><div style="font-size:13px;font-weight:800;color:#9E2530">New wording adds 10% co-pay</div><div class="row" style="gap:5px;margin-top:4px"><span class="chip red sm">Was 0%</span><span class="chip fine sm">Clause 6.3 · p.11</span></div></div>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C2323A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
+ <div class="row between" style="margin-top:9px;padding:4px 2px"><span class="row" style="gap:7px"><span class="chip ben sm"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 12 unchanged</span><span class="chip fine sm">3 fine print</span></span><span style="font-size:11.5px;font-weight:800;color:#3B49E6">See full X-ray →</span></div>
+</div></div>
+
+<div class="content row" style="gap:9px;margin-top:12px">
+ <div class="glass" style="flex:1;padding:10px 6px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:32px;height:32px;border-radius:11px;background:#FFF3DC;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A6208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5v14M15.5 5v14"/></svg></span><span style="font-size:11px;font-weight:800;color:#232B55">Pause</span></div><div class="glass" style="flex:1;padding:10px 6px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:32px;height:32px;border-radius:11px;background:#FFECEE;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C2323A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span style="font-size:11px;font-weight:800;color:#232B55">Cancel</span></div><div class="glass" style="flex:1;padding:10px 6px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:32px;height:32px;border-radius:11px;background:#EAEDFF;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B49E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></span><span style="font-size:11px;font-weight:800;color:#232B55">Switch plan</span></div>
+</div>
+
+<div class="content" style="margin-top:12px"><div class="glass" style="padding:9px 13px;border-radius:20px">
+ <div class="row between" style="margin-bottom:7px"><b style="font-size:13px">Other mandates</b><span class="chip fine sm">2 more</span></div>
+ <div class="row" style="gap:8px">
+  <div class="row" style="flex:1;gap:8px;padding:8px;border-radius:14px;background:#F5F6FB"><span style="width:28px;height:28px;border-radius:9px;background:#EAEDFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B49E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 14.5 4 9a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 5.5-8 11-8 11z"/></svg></span><div style="min-width:0"><b style="font-size:11.5px;white-space:nowrap">Family health</b><div style="font-size:10px;font-weight:700;color:#0B7A55">No change</div></div></div>
+  <div class="row" style="flex:1;gap:8px;padding:8px;border-radius:14px;background:#F5F6FB"><span style="width:28px;height:28px;border-radius:9px;background:#EAEDFF;display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B49E6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M10 20v-6h4v6"/></svg></span><div style="min-width:0"><b style="font-size:11.5px;white-space:nowrap">Shop Shield</b><div style="font-size:10px;font-weight:700;color:#0B7A55">Active</div></div></div>
+ </div>
+</div></div>
+<div style="position:absolute;left:20px;right:20px;bottom:12px" class="row">
+ <div class="btn sec" style="width:104px;height:54px;border-radius:18px;margin-right:10px;font-size:15px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5v14M15.5 5v14"/></svg> Pause</div>
+ <div class="btn pri" style="flex:1;height:54px;border-radius:18px">Review &amp; renew · ₹2,184</div>
+</div>
+</div><div class="island"></div><div class="home-ind" style="background:rgba(11,17,48,.8)"></div></div></div></div></div></body></html>

@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{
+ --navy-950:#05081A; --navy-900:#080D24; --navy-850:#0C1230; --navy-800:#111A42; --navy-700:#1A2660;
+ --indigo:#4B5BFF; --indigo-600:#3B49E6; --indigo-400:#7C88FF; --aqua:#43E3D0; --aqua-600:#12B5A3;
+ --ink:#0B1130; --ink-2:#3A4368; --muted:#6B7394; --line:#E6E9F5; --paper:#F4F6FC;
+ --ok:#16B37E; --warn:#F5A524; --danger:#E5484D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+svg{flex:none}
+body{font-family:'Manrope','Noto Sans Devanagari','Noto Sans Telugu',sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:'ss01','cv11'}
+.hi{font-family:'Noto Sans Devanagari','Manrope',sans-serif}
+.te{font-family:'Noto Sans Telugu','Manrope',sans-serif}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* stage */
+body.stage{width:var(--W);height:var(--H);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background:
+  radial-gradient(60% 45% at 15% 8%, rgba(92,104,255,.55) 0%, rgba(92,104,255,0) 70%),
+  radial-gradient(50% 40% at 90% 85%, rgba(67,227,208,.28) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(70% 60% at 70% 20%, rgba(30,40,110,.9) 0%, rgba(30,40,110,0) 70%),
+  linear-gradient(160deg,#0B1133 0%,#070A1F 55%,#040612 100%);}
+body.stage.light{
+ background:
+  radial-gradient(55% 40% at 12% 5%, rgba(124,136,255,.45) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(45% 40% at 95% 90%, rgba(67,227,208,.35) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(50% 40% at 85% 10%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%),
+  linear-gradient(160deg,#E9EDFB 0%,#F4F6FC 50%,#E3E8F8 100%);}
+body.stage:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body.stage.light:after{opacity:.06;mix-blend-mode:multiply}
+.stagewrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.cap{margin-top:34px;text-align:center;max-width:760px}
+.cap .k{font-size:15px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#7FE9DC}
+.cap b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:#fff;margin-top:8px}
+.cap span{display:block;font-size:17px;color:rgba(255,255,255,.62);margin-top:6px;font-weight:500}
+.light .cap .k{color:#3B49E6}.light .cap b{color:#0B1130}.light .cap span{color:#4A537A}
+/* frames */
+.shadow{filter:drop-shadow(0 60px 70px rgba(0,0,0,.55)) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.light .shadow{filter:drop-shadow(0 60px 60px rgba(20,28,80,.30)) drop-shadow(0 16px 20px rgba(20,28,80,.18))}
+.ip{position:relative;width:424px;height:878px;border-radius:64px;padding:7px;
+ background:linear-gradient(145deg,#5b5e66 0%,#2a2c31 18%,#6d7078 38%,#1d1f24 60%,#55585f 82%,#2c2e33 100%);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22), inset 0 0 0 4px #0a0a0c}
+.ip .bz{position:relative;width:410px;height:864px;border-radius:58px;background:#000;padding:10px}
+.ip .scr{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden}
+.ip .island{position:absolute;top:21px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:50}
+.ip .island:after{content:'';position:absolute;right:12px;top:11px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1d2748,#05060c 70%)}
+.ip .sidekey{position:absolute;background:linear-gradient(90deg,#3a3c42,#6a6d75,#3a3c42);border-radius:3px}
+.px{position:relative;width:420px;height:876px;border-radius:52px;padding:5px;
+ background:linear-gradient(145deg,#8b8e96 0%,#3c3e44 20%,#a3a6ad 42%,#303238 64%,#7d8087 86%,#3a3c41 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), inset 0 0 0 3px #0b0b0d}
+.px .bz{position:relative;width:410px;height:866px;border-radius:48px;background:#000;padding:10px}
+.px .scr{position:relative;width:390px;height:846px;border-radius:38px;overflow:hidden}
+.px .hole{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1c2442,#03040a 70%);z-index:50;box-shadow:0 0 0 2px #000}
+/* screen base */
+.s{position:absolute;inset:0;overflow:hidden;color:var(--ink)}
+.s.light{background:
+  radial-gradient(70% 40% at 100% 0%, rgba(124,136,255,.22) 0%, rgba(124,136,255,0) 70%),
+  radial-gradient(60% 35% at 0% 30%, rgba(67,227,208,.12) 0%, rgba(67,227,208,0) 70%),
+  linear-gradient(180deg,#F7F8FD 0%,#EEF1FA 100%)}
+.s.dark{color:#fff;background:
+  radial-gradient(90% 45% at 80% -5%, rgba(91,104,255,.55) 0%, rgba(91,104,255,0) 65%),
+  radial-gradient(70% 40% at -10% 35%, rgba(67,227,208,.20) 0%, rgba(67,227,208,0) 70%),
+  radial-gradient(80% 50% at 50% 110%, rgba(75,60,200,.35) 0%, rgba(75,60,200,0) 70%),
+  linear-gradient(180deg,#0A0F2C 0%,#06091C 100%)}
+.s:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;z-index:40;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sb{position:relative;z-index:45;height:54px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.sb .r{display:flex;gap:6px;align-items:center}
+.content{position:relative;z-index:5;padding:0 20px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 14px 34px -16px rgba(18,26,80,.28),0 2px 6px rgba(18,26,80,.05);border-radius:24px}
+.dglass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.045));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -20px rgba(0,0,0,.7);border-radius:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:700;letter-spacing:.005em;white-space:nowrap}
+.light .chip.soft{background:#EEF0FF;color:#3340C9}
+.light .chip.ok{background:#E2F7EF;color:#0B7A55}
+.light .chip.warn{background:#FFF3DC;color:#9A6208}
+.dark .chip.soft{background:rgba(124,136,255,.18);color:#C3CAFF;border:1px solid rgba(160,170,255,.18)}
+.dark .chip.ok{background:rgba(67,227,208,.14);color:#7FE9DC;border:1px solid rgba(67,227,208,.22)}
+.dark .chip.warn{background:rgba(245,165,36,.16);color:#FFCB73;border:1px solid rgba(245,165,36,.25)}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.01em;position:relative;overflow:hidden}
+.btn.pri{color:#fff;background:linear-gradient(135deg,#6B78FF 0%,#4452F0 50%,#2E39C9 100%);box-shadow:0 16px 30px -12px rgba(59,73,230,.7), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn.pri:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 50%)}
+.btn.aqua{color:#04141A;background:linear-gradient(135deg,#7DF0E1,#2FD3C0 60%,#16B5A4);box-shadow:0 16px 34px -12px rgba(67,227,208,.6), inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #E1E5F2;box-shadow:0 6px 16px -10px rgba(18,26,80,.3)}
+.btn.dsec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.h-title{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.muted{color:var(--muted)}
+.dark .muted{color:rgba(255,255,255,.6)}
+.small{font-size:12px;font-weight:600}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.iconbtn{width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.light .iconbtn{background:rgba(255,255,255,.8);border:1px solid #E6E9F5;box-shadow:0 4px 12px -6px rgba(18,26,80,.25)}
+.dark .iconbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.035em}
+.mark{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#7C88FF,#3B49E6 60%,#222C9E);box-shadow:0 8px 18px -8px rgba(59,73,230,.8), inset 0 1px 0 rgba(255,255,255,.4)}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;height:68px;border-radius:26px;display:flex;align-items:center;justify-content:space-around;z-index:30;padding:0 8px}
+.tabbar .t{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:700;width:62px}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:46}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;position:relative;flex:none}
+/* final semantic pills */
+.light .chip.ben{background:#E2F7EF;color:#0B7A55;border:1px solid #C6EEDD}
+.dark .chip.ben{background:rgba(62,214,168,.15);color:#6EE7BE;border:1px solid rgba(62,214,168,.28)}
+.light .chip.red{background:#FFECEE;color:#C2323A;border:1px solid #FFD3D6}
+.dark .chip.red{background:rgba(255,107,107,.15);color:#FF9A9A;border:1px solid rgba(255,107,107,.3)}
+.light .chip.fine{background:#F1F2F7;color:#5B6386;border:1px solid #E1E4EF}
+.dark .chip.fine{background:rgba(255,255,255,.08);color:#C6CBE3;border:1px solid rgba(255,255,255,.14)}
+.light .chip.fine.amb{background:#FFF3DC;color:#9A6208;border-color:#F8E1B0}
+.dark .chip.fine.amb{background:rgba(245,165,36,.15);color:#FFCB73;border-color:rgba(245,165,36,.28)}
+.sm{font-size:10.5px!important;padding:4px 8px!important;gap:4px!important}
+
+html,body{background:transparent!important} .shadow{filter:none!important} body{margin:0;padding:0;display:inline-block}</style></head><body><div class="shadow"><div class="ip"><div class="sidekey" style="left:-3px;top:170px;width:4px;height:32px"></div><div class="sidekey" style="left:-3px;top:222px;width:4px;height:58px"></div><div class="sidekey" style="left:-3px;top:292px;width:4px;height:58px"></div><div class="sidekey" style="right:-3px;top:250px;width:4px;height:92px"></div><div class="bz"><div class="scr"><div class="sb" style="color:#fff;"><span style="margin-left:6px">9:41</span><span class="r"><svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".6" y=".6" width="22" height="11.8" rx="3.6" fill="none" stroke="#fff" opacity=".4"/><rect x="2.2" y="2.2" width="16" height="8.6" rx="2.2" fill="#fff"/><path d="M24.4 4.4v4.2c1-.4 1.6-1.1 1.6-2.1s-.6-1.7-1.6-2.1z" fill="#fff" opacity=".45"/></svg></span></div>
+<div class="s dark" style="position:absolute;inset:0">
+<div style="height:54px"></div>
+<div class="content row between" style="margin-top:6px">
+ <div class="row" style="gap:11px"><div class="av" style="width:44px;height:44px;background:linear-gradient(145deg,#FFB36B,#F08A3C);font-size:14px;box-shadow:0 0 0 2px rgba(255,255,255,.18)">RS</div>
+  <div><div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.6)">Good evening</div><div style="font-size:19px;font-weight:800;letter-spacing:-.025em">Rohan Sample</div></div></div>
+ <div class="row" style="gap:8px"><div class="mark" style="width:32px;height:32px;border-radius:9.92px"><svg width="19.84" height="19.84" viewBox="0 0 24 24"><path d="M12 2.6l7.6 2.9v5.8c0 4.7-3.1 8.4-7.6 10.1-4.5-1.7-7.6-5.4-7.6-10.1V5.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" opacity=".95"/><path d="M8.4 12.2l2.6 2.6 4.8-5.2" fill="none" stroke="#7DF0E1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="iconbtn" style="position:relative"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#43E3D0;box-shadow:0 0 0 3px rgba(67,227,208,.25)"></span></div></div>
+</div>
+
+<div class="content" style="margin-top:14px"><div style="position:relative;border-radius:28px;padding:18px 18px;overflow:hidden;background:linear-gradient(140deg,#2A3496 0%,#1B2368 45%,#0E1440 100%);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 50px -24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.2)">
+ <div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 45%,transparent 58%)"></div>
+ <div style="position:absolute;right:-40px;bottom:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(67,227,208,.32),transparent 68%)"></div>
+ <div class="row between" style="position:relative">
+  <div style="flex:1"><div class="eyebrow" style="color:rgba(255,255,255,.6);font-size:10.5px">Protection score</div>
+   <div style="font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:6px;line-height:1.15">Partly<br>protected</div>
+   <div class="row" style="gap:5px;margin-top:12px"><span class="chip fine sm">3 policies</span><span class="chip red sm">5 flags</span></div></div>
+  <div style="position:relative;width:132px;height:132px;flex:none"><svg width="132" height="132" viewBox="0 0 132 132" style="transform:rotate(-90deg)"><defs><linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DF0E1"/><stop offset="1" stop-color="#6B78FF"/></linearGradient></defs><circle cx="66.0" cy="66.0" r="60.0" stroke="rgba(255,255,255,.12)" stroke-width="12" fill="none"/><circle cx="66.0" cy="66.0" r="60.0" stroke="url(#hs)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="256.4 377.0"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:36px;font-weight:800;line-height:1">68</span><span style='font-size:9px;font-weight:800;opacity:.6;letter-spacing:.1em;margin-top:3px'>OF 100</span></div></div>
+ </div>
+</div></div>
+
+<div class="content row between" style="margin-top:16px;margin-bottom:9px"><b style="font-size:15px;letter-spacing:-.01em">Cover gaps</b><span style="font-size:12px;font-weight:800;color:#7DF0E1">2</span></div>
+<div class="content row" style="gap:10px;align-items:stretch">
+ <div class="dglass" style="flex:1;padding:13px 13px 12px;border-radius:22px;min-width:0">
+ <div class="row between"><div style="width:38px;height:38px;border-radius:13px;background:rgba(255,107,107,.15);display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FF9A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 2.8v5.9c0 4.6-3.1 8.2-7.5 9.7-4.4-1.5-7.5-5.1-7.5-9.7V5.6z"/><path d="M12 9v5M9.5 11.5h5"/></svg></div><span class="chip red sm">Gap</span></div>
+ <div style="font-size:13.5px;font-weight:800;margin-top:10px;line-height:1.3">No accident cover</div>
+ <div style="font-size:11px;font-weight:700;color:#7DF0E1;margin-top:6px">See plans →</div></div>
+ <div class="dglass" style="flex:1;padding:13px 13px 12px;border-radius:22px;min-width:0">
+ <div class="row between"><div style="width:38px;height:38px;border-radius:13px;background:rgba(255,107,107,.15);display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FF9A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20S4 14.5 4 9a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 5.5-8 11-8 11z"/></svg></div><span class="chip red sm">Gap</span></div>
+ <div style="font-size:13.5px;font-weight:800;margin-top:10px;line-height:1.3">Low health cover</div>
+ <div style="font-size:11px;font-weight:700;color:#7DF0E1;margin-top:6px">Compare top-ups →</div></div>
+</div>
+
+<div class="content" style="margin-top:12px"><div class="row" style="gap:11px;padding:12px 13px;border-radius:20px;background:linear-gradient(150deg,rgba(245,165,36,.18),rgba(245,165,36,.08));border:1px solid rgba(245,165,36,.3)">
+ <div style="width:40px;height:40px;border-radius:13px;background:rgba(245,165,36,.2);display:flex;align-items:center;justify-content:center;flex:none"><img src="../assets/3d/bike.png" style="width:36px;height:36px;object-fit:contain"></div>
+ <div style="flex:1"><div style="font-size:13.5px;font-weight:800;color:#FFE0A6">Bike cover · 6 days left</div></div>
+ <span class="chip warn">₹2,184</span>
+ <span style="font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);padding:7px 11px;border-radius:11px">View</span></div></div>
+
+<div class="content" style="margin-top:12px"><div class="dglass row" style="padding:12px 13px;gap:12px;border-radius:22px">
+ <div style="position:relative;width:48px;height:48px;flex:none"><svg width="48" height="48" viewBox="0 0 48 48" style="transform:rotate(-90deg)"><defs><linearGradient id="hc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DF0E1"/><stop offset="1" stop-color="#6B78FF"/></linearGradient></defs><circle cx="24.0" cy="24.0" r="22.0" stroke="rgba(255,255,255,.12)" stroke-width="4" fill="none"/><circle cx="24.0" cy="24.0" r="22.0" stroke="url(#hc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="82.9 138.2"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:12px;font-weight:800;line-height:1">3/5</span></div></div>
+ <div style="flex:1"><div class="row" style="gap:6px"><span style="font-size:13.5px;font-weight:800">Claim CLM-2048</span><span style="width:6px;height:6px;border-radius:50%;background:#43E3D0;box-shadow:0 0 0 3px rgba(67,227,208,.22)"></span><span class="chip ok sm">Live</span></div>
+  <div class="row" style="gap:6px;margin-top:6px"><div class="av" style="width:20px;height:20px;font-size:8px;background:linear-gradient(145deg,#6B78FF,#3B49E6)">AM</div><span style="font-size:11.5px;font-weight:600;color:rgba(255,255,255,.6)">Bill review · by 19 Dec</span></div></div>
+ <span style="font-size:12px;font-weight:800;color:#7DF0E1;white-space:nowrap">Track →</span></div></div>
+
+<div class="content row between" style="margin-top:16px;margin-bottom:9px"><b style="font-size:15px;letter-spacing:-.01em">Your policies</b><span style="font-size:12px;font-weight:800;color:#7DF0E1">See all</span></div>
+<div class="content row" style="gap:10px">
+ <div class="dglass row" style="flex:1;padding:8px 4px 8px;border-radius:18px;flex-direction:column;justify-content:center;gap:5px;min-width:0">
+ <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center"><img src="../assets/3d/family.png" style="width:32px;height:32px;object-fit:contain"></div>
+ <div style="font-weight:800;font-size:11px;white-space:nowrap">Family Health</div></div><div class="dglass row" style="flex:1;padding:8px 4px 8px;border-radius:18px;flex-direction:column;justify-content:center;gap:5px;min-width:0">
+ <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center"><img src="../assets/3d/bike.png" style="width:32px;height:32px;object-fit:contain"></div>
+ <div style="font-weight:800;font-size:11px;white-space:nowrap">Two-wheeler</div></div><div class="dglass row" style="flex:1;padding:8px 4px 8px;border-radius:18px;flex-direction:column;justify-content:center;gap:5px;min-width:0">
+ <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center"><img src="../assets/3d/shop.png" style="width:32px;height:32px;object-fit:contain"></div>
+ <div style="font-weight:800;font-size:11px;white-space:nowrap">Shop Shield</div></div>
+</div>
+<div class="tabbar dglass" style="border-radius:28px;justify-content:space-between;padding:0 6px"><div style="position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,#7DF0E1,#2FD3C0 55%,#16B5A4);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 26px -8px rgba(67,227,208,.7),0 0 0 6px rgba(8,13,36,.95),inset 0 1px 0 rgba(255,255,255,.6)"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#04141A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3.5"/></svg></div><div class="t" style="color:#7DF0E1;flex:1"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#7DF0E1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l8-7 8 7V20a1 1 0 01-1 1h-4.5v-6h-5v6H5a1 1 0 01-1-1z"/></svg>Home</div><div class="t" style="color:rgba(255,255,255,.5);flex:1"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM8 8h7"/></svg>Library</div><div style="width:62px"></div><div class="t" style="color:rgba(255,255,255,.5);flex:1"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Claims</div><div class="t" style="color:rgba(255,255,255,.5);flex:1"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Profile</div></div>
+</div><div class="island"></div><div class="home-ind" style="background:rgba(255,255,255,.75)"></div></div></div></div></div></body></html>
