@@ -1,8 +1,8 @@
 "use client";
 
-import React, { use } from "react";
+import React, { use, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, CheckCircle2, Upload } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Upload, Loader2 } from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
@@ -18,6 +18,47 @@ export default function ClaimDocumentsTrackerPage({
   const { id } = use(params);
   const claim = DEMO_CLAIM_2048;
 
+  const [docs, setDocs] = useState(claim.documents);
+  const [checking, setChecking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleUploadCheck = async (file: File | undefined) => {
+    if (!file) return;
+    setChecking(true);
+    setError(null);
+    try {
+      const form = new FormData();
+      form.append("consent", "true");
+      form.append("file", file);
+      const res = await fetch("/api/claims/check-document", {
+        method: "POST",
+        body: form,
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Document check failed.");
+      } else if (Array.isArray(data.pages) && data.pages.length > 0) {
+        const first = data.pages[0];
+        setDocs((prev) => [
+          {
+            id: `doc-${Date.now()}`,
+            kind: `${first.document_type || file.name}`,
+            required: true,
+            check_status: data.overall === "passed" ? "passed" : "fix_needed",
+            issues: first.issues || [],
+          },
+          ...prev,
+        ]);
+      }
+    } catch {
+      setError("Network error while checking document.");
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  const hasIssue = docs.some((d) => d.check_status === "fix_needed");
+
   return (
     <PhoneShell
       theme="light"
@@ -28,34 +69,57 @@ export default function ClaimDocumentsTrackerPage({
       }
     >
       <ScreenHeader
-        title={`Documents & Tracker`}
+        title="Documents & Tracker"
         subtitle={`${claim.claim_no} · ${claim.patient_name}`}
         backHref="/claims/new"
       />
 
       {/* Action needed */}
-      <div className="rounded-[22px] p-4 bg-[#FFECEE] border border-[#FFD3D6] mb-3.5 space-y-2">
-        <div className="flex items-center gap-2 text-[#C2323A] font-extrabold text-[13.5px]">
-          <AlertTriangle size={17} />
-          <span>Action needed · Re-upload blurry bill</span>
+      {hasIssue ? (
+        <div className="rounded-[22px] p-4 bg-[#FFECEE] border border-[#FFD3D6] mb-3.5 space-y-2">
+          <div className="flex items-center gap-2 text-[#C2323A] font-extrabold text-[13.5px]">
+            <AlertTriangle size={17} />
+            <span>Action needed · Re-upload blurry bill</span>
+          </div>
+          <p className="text-[12.5px] text-[#8F2128]">
+            Page 2 of the final hospital bill is too blurry to read item totals. Fix before TPA review.
+          </p>
+          <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C2323A] text-white text-[12px] font-bold cursor-pointer">
+            {checking ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+            <span>{checking ? "Checking with AI..." : "Re-upload clear photo"}</span>
+            <input
+              type="file"
+              accept="image/*,application/pdf"
+              className="hidden"
+              onChange={(e) => void handleUploadCheck(e.target.files?.[0])}
+            />
+          </label>
         </div>
-        <p className="text-[12.5px] text-[#8F2128]">
-          Page 2 of the final hospital bill is too blurry to read item totals. Fix before TPA review.
-        </p>
-        <button
-          type="button"
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C2323A] text-white text-[12px] font-bold cursor-pointer"
-        >
-          <Upload size={14} /> Re-upload clear photo
-        </button>
-      </div>
+      ) : null}
+
+      {error ? (
+        <div className="p-3 rounded-2xl bg-[#FFECEE] border border-[#FFD3D6] text-[12px] text-[#C2323A] mb-3">
+          {error}
+        </div>
+      ) : null}
 
       {/* Document checklist */}
       <GlassCard className="mb-3.5 space-y-2.5">
-        <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted">
-          AI Document Checker
-        </p>
-        {claim.documents.map((doc) => (
+        <div className="flex items-center justify-between">
+          <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-muted">
+            AI Document Checker
+          </p>
+          <label className="text-[11.5px] font-bold text-indigo-600 cursor-pointer hover:underline">
+            + Check new file
+            <input
+              type="file"
+              accept="image/*,application/pdf"
+              className="hidden"
+              onChange={(e) => void handleUploadCheck(e.target.files?.[0])}
+            />
+          </label>
+        </div>
+        {docs.map((doc) => (
           <div
             key={doc.id}
             className="flex items-start justify-between gap-2 py-2 border-b last:border-b-0 border-line"

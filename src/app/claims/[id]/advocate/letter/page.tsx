@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { Copy, Mail, Check } from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
@@ -16,18 +16,34 @@ export default function AdvocateLetterDraftPage({
 }) {
   const { id } = use(params);
   const [copied, setCopied] = useState(false);
+  const [subject, setSubject] = useState(
+    `Appeal against rejection of Claim ${id.toUpperCase()} (Cataract Day Care Surgery)`
+  );
   const [body, setBody] = useState(
     `To,\nThe Grievance Redressal Officer,\nSample Health General Insurance Co. Ltd.\n\nSubject: Appeal against rejection of Claim ${id.toUpperCase()} (Cataract Day Care Surgery)\n\nDear Sir/Madam,\n\nI am writing to formally request a reconsideration of the rejection of Claim ${id.toUpperCase()} for my father, Ramesh (age 63), under Family Floater Care (₹5L).\n\n1. Day Care Eligibility (Cl. 2.4, p.6): Cataract is explicitly listed among 540+ covered Day Care procedures that do not require 24-hour hospitalisation.\n\n2. Continuous Renewal Past Waiting Period (Cl. 4.1, p.11): The policy has been continuously active for 38 months since Oct 2023, well beyond the 24-month specific illness waiting period.\n\nPlease review the attached discharge summary and renewal certificates and process the admissible amount of ₹32,000 within 15 days under IRDAI Protection of Policyholders' Interests Regulations, 2024.\n\nSincerely,\nRohan`
   );
 
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(`insuro_draft_${id}`);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.subject) setSubject(parsed.subject);
+        if (parsed.body) setBody(parsed.body);
+      }
+    } catch {
+      // Keep default template
+    }
+  }, [id]);
+
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(body);
+    await navigator.clipboard.writeText(`${subject}\n\n${body}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const mailtoHref = `mailto:grievance@insurer.example.com?subject=${encodeURIComponent(
-    `Appeal for Claim ${id.toUpperCase()}`
+    subject
   )}&body=${encodeURIComponent(body)}`;
 
   return (
@@ -61,10 +77,16 @@ export default function AdvocateLetterDraftPage({
           </Chip>
           <span className="text-[11px] font-bold text-muted">Insuro never sends emails</span>
         </div>
+        <input
+          type="text"
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
+          className="w-full text-[12.5px] font-bold text-ink bg-paper/70 border border-line rounded-xl px-3 py-2 focus:outline-none focus:border-indigo"
+        />
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          rows={11}
+          rows={10}
           className="w-full text-[12.5px] leading-relaxed text-ink bg-paper/70 border border-line rounded-2xl p-3 focus:outline-none focus:border-indigo"
         />
       </GlassCard>

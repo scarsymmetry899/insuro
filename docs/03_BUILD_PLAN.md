@@ -40,15 +40,15 @@ Global acceptance for every phase: `npm run build` and `npm run lint` pass; type
 - **Acceptance:** uploading a health policy PDF produces benefits, ranked red flags and fine print with verifiable citations, and a real-cover-value breakdown; compare works on real library data.
 
 ## Phase 3 · Claim Helper, document checker, tracker  [P0]
-- [ ] Claim Helper (10): text + voice input (browser STT first; Sarvam when key present) → pick matching saved policy → structured answer: covered (yes/no/partly), payout estimate, included / not included, watch-outs, best way to proceed, checklist, citations. "Talk to a human" when confidence is low.
-- [ ] Document checker (11): upload images/PDF → vision checks (blur, missing page, date/name mismatch, excluded items) with pass/fix states.
-- [ ] Claim tracker (11): 5 steps with owner, due date, status; "Action needed" card.
+- [x] Claim Helper (10): text + voice input (browser STT first; Sarvam when key present) → pick matching saved policy → structured answer: covered (yes/no/partly), payout estimate, included / not included, watch-outs, best way to proceed, checklist, citations. "Talk to a human" when confidence is low.
+- [x] Document checker (11): upload images/PDF → vision checks (blur, missing page, date/name mismatch, excluded items) with pass/fix states.
+- [x] Claim tracker (11): 5 steps with owner, due date, status; "Action needed" card.
 - **Acceptance:** "Papa ko cataract surgery" returns a cited, policy-grounded answer and creates a claim with checklist; a blurry page is flagged.
 
 ## Phase 4 · Claim Advocate  [P0]
-- [ ] Seed `regulations` with a few public IRDAI documents relevant to claim settlement / grievance redressal / Ombudsman (store title, source URL, short excerpt). TODO: confirm exact documents and clause references.
-- [ ] Argument builder (12): rejection letter upload/photo → extract reasons → rebut each with policy clauses + regulation citations → strength rating → evidence needed. **Rebuttal text visible** (R4). Tone and language selectors.
-- [ ] Letter draft (13): editable letter, attachments, escalation timeline with reminders, "Open in mail app" (`mailto:`) and copy. Never sends. "Not legal advice".
+- [x] Seed `regulations` with a few public IRDAI documents relevant to claim settlement / grievance redressal / Ombudsman (store title, source URL, short excerpt). TODO: confirm exact documents and clause references.
+- [x] Argument builder (12): rejection letter upload/photo → extract reasons → rebut each with policy clauses + regulation citations → strength rating → evidence needed. **Rebuttal text visible** (R4). Tone and language selectors.
+- [x] Letter draft (13): editable letter, attachments, escalation timeline with reminders, "Open in mail app" (`mailto:`) and copy. Never sends. "Not legal advice".
 - **Acceptance:** a sample rejection letter yields ≥2 cited rebuttals and an editable appeal letter in the chosen tone/language.
 
 > ✅ **Demo-able core reached after Phase 4.** Record a rough walkthrough at this point as a fallback.
