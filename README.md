@@ -30,15 +30,15 @@ Stage 1 needs: a one-page 8-point idea, a public Google Drive demo link, a GitHu
 
 ## Using this repo with Google Antigravity
 1. Clone and open the repo folder in Antigravity:
-   \`\`\`bash
+   ```bash
    git clone https://github.com/scarsymmetry899/insuro.git
    cd insuro
-   \`\`\`
-2. Antigravity reads [\`AGENTS.md\`](AGENTS.md) (and [\`GEMINI.md\`](GEMINI.md), which points to it). Workspace rules are in [\`.agent/rules/insuro.md\`](.agent/rules/insuro.md).
+   ```
+2. Antigravity reads [`AGENTS.md`](AGENTS.md) (and [`GEMINI.md`](GEMINI.md), which points to it). Workspace rules are in [`.agent/rules/insuro.md`](.agent/rules/insuro.md).
 3. Start with this instruction:
    > **Read AGENTS.md and follow it. Build Insuro phase by phase as in docs/03_BUILD_PLAN.md, matching the designs in design/screens, and tick off each task as you finish it.**
-4. Work phase by phase. After each phase the agent should run the build, compare against the mockups, tick the checkboxes in \`docs/03_BUILD_PLAN.md\` and commit.
-5. Copy \`.env.example\` to \`.env.local\` and fill in keys locally. Never commit keys.
+4. Work phase by phase. After each phase the agent should run the build, compare against the mockups, tick the checkboxes in `docs/03_BUILD_PLAN.md` and commit.
+5. Copy `.env.example` to `.env.local` and fill in keys locally. Never commit keys.
 
 ## Design gallery
 ![Insuro overview board: 16 screens](design/screens/overview_board.png)
@@ -71,7 +71,7 @@ Mockups use fictional sample data and no Paytm logo.
 - Simulated and labelled: UPI payments, UPI AutoPay, Soundbox settlement, insurer APIs, email sending
 
 ## Repo map
-\`\`\`
+```
 README.md                 this file
 AGENTS.md                 primary instructions for the coding agent
 GEMINI.md                 points to AGENTS.md
@@ -93,7 +93,7 @@ design/
   source/                 HTML/CSS source of the mockups
   assets/3d/              3D illustration assets (transparent PNG)
 supabase/schema.sql       database schema incl. pgvector
-\`\`\`
+```
 
 ## Disclaimer
 Insuro is a hackathon prototype. It does not provide financial or legal advice. All payments, mandates, settlements, insurer connections and emails are simulated. Policy information should always be verified against the insurer's latest wording.

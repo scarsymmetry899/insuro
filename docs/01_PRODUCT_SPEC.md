@@ -1,10 +1,10 @@
 # 01 · Insuro Product Spec (final, v2 + approved lighter design)
 
 > This is the authoritative product spec. It is build prompt **v2** (kept unchanged in
-> [\`docs/history/INSURO_BUILD_PROMPT_v2_original.md\`](history/INSURO_BUILD_PROMPT_v2_original.md)),
-> cleaned up and aligned with the approved lighter mockups in [\`design/screens/\`](../design/screens/).
+> [`docs/history/INSURO_BUILD_PROMPT_v2_original.md`](history/INSURO_BUILD_PROMPT_v2_original.md)),
+> cleaned up and aligned with the approved lighter mockups in [`design/screens/`](../design/screens/).
 > Where this spec and the mockups disagree, the "Resolutions" list in §0 wins.
-> v1 (history only): [\`docs/history/INSURO_BUILD_PROMPT_v1.md\`](history/INSURO_BUILD_PROMPT_v1.md).
+> v1 (history only): [`docs/history/INSURO_BUILD_PROMPT_v1.md`](history/INSURO_BUILD_PROMPT_v1.md).
 
 **One line:** Insuro is an AI insurance expert for Bharat. It reads the fine print of Indian policies, tells you in your own language what you're really covered for, helps you buy the right cover at the moment you need it, and fights your claim alongside you.
 
@@ -20,23 +20,23 @@
 
 | # | Topic | Decision for the build |
 |---|---|---|
-| R1 | Design reference | The **lighter** mockup set in \`design/screens/\` (final revision of the approved dark-navy system) is the design to match. The v2 prompt's "approved v2 dark navy" refers to the same design system; the lighter set is its final form. |
+| R1 | Design reference | The **lighter** mockup set in `design/screens/` (final revision of the approved dark-navy system) is the design to match. The v2 prompt's "approved v2 dark navy" refers to the same design system; the lighter set is its final form. |
 | R2 | Family Floater Care sum insured | Screen 03 (Policy Library) shows **₹10L** on the Family Floater Care card; screens 04–07 and the demo script use **₹5L**. **Use ₹5L** everywhere, including the library card. |
 | R3 | Spacing on 05, 07, 15 | Screens 05 (clause detail), 07 (compare) and 15 (Shop Shield) have small spacing gaps. Keep a consistent vertical rhythm (see [02_DESIGN_SYSTEM.md](02_DESIGN_SYSTEM.md) §Spacing) and make sure the bottom CTA never collides with content. |
 | R4 | Rebuttal text on 12 | On screen 12 (Claim Advocate) the "Insuro replies" rebuttal text is hidden behind the expand chevron. **Show the rebuttal text** (2–3 lines, expandable), not just citation chips. |
 | R5 | Sample counts | "54 sample policies", "14 benefits / 5 red flags / 6 fine print", scores (79, 86, 88, 58, 64, 68), payouts (₹2,61,500 etc.) are **fictional demo values** shown in the mockups. Real values must come from the AI analysis of the actual ingested wording; seed data may reproduce the mockup values only if the underlying seeded wording supports them, otherwise show the computed values. |
 | R6 | Paytm numbers | The v2 prompt mentions "500M+ users". Treat any Paytm figure as **TODO: cite a public source** before it appears in the pitch or README. Don't hard-code it in the app. |
 | R7 | Voice provider | Sarvam AI for Hindi/Telugu/English STT/TTS is the **default but not yet confirmed by Abhi**; build behind a provider interface with a browser Web Speech fallback. |
-| R8 | Repo owner | Whether the repo lives under \`scarsymmetry899\` is not yet confirmed by Abhi. The repo is currently private; it will be made public for submission only after Abhi approves. |
+| R8 | Repo owner | Whether the repo lives under `scarsymmetry899` is not yet confirmed by Abhi. The repo is currently private; it will be made public for submission only after Abhi approves. |
 
 ---
 
 ## 1. Design (approved direction)
-Match the lighter mockups in \`design/screens/\` (HTML/CSS source in \`design/source/\`). Tokens and components: [02_DESIGN_SYSTEM.md](02_DESIGN_SYSTEM.md).
+Match the lighter mockups in `design/screens/` (HTML/CSS source in `design/source/`). Tokens and components: [02_DESIGN_SYSTEM.md](02_DESIGN_SYSTEM.md).
 - Colours: midnight navy and indigo, with an electric-indigo accent and an aqua accent. Benefits use a **green** pill, red flags a **red/coral** pill, fine print a **grey** pill (amber variant for caution).
 - Fonts: Manrope for Latin text, Noto Sans Devanagari and Noto Sans Telugu for Indic text.
-- Style: glass cards, gradient glows, 3D assets from \`design/assets/3d/\`, progress rings.
-- Brand: "insuro." with the shield-and-check mark (inline SVG in \`design/source/build.py\`, function \`mark()\`).
+- Style: glass cards, gradient glows, 3D assets from `design/assets/3d/`, progress rings.
+- Brand: "insuro." with the shield-and-check mark (inline SVG in `design/source/build.py`, function `mark()`).
 - Mobile-first PWA in a 390px-wide layout. On desktop, render it inside a phone mockup.
 - Dark screens: 01, 02, 03, 06, 08. Light screens: 04, 05, 07, 09–16.
 - All data is fictional sample data and the app says so ("sample"). **No Paytm logo.** Paytm-style touchpoints are labelled "super-app integration (concept)".
@@ -44,9 +44,9 @@ Match the lighter mockups in \`design/screens/\` (HTML/CSS source in \`design/so
 ## 2. Tech stack
 - **App:** Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion. PWA. Deployed on Vercel. Public GitHub repo at submission time.
 - **Data:** Supabase: Postgres, Storage (private bucket for user documents), pgvector for clause embeddings.
-- **AI:** an LLM through the Vercel AI SDK with structured JSON output (\`generateObject\` + Zod) for clause sorting and claim answers; embeddings for clause search (RAG); vision/OCR for policy PDFs, bills and letters. Provider-agnostic; Google Gemini works (Abhi has a Gemini key).
+- **AI:** an LLM through the Vercel AI SDK with structured JSON output (`generateObject` + Zod) for clause sorting and claim answers; embeddings for clause search (RAG); vision/OCR for policy PDFs, bills and letters. Provider-agnostic; Google Gemini works (Abhi has a Gemini key).
 - **Voice:** Sarvam AI STT/TTS for Hindi, Telugu and English (default, swappable, see R7), with browser Web Speech API fallback.
-- **Simulated and labelled "Simulated":** UPI payments, UPI AutoPay mandate, Soundbox settlement, insurer/TPA APIs, email sending. The AI drafts emails; the user copies them or opens them in their own mail app (\`mailto:\`).
+- **Simulated and labelled "Simulated":** UPI payments, UPI AutoPay mandate, Soundbox settlement, insurer/TPA APIs, email sending. The AI drafts emails; the user copies them or opens them in their own mail app (`mailto:`).
 
 ---
 

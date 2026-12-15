@@ -2,7 +2,7 @@
 
 Persona: **Rohan**, 30, from **Warangal**. Family: Priya (28), Father (63), Mother (59). All names and amounts shown are sample data unless they come from a real ingested wording.
 
-Before recording: run **Reset demo** in \`/admin\`, use a phone-sized viewport (or a real phone on the Vercel URL), and keep the AI logs page ready in case judges ask how the AI works.
+Before recording: run **Reset demo** in `/admin`, use a phone-sized viewport (or a real phone on the Vercel URL), and keep the AI logs page ready in case judges ask how the AI works.
 
 | Time | Step | Screen(s) | What to say (suggested) | Must visibly work |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Before recording: run **Reset demo** in \`/admin\`, use a phone-sized viewport (
 Optional 10-second beat: on 09, the ₹19 trip cover on the UPI success screen, to show "moment of need".
 
 ## Judge Q&A prep
-- **"Is the AI really doing this?"** Show \`/admin\` AI logs and run "Add PDF / URL" live with a wording the library hasn't seen.
+- **"Is the AI really doing this?"** Show `/admin` AI logs and run "Add PDF / URL" live with a wording the library hasn't seen.
 - **"How many policies are in the library?"** State the real count of ingested wordings; say the library is growing and always point to sources.
 - **"Is this legal / compliant?"** Tech platform via an IRDAI-licensed broker/corporate agent partner; DPDP consent, delete-my-data; payments simulated.
 - **"What if the AI is wrong?"** Citations on every point, quote verification, "I don't know" + human handoff.
