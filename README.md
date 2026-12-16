@@ -5,7 +5,8 @@
 Built for the **Paytm Build for India AI Hackathon – Bengaluru** by team **Insuro**.
 - **Theme:** *Insurance: from afterthought to default* (+ *Conversations, not screens*, *Trust as a product feature*)
 - **Live Prototype:** https://insuro-coral.vercel.app/
-- **Stage 1 Pitch:** [docs/STAGE1_PITCH_DRAFT.md](docs/STAGE1_PITCH_DRAFT.md) · Printable Deck: [docs/STAGE1_PITCH_DECK.html](docs/STAGE1_PITCH_DECK.html)
+- **Demo Video:** [Google Drive (Viewer)](https://drive.google.com/file/d/18qre2_Il3EozhKAupZsNA-sUD7BTIJ8H/view?usp=drivesdk) · Repo copy: [docs/submission/insuro_demo.webm](docs/submission/insuro_demo.webm)
+- **Pitch Deck:** [PDF (0.46 MB)](docs/submission/Insuro_Pitch_Deck_Fixed.pdf) · [PPTX](docs/submission/Insuro_Pitch_Deck_Fixed.pptx) · [Stage 1 Pitch Draft](docs/STAGE1_PITCH_DRAFT.md) · [Printable HTML Deck](docs/STAGE1_PITCH_DECK.html)
 
 ---
 
@@ -125,6 +126,29 @@ supabase/
 | 13 Letter draft | 14 AutoPay renewal | 15 Shop Shield | 16 Family health Tier 2 |
 |---|---|---|---|
 | ![](design/screens/13_advocate_letter_draft.png) | ![](design/screens/14_autopay_renewal_recheck.png) | ![](design/screens/15_shop_shield.png) | ![](design/screens/16_family_health_tier2.png) |
+
+---
+
+## Roadmap: Phase 2, Phase 3 & Production Optimization
+
+### Phase 2 — 30–60 Day Tier-2 Pilot & Real Rails
+- **Licensed Broker / Insurer Sandbox:** Connect to an IRDAI-licensed Corporate Agent / Web Aggregator / Broker API for real KYC, live underwriting, 30-minute locked quotes, and policy issuance.
+- **Full-Corpus Clause Ingestion:** Batch-ingest official policy wording PDFs for all 105+ catalog policies into Supabase `pgvector` (`match_clauses`) so every policy has verified verbatim quotes and deterministic Real Cover Value maths, plus automated wording-diff alerts on renewal.
+- **Real UPI AutoPay & Soundbox Hooks:** Replace simulated mandates and merchant settlements with NPCI UPI AutoPay mandate APIs and real-time Soundbox settlement deduction webhooks for Shop Shield.
+- **Verified IRDAI & Ombudsman Citations:** Replace remaining `TODO` references in `src/lib/demo/regulations.ts` with verified IRDAI Master Circular PDFs and add one-click Bima Bharosa / Insurance Ombudsman complaint packet exports.
+- **Persistent Authenticated Family Vaults:** Upgrade onboarding/profile sessions to Supabase Auth with strict Postgres Row-Level Security (RLS) across family members and devices.
+
+### Phase 3 — Scale Across Bharat & Embedded Ecosystem
+- **10+ Indian Languages:** Expand Sarvam AI STT/TTS and plain-language clause explanations beyond English, Hindi, and Telugu to Tamil, Kannada, Marathi, Bengali, Gujarati, Malayalam, Odia, and Punjabi with localized medical glossaries.
+- **Super-App Mini-App SDK:** Package Quote, Trip Cover, AutoPay Re-Check, and Shop Shield as embeddable super-app widgets triggered at UPI checkout, travel booking, and merchant settlement moments.
+- **Cashless TPA Pre-Auth & Discharge Copilot:** Line-by-line hospital bill OCR during admission and discharge to flag disproportionate room-rent deductions and non-payable consumables before the patient pays out of pocket.
+- **Insurer Claim-Settlement Intelligence:** Surface historical claim settlement ratios, grievance trends, and cohort-level red-flag alerts inside Compare and Voice Buy.
+
+### Production Optimization (Latency, Cost, Accuracy & Security)
+- **AI Caching & Tiered Routing:** Deduplicate policy X-rays and EN/HI/TE translations by PDF SHA-256 hash in Supabase; run `unpdf` text extraction first and invoke multimodal vision OCR only on scanned/image pages; stream Claim Helper and Claim Advocate responses for sub-second perceived latency.
+- **Strict Citation Verification:** Run deterministic verbatim/fuzzy quote checks (`src/lib/ai/verify.ts`) on every AI-generated claim answer and rebuttal, automatically retrying or falling back to *"I don't know"* when a quote cannot be grounded in source clauses.
+- **Tier-2/3 Network & PWA Performance:** Edge-cache `/api/policies`, lazy-load heavy 3D/Framer Motion assets, compress media for low-bandwidth 3G/4G connections, and cache saved policies and emergency claim checklists offline in the PWA service worker.
+- **DPDP & Security Hardening:** Enforce per-purpose consent checks server-side on every upload/AI route, serve `user-docs` only via short-lived signed URLs, redact PII (phone, Aadhaar/PAN, bank digits) before writing `ai_logs`, and apply rate limiting on public endpoints.
 
 ---
 
