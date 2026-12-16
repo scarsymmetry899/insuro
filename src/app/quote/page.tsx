@@ -49,6 +49,7 @@ const DEFAULT_PROMPTS: Record<"hi" | "te" | "en", string> = {
 export default function VoiceQuotePage() {
   const [lang, setLang] = useState<"hi" | "te" | "en">("hi");
   const [listening, setListening] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showInput, setShowInput] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -140,7 +141,10 @@ export default function VoiceQuotePage() {
     const summary = `${quote.recommended.display_name}, ${formatLakhs(
       quote.recommended.default_sum_insured
     )}. ${quote.recommended.verdict}. Final locked price ${quote.pricing.final_price} rupees.`;
-    void speakWithProvider(summary, lang);
+    setSpeaking(true);
+    void Promise.resolve(speakWithProvider(summary, lang)).finally(() => {
+      setTimeout(() => setSpeaking(false), 3000);
+    });
   };
 
   const monthly = Math.round(quote.pricing.final_price / 12);
@@ -292,13 +296,17 @@ export default function VoiceQuotePage() {
         <button
           type="button"
           onClick={() => setShowInput((v) => !v)}
-          className="max-w-[88%] text-left rounded-[22px] rounded-tr-md px-4 py-3 text-[14px] font-bold text-white leading-snug shadow-[0_14px_28px_-12px_rgba(75,91,255,0.7)] cursor-pointer"
+          aria-label="Edit your question"
+          className="max-w-[88%] text-left rounded-[22px] rounded-tr-md px-4 py-3 text-[14px] font-bold text-white leading-snug shadow-[0_14px_28px_-12px_rgba(75,91,255,0.7)] cursor-pointer hover:brightness-110 transition-all"
           style={{
             background: "linear-gradient(135deg, #5B68FF 0%, #3B49E6 100%)",
           }}
         >
           <span className={lang === "hi" ? "hi" : lang === "te" ? "te" : ""}>
             {prompt}
+          </span>
+          <span className="block text-[10px] font-semibold text-white/70 mt-1">
+            {showInput ? "Hide keyboard" : "Tap to edit or type"}
           </span>
         </button>
       </div>
@@ -350,9 +358,14 @@ export default function VoiceQuotePage() {
               type="button"
               onClick={handleSpeak}
               aria-label="Listen to quote summary"
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-aqua-light cursor-pointer"
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
+                speaking
+                  ? "bg-aqua/20 text-aqua-light border border-aqua/40"
+                  : "text-aqua-light hover:bg-white/10"
+              }`}
             >
-              <Volume2 size={13} /> Listen
+              <Volume2 size={13} className={speaking ? "animate-pulse" : ""} />{" "}
+              {speaking ? "Speaking..." : "Listen"}
             </button>
             <ScoreRing
               score={quote.recommended.insuro_score}
@@ -389,13 +402,13 @@ export default function VoiceQuotePage() {
         {/* Feature chips */}
         <div className="flex flex-wrap items-center gap-1.5">
           <Chip variant="ben" dark sm icon>
-            No room cap
+            No room rent limit
           </Chip>
           <Chip variant="ben" dark sm icon>
             No co-pay
           </Chip>
           <Chip variant="red" dark sm icon>
-            2 flags
+            2 watch-outs
           </Chip>
         </div>
 
@@ -430,16 +443,21 @@ export default function VoiceQuotePage() {
         </div>
 
         {/* Price locked strip */}
-        <div className="rounded-2xl bg-aqua/10 border border-aqua/25 px-3.5 py-2.5 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-aqua-light">
-            <Lock size={13} /> Price locked
-          </span>
-          <span className="num text-[15px] font-extrabold text-white">
-            {mm}:{ss}
-          </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white/75">
-            <PhoneOff size={12} /> No calls
-          </span>
+        <div className="rounded-2xl bg-aqua/10 border border-aqua/25 px-3.5 py-2.5 space-y-1">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-aqua-light">
+              <Lock size={13} /> Price locked
+            </span>
+            <span className="num text-[15px] font-extrabold text-white">
+              {mm}:{ss}
+            </span>
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white/75">
+              <PhoneOff size={12} /> No calls
+            </span>
+          </div>
+          <p className="text-[11px] text-white/65 leading-snug">
+            Quote won&apos;t increase for 30 mins. No spam calls — buy only if you want.
+          </p>
         </div>
       </GlassCard>
     </PhoneShell>

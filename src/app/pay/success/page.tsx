@@ -38,7 +38,8 @@ function PaySuccessInner() {
             <Button
               variant="pri"
               onClick={() => {
-                if (toggleOn) setProtectedTrip(true);
+                setToggleOn(true);
+                setProtectedTrip(true);
               }}
             >
               <Shield size={17} /> Add trip cover for {formatINR(priceParam)}
@@ -130,14 +131,18 @@ function PaySuccessInner() {
         {/* Toggle bar */}
         <div
           onClick={() => setToggleOn((v) => !v)}
-          className="rounded-2xl bg-white/[0.09] border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer"
+          className={`rounded-2xl border px-3.5 py-2.5 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
+            toggleOn
+              ? "bg-white/[0.11] border-aqua/40"
+              : "bg-white/[0.06] border-white/12"
+          }`}
         >
           <div className="flex items-baseline gap-2">
             <span className="num text-[22px] font-extrabold text-white">
               {formatINR(priceParam)}
             </span>
-            <span className="text-[11.5px] font-semibold text-white/65">
-              one-time · incl. GST
+            <span className="text-[11.5px] font-semibold text-white/70">
+              one-time · incl. GST · {toggleOn ? "Selected" : "Off"}
             </span>
           </div>
           <button
@@ -145,6 +150,10 @@ function PaySuccessInner() {
             role="switch"
             aria-checked={toggleOn}
             aria-label="Toggle trip cover"
+            onClick={(e) => {
+              e.stopPropagation();
+              setToggleOn((v) => !v);
+            }}
             className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 cursor-pointer ${
               toggleOn ? "bg-aqua-600" : "bg-white/20"
             }`}
@@ -181,6 +190,9 @@ function PaySuccessInner() {
 
       {/* Parametric auto-payout explainer card */}
       <GlassCard className="space-y-2.5 mb-4">
+        <p className="text-[12.5px] font-extrabold text-ink text-center">
+          How automatic delay cover works
+        </p>
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
           <div className="rounded-2xl bg-[#FFF3DC] py-3 px-2">
             <p className="num text-[17px] font-extrabold text-[#9A6208]">&gt; 3 hrs</p>

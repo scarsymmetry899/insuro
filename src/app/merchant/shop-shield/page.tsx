@@ -60,16 +60,23 @@ export default function ShopShieldPage() {
     cash: false,
   });
   const [saved, setSaved] = useState(false);
+  const [showQuickControls, setShowQuickControls] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
 
   const monthly = COVERS.reduce((sum, c) => sum + (selected[c.id] ? c.price : 0), 0);
   const daily = monthly > 0 ? Math.max(1, Math.round(monthly / 30)) : 0;
 
   const playSoundbox = () => {
     setSaved(true);
-    void speakWithProvider(
-      `మీ షాప్ బీమా ఈ నెల చెల్లింపు పూర్తయింది. ${monthly} రూపాయలు చెల్లించబడింది.`,
-      "te"
-    );
+    setSpeaking(true);
+    void Promise.resolve(
+      speakWithProvider(
+        `మీ షాప్ బీమా ఈ నెల చెల్లింపు పూర్తయింది. ${monthly} రూపాయలు చెల్లించబడింది.`,
+        "te"
+      )
+    ).finally(() => {
+      setTimeout(() => setSpeaking(false), 3000);
+    });
   };
 
   return (
@@ -77,7 +84,8 @@ export default function ShopShieldPage() {
       theme="light"
       bottomCta={
         <Button variant="pri" onClick={playSoundbox}>
-          <Check size={17} strokeWidth={2.6} /> Update my cover
+          <Check size={17} strokeWidth={2.6} />{" "}
+          {saved ? `Cover updated · ₹${daily}/day` : "Update my cover"}
         </Button>
       }
     >
@@ -106,10 +114,48 @@ export default function ShopShieldPage() {
               Micro cover for your shop
             </p>
           </div>
-          <div className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowQuickControls((v) => !v)}
+            aria-label="Quick cover presets"
+            aria-expanded={showQuickControls}
+            className={`w-10 h-10 rounded-[14px] border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+              showQuickControls
+                ? "bg-aqua/20 border-aqua/45 text-aqua-light"
+                : "bg-white/10 border-white/15 text-white hover:bg-white/15"
+            }`}
+          >
             <SlidersHorizontal size={17} />
-          </div>
+          </button>
         </header>
+
+        {showQuickControls ? (
+          <div className="mb-3 flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white/10 border border-white/15 text-[11.5px]">
+            <span className="font-semibold text-white/80">Quick presets:</span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelected({ fire: true, burglary: true, upi_fraud: true, cash: true });
+                  setSaved(false);
+                }}
+                className="px-2.5 py-1 rounded-full bg-aqua/20 text-aqua-light font-bold cursor-pointer hover:bg-aqua/30"
+              >
+                All on
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelected({ fire: true, burglary: true, upi_fraud: true, cash: false });
+                  setSaved(false);
+                }}
+                className="px-2.5 py-1 rounded-full bg-white/15 text-white font-bold cursor-pointer hover:bg-white/25"
+              >
+                Recommended
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         {/* Merchant profile card */}
         <div className="glass-dark p-3.5 rounded-[22px] flex items-center justify-between gap-3">
@@ -149,7 +195,10 @@ export default function ShopShieldPage() {
             return (
               <div
                 key={c.id}
-                onClick={() => setSelected((prev) => ({ ...prev, [c.id]: !on }))}
+                onClick={() => {
+                  setSelected((prev) => ({ ...prev, [c.id]: !on }));
+                  setSaved(false);
+                }}
                 className="flex items-center justify-between gap-3 py-3.5 cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -178,6 +227,11 @@ export default function ShopShieldPage() {
                   role="switch"
                   aria-checked={on}
                   aria-label={`Toggle ${c.label}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelected((prev) => ({ ...prev, [c.id]: !on }));
+                    setSaved(false);
+                  }}
                   className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 cursor-pointer ${
                     on ? "bg-aqua-600" : "bg-line"
                   }`}
@@ -195,15 +249,18 @@ export default function ShopShieldPage() {
 
         {/* Daily settlement grid card */}
         <GlassCard className="flex items-center justify-between gap-3">
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink">
-              From daily settlement
+              Auto-deducted from daily UPI sales
             </p>
             <p className="num text-[32px] font-extrabold text-ink leading-none">
               ₹{daily}{" "}
               <span className="text-[13px] font-semibold text-muted">/ day</span>
             </p>
-            <div className="flex items-center gap-1.5 flex-wrap">
+            <p className="text-[11px] text-muted">
+              Small daily deduction — no big yearly bill
+            </p>
+            <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
               <Chip variant="soft" sm>
                 {formatINR(monthly)} / month
               </Chip>
@@ -232,12 +289,16 @@ export default function ShopShieldPage() {
                 type="button"
                 onClick={playSoundbox}
                 aria-label="Play Telugu Soundbox announcement"
-                className="w-8 h-8 rounded-xl bg-aqua/20 text-aqua-light flex items-center justify-center cursor-pointer hover:bg-aqua/30"
+                className={`w-8 h-8 rounded-xl flex items-center justify-center cursor-pointer transition-colors ${
+                  speaking
+                    ? "bg-aqua text-[#04141A] animate-pulse"
+                    : "bg-aqua/20 text-aqua-light hover:bg-aqua/30"
+                }`}
               >
                 <Volume2 size={16} />
               </button>
               <span className="text-[13px] font-extrabold text-white">
-                Soundbox says
+                {speaking ? "Soundbox playing..." : "Soundbox says"}
               </span>
             </div>
             <span className="te px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-white/85">
@@ -262,7 +323,7 @@ export default function ShopShieldPage() {
               ))}
             </div>
             <span className="text-[11px] font-semibold text-white/60">
-              Played after settlement · simulated
+              Voice confirmation after daily UPI settlement · simulated
             </span>
           </div>
         </HeroCard>

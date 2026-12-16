@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useState } from "react";
+import React, { use, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   ChevronLeft,
@@ -38,8 +38,20 @@ export default function AdvocateLetterDraftPage({
 }) {
   const { id } = use(params);
   const router = useRouter();
+  const bodyRef = useRef<HTMLTextAreaElement | null>(null);
   const [copied, setCopied] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [remindersOn, setRemindersOn] = useState(false);
+  const [toneLabel] = useState(() => {
+    if (typeof window === "undefined") return "Firm";
+    const t = new URLSearchParams(window.location.search).get("tone");
+    return t === "polite" ? "Polite" : t === "formal" ? "Formal" : "Firm";
+  });
+  const [langLabel] = useState(() => {
+    if (typeof window === "undefined") return "English";
+    const l = new URLSearchParams(window.location.search).get("lang");
+    return l === "hi" ? "Hindi" : l === "te" ? "Telugu" : "English";
+  });
   const [subject, setSubject] = useState(
     () =>
       getSavedDraft(id)?.subject ||
@@ -52,9 +64,18 @@ export default function AdvocateLetterDraftPage({
   );
 
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(`${subject}\n\n${body}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      bodyRef.current?.select();
+    }
+  };
+
+  const handleFocusEdit = () => {
+    setExpanded(true);
+    setTimeout(() => bodyRef.current?.focus(), 50);
   };
 
   const mailtoHref = `mailto:grievance@insurer.example.com?subject=${encodeURIComponent(
@@ -67,20 +88,24 @@ export default function AdvocateLetterDraftPage({
       bottomCta={
         <div className="space-y-2">
           <p className="text-center text-[11px] font-bold text-[#9A6208]">
-            ✎ You review and send · Insuro never sends
+            ✎ Opens your email app with this letter · You review &amp; press Send
           </p>
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={handleCopy}
-              aria-label="Copy letter"
-              className="w-14 h-14 rounded-[18px] bg-white border border-[#E1E5F2] shadow-[0_6px_16px_-10px_rgba(18,26,80,0.3)] flex items-center justify-center text-ink hover:bg-paper transition-colors cursor-pointer shrink-0"
+              aria-label="Copy letter text"
+              title="Copy subject and letter"
+              className="h-14 px-3.5 rounded-[18px] bg-white border border-[#E1E5F2] shadow-[0_6px_16px_-10px_rgba(18,26,80,0.3)] flex flex-col items-center justify-center gap-0.5 text-ink hover:bg-paper transition-colors cursor-pointer shrink-0"
             >
-              {copied ? <Check size={19} className="text-ok" /> : <Copy size={19} />}
+              {copied ? <Check size={17} className="text-ok" /> : <Copy size={17} />}
+              <span className="text-[10px] font-extrabold leading-none">
+                {copied ? "Copied" : "Copy"}
+              </span>
             </button>
             <a href={mailtoHref} className="flex-1 block">
               <Button variant="pri">
-                <Mail size={17} /> Open in mail app
+                <Mail size={17} /> Open in your email app
               </Button>
             </a>
           </div>
@@ -109,21 +134,27 @@ export default function AdvocateLetterDraftPage({
               Letter draft
             </h1>
             <p className="text-[11.5px] font-semibold text-white/65 truncate">
-              To the Grievance Officer
+              To the insurer&apos;s Grievance Officer
             </p>
           </div>
-          <div className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
+          <button
+            type="button"
+            onClick={handleFocusEdit}
+            aria-label="Edit letter text"
+            title="Tap to edit letter"
+            className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+          >
             <Pencil size={17} />
-          </div>
+          </button>
         </header>
 
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-white">
-              Tone: Firm
+              Tone: {toneLabel}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-white">
-              English
+              {langLabel}
             </span>
           </div>
           <Chip variant="ben" dark sm icon={<Sparkles size={11} />}>
@@ -151,9 +182,11 @@ export default function AdvocateLetterDraftPage({
           </div>
 
           <textarea
+            ref={bodyRef}
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={expanded ? 14 : 7}
+            aria-label="Appeal letter body"
             className="w-full text-[12.5px] leading-relaxed text-ink bg-transparent focus:outline-none resize-none"
           />
 
@@ -173,45 +206,63 @@ export default function AdvocateLetterDraftPage({
 
         {/* Escalation timeline */}
         <GlassCard className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-[15px] font-extrabold text-ink">Escalation timeline</h2>
-            <Chip variant="amb" sm icon={<Bell size={11} />}>
-              Reminders
-            </Chip>
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="text-[15px] font-extrabold text-ink">If they still say no</h2>
+              <p className="text-[10.5px] text-muted">Free next steps if the insurer delays</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRemindersOn((v) => !v)}
+              className="cursor-pointer shrink-0"
+            >
+              <Chip variant={remindersOn ? "ben" : "amb"} sm icon={<Bell size={11} />}>
+                {remindersOn ? "Reminders on" : "Set reminders"}
+              </Chip>
+            </button>
           </div>
+          {remindersOn ? (
+            <p className="text-[11px] font-semibold text-[#0B7A55]">
+              15-day &amp; 30-day follow-up reminders enabled (Simulated).
+            </p>
+          ) : null}
           <div className="grid grid-cols-4 gap-1.5 text-center relative">
-            <div className="flex flex-col items-center gap-1.5">
+            <div className="flex flex-col items-center gap-1">
               <div className="w-9 h-9 rounded-full bg-danger text-white flex items-center justify-center shadow-sm">
                 <X size={16} strokeWidth={2.5} />
               </div>
               <p className="text-[11px] font-extrabold text-ink leading-tight">Insurer</p>
+              <p className="text-[9.5px] text-muted leading-tight">Rejected</p>
               <p className="text-[10px] font-semibold text-muted">Day 0</p>
             </div>
-            <div className="flex flex-col items-center gap-1.5">
+            <div className="flex flex-col items-center gap-1">
               <div className="w-9 h-9 rounded-full bg-indigo text-white flex items-center justify-center ring-4 ring-indigo/20">
                 <Mail size={15} />
               </div>
               <p className="text-[11px] font-extrabold text-ink leading-tight">
                 Grievance officer
               </p>
+              <p className="text-[9.5px] text-muted leading-tight">Insurer review</p>
               <p className="text-[10px] font-bold text-indigo-600">Now</p>
             </div>
-            <div className="flex flex-col items-center gap-1.5">
+            <div className="flex flex-col items-center gap-1">
               <div className="w-9 h-9 rounded-full bg-paper border border-line text-indigo-600 flex items-center justify-center">
                 <Shield size={15} />
               </div>
               <p className="text-[11px] font-extrabold text-ink leading-tight">
                 Bima Bharosa
               </p>
+              <p className="text-[9.5px] text-muted leading-tight">IRDAI portal</p>
               <p className="text-[10px] font-semibold text-muted">+15 days</p>
             </div>
-            <div className="flex flex-col items-center gap-1.5">
+            <div className="flex flex-col items-center gap-1">
               <div className="w-9 h-9 rounded-full bg-paper border border-line text-indigo-600 flex items-center justify-center">
                 <Scale size={15} />
               </div>
               <p className="text-[11px] font-extrabold text-ink leading-tight">
                 Ombudsman
               </p>
+              <p className="text-[9.5px] text-muted leading-tight">Govt referee</p>
               <p className="text-[10px] font-semibold text-muted">+30 days</p>
             </div>
           </div>
@@ -225,6 +276,9 @@ export default function AdvocateLetterDraftPage({
               4 files
             </Chip>
           </div>
+          <p className="text-[11px] text-muted">
+            Attach these 4 files in your email app before pressing Send:
+          </p>
           <div className="flex flex-wrap gap-1.5">
             {["Policy PDF", "Rejection letter", "Pre-auth · 8 Dec", "Discharge summary"].map(
               (f) => (

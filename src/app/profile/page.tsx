@@ -15,7 +15,14 @@ export default function ProfilePage() {
     claim_documents: true,
     voice: true,
   });
+  const [consentSaved, setConsentSaved] = useState(false);
   const [deleted, setDeleted] = useState(false);
+
+  const toggleConsent = (key: keyof typeof consents) => {
+    setConsents((c) => ({ ...c, [key]: !c[key] }));
+    setConsentSaved(true);
+    setTimeout(() => setConsentSaved(false), 1800);
+  };
 
   const handleDeleteData = () => {
     if (typeof window !== "undefined") {
@@ -28,7 +35,7 @@ export default function ProfilePage() {
 
   return (
     <PhoneShell theme="light" showTabBar>
-      <ScreenHeader title="Profile & Vault" subtitle="Family · Nominee · DPDP" backHref="/" />
+      <ScreenHeader title="Profile & Vault" subtitle="Family · Nominee · Data Privacy" backHref="/" />
 
       <GlassCard className="mb-3.5 space-y-2.5">
         <div className="flex items-center justify-between">
@@ -60,16 +67,24 @@ export default function ProfilePage() {
       </GlassCard>
 
       <GlassCard className="mb-3.5 space-y-3">
-        <div className="flex items-center gap-2">
-          <ShieldCheck size={17} className="text-indigo-600" />
-          <p className="text-[13.5px] font-extrabold text-ink">Per-purpose DPDP Consent</p>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <ShieldCheck size={17} className="text-indigo-600 shrink-0" />
+            <p className="text-[13.5px] font-extrabold text-ink">Data Privacy Controls (DPDP)</p>
+          </div>
+          {consentSaved ? (
+            <span className="text-[11px] font-bold text-[#0B7A55]">Saved</span>
+          ) : null}
         </div>
+        <p className="text-[11.5px] text-muted leading-snug">
+          Choose what Insuro AI can read. Under India&apos;s DPDP privacy law, you control each permission.
+        </p>
 
         {(
           [
-            { key: "policy_analysis", label: "Analyse uploaded policy PDFs" },
-            { key: "claim_documents", label: "OCR & check claim bills/letters" },
-            { key: "voice", label: "Process voice queries (EN/HI/TE)" },
+            { key: "policy_analysis", label: "Read & explain uploaded policy PDFs" },
+            { key: "claim_documents", label: "Scan & check claim bills and letters" },
+            { key: "voice", label: "Listen to voice questions (EN / HI / TE)" },
           ] as const
         ).map((item) => {
           const on = consents[item.key];
@@ -78,8 +93,11 @@ export default function ProfilePage() {
               <span className="text-[12.5px] font-semibold text-ink-2">{item.label}</span>
               <button
                 type="button"
-                onClick={() => setConsents((c) => ({ ...c, [item.key]: !on }))}
-                className={`w-10 h-6 rounded-full p-0.5 transition-colors cursor-pointer ${
+                role="switch"
+                aria-checked={on}
+                aria-label={item.label}
+                onClick={() => toggleConsent(item.key)}
+                className={`w-10 h-6 rounded-full p-0.5 transition-colors cursor-pointer shrink-0 ${
                   on ? "bg-ok" : "bg-line"
                 }`}
               >
@@ -97,16 +115,22 @@ export default function ProfilePage() {
       <GlassCard className="space-y-2.5">
         <p className="text-[13.5px] font-extrabold text-ink">Delete my data</p>
         <p className="text-[12px] text-muted">
-          Removes all uploaded PDFs, claim bills, and conversation logs from private storage.
+          Removes all uploaded PDFs, claim bills, and conversation logs from this device and private storage.
         </p>
         <Button
           variant="sec"
           onClick={handleDeleteData}
+          disabled={deleted}
           className="text-danger border-danger/30"
         >
           {deleted ? <Check size={16} /> : <Trash2 size={16} />}
-          {deleted ? "User data cleared" : "Delete my data"}
+          {deleted ? "All saved data cleared" : "Delete my data"}
         </Button>
+        {deleted ? (
+          <p className="text-[11px] font-semibold text-[#0B7A55]">
+            Cleared from this device. Reload the page to restore sample demo data.
+          </p>
+        ) : null}
       </GlassCard>
     </PhoneShell>
   );

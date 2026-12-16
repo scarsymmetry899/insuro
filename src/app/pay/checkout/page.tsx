@@ -145,7 +145,9 @@ export default function TripCheckoutPage() {
         {/* ₹49 Trip-protection toggle card */}
         <div
           onClick={() => setTripCover((v) => !v)}
-          className="rounded-[24px] p-4 text-white shadow-[0_20px_40px_-20px_rgba(10,15,44,0.7)] border border-white/12 space-y-3 cursor-pointer"
+          className={`rounded-[24px] p-4 text-white shadow-[0_20px_40px_-20px_rgba(10,15,44,0.7)] border space-y-3 cursor-pointer transition-all ${
+            tripCover ? "border-aqua/45" : "border-white/12 opacity-90"
+          }`}
           style={{
             background:
               "radial-gradient(90% 80% at 90% 10%, rgba(91,104,255,.45), transparent 60%), linear-gradient(165deg, #0D1438, #141E52)",
@@ -158,9 +160,14 @@ export default function TripCheckoutPage() {
                 Insuro Trip Protection
               </span>
             </div>
-            <Chip variant="ben" dark sm>
-              Concept
-            </Chip>
+            <div className="flex items-center gap-1.5">
+              <Chip variant={tripCover ? "ok" : "fine"} dark sm>
+                {tripCover ? "Added" : "Off"}
+              </Chip>
+              <Chip variant="ben" dark sm>
+                Concept
+              </Chip>
+            </div>
           </div>
 
           <div className="flex items-center justify-between gap-3">
@@ -168,8 +175,8 @@ export default function TripCheckoutPage() {
               <h3 className="text-[16px] font-extrabold text-white leading-snug">
                 Add trip cover for {formatINR(COVER_PRICE)}
               </h3>
-              <p className="text-[11.5px] text-white/70 mt-0.5">
-                Instant UPI payout if delayed &gt; 3 hrs · no claim form
+              <p className="text-[11.5px] text-white/75 mt-0.5">
+                Automatic UPI payout if delayed &gt; 3 hrs — no claim form needed
               </p>
             </div>
             <button
@@ -177,6 +184,10 @@ export default function TripCheckoutPage() {
               role="switch"
               aria-checked={tripCover}
               aria-label="Toggle ₹49 trip protection"
+              onClick={(e) => {
+                e.stopPropagation();
+                setTripCover((v) => !v);
+              }}
               className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 cursor-pointer ${
                 tripCover ? "bg-aqua-600" : "bg-white/20"
               }`}
@@ -192,15 +203,15 @@ export default function TripCheckoutPage() {
           <div className="grid grid-cols-3 gap-2 pt-1">
             <div className="rounded-xl bg-white/[0.07] border border-white/10 p-2 text-center">
               <Clock size={14} className="mx-auto text-aqua-light mb-1" />
-              <p className="text-[10.5px] font-bold text-white">Delay ₹500</p>
+              <p className="text-[10.5px] font-bold text-white">Delay &gt;3h: ₹500</p>
             </div>
             <div className="rounded-xl bg-white/[0.07] border border-white/10 p-2 text-center">
               <X size={14} className="mx-auto text-aqua-light mb-1" />
-              <p className="text-[10.5px] font-bold text-white">Cancel ₹2,000</p>
+              <p className="text-[10.5px] font-bold text-white">Cancel: ₹2,000</p>
             </div>
             <div className="rounded-xl bg-white/[0.07] border border-white/10 p-2 text-center">
               <Briefcase size={14} className="mx-auto text-aqua-light mb-1" />
-              <p className="text-[10.5px] font-bold text-white">Bag ₹5,000</p>
+              <p className="text-[10.5px] font-bold text-white">Lost bag: ₹5,000</p>
             </div>
           </div>
         </div>

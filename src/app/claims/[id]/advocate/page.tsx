@@ -134,16 +134,18 @@ export default function ClaimAdvocatePage({
               Claim Advocate
             </h1>
             <p className="text-[11.5px] font-semibold text-white/65 truncate">
-              Rejection · {id.toUpperCase()} · sample
+              Fight a rejected claim · {id.toUpperCase()} · sample
             </p>
           </div>
           <button
             type="button"
             onClick={() => setLang((l) => (l === "en" ? "hi" : l === "hi" ? "te" : "en"))}
-            aria-label="Switch language"
-            className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+            aria-label={`Switch letter language (current: ${lang.toUpperCase()})`}
+            title="Switch letter language (English / Hindi / Telugu)"
+            className="h-10 px-2.5 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center gap-1 text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
           >
-            <Languages size={18} />
+            <Languages size={16} />
+            <span className="text-[11px] font-extrabold uppercase">{lang}</span>
           </button>
         </header>
       </div>
@@ -162,11 +164,19 @@ export default function ClaimAdvocatePage({
               </Chip>
             </div>
             <p className="text-[11.5px] font-bold text-indigo-600 mt-0.5 truncate">
-              {rebuttals.reasons.length} reasons extracted
+              {rebuttals.reasons.length} rejection reasons found
+            </p>
+            <p className="text-[10.5px] text-muted truncate">
+              Upload your own letter (PDF/photo) to replace sample
             </p>
           </div>
-          <label className="w-10 h-10 rounded-xl bg-[#EEF0FF] text-indigo-600 flex items-center justify-center shrink-0 cursor-pointer hover:bg-indigo/15">
-            {loading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
+          <label
+            aria-label="Upload rejection letter"
+            title="Upload your rejection letter (PDF or photo)"
+            className="h-10 px-2.5 rounded-xl bg-[#EEF0FF] text-indigo-600 flex items-center justify-center gap-1 shrink-0 cursor-pointer hover:bg-indigo/15"
+          >
+            {loading ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />}
+            <span className="text-[11px] font-extrabold">{loading ? "..." : "Upload"}</span>
             <input
               type="file"
               accept="application/pdf,image/*"
@@ -188,28 +198,37 @@ export default function ClaimAdvocatePage({
             <p className="num text-[24px] font-extrabold text-[#0B7A55] leading-none">
               {strongCount}
             </p>
-            <p className="text-[11px] font-bold text-[#0B7A55] mt-1">Strong</p>
+            <p className="text-[11px] font-bold text-[#0B7A55] mt-1">Strong replies</p>
           </GlassCard>
           <GlassCard className="py-3 px-2 text-center">
             <p className="num text-[24px] font-extrabold text-[#9A6208] leading-none">
               {mediumCount}
             </p>
-            <p className="text-[11px] font-bold text-[#9A6208] mt-1">Medium</p>
+            <p className="text-[11px] font-bold text-[#9A6208] mt-1">Fair replies</p>
           </GlassCard>
           <GlassCard className="py-3 px-2 text-center">
             <p className="num text-[24px] font-extrabold text-indigo-600 leading-none">
               {totalCitations}
             </p>
-            <p className="text-[11px] font-bold text-ink-2 mt-1">Clauses cited</p>
+            <p className="text-[11px] font-bold text-ink-2 mt-1">Rules cited</p>
           </GlassCard>
         </div>
 
         {/* Point-by-point header + Tone pill */}
-        <div className="flex items-center justify-between gap-2 pt-1">
-          <h2 className="text-[15.5px] font-extrabold text-ink">
-            Point-by-point rebuttal
-          </h2>
-          <div className="inline-flex items-center p-0.5 rounded-full bg-white/80 border border-line">
+        <div className="flex items-start justify-between gap-2 pt-1">
+          <div>
+            <h2 className="text-[15.5px] font-extrabold text-ink">
+              Point-by-point reply
+            </h2>
+            <p className="text-[11px] text-muted">
+              How to answer each reason the insurer gave
+            </p>
+          </div>
+          <div
+            role="group"
+            aria-label="Appeal letter tone"
+            className="inline-flex items-center p-0.5 rounded-full bg-white/80 border border-line shrink-0"
+          >
             {(["polite", "firm", "formal"] as const).map((t) => (
               <button
                 key={t}

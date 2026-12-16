@@ -45,6 +45,7 @@ export default function ClaimHelperNewPage() {
   const [input, setInput] = useState(DEMO_CLAIM_2048.description);
   const [listening, setListening] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [humanRequested, setHumanRequested] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [assessment, setAssessment] = useState<AssessmentState>({
     policy_name: DEMO_CLAIM_2048.policy_name,
@@ -136,15 +137,17 @@ export default function ClaimHelperNewPage() {
         <div className="flex items-center gap-2.5">
           <Link href={`/claims/${DEMO_CLAIM_2048.id}/documents`} className="flex-1 block">
             <Button variant="pri">
-              Start cashless claim <ArrowRight size={17} />
+              Check docs &amp; start claim <ArrowRight size={17} />
             </Button>
           </Link>
           <Link
             href={`/claims/${DEMO_CLAIM_2048.id}/advocate`}
-            aria-label="Open Claim Advocate"
-            className="w-14 h-14 rounded-[18px] bg-white border border-[#E1E5F2] shadow-[0_6px_16px_-10px_rgba(18,26,80,0.3)] flex items-center justify-center text-indigo-600 hover:bg-indigo-soft transition-colors shrink-0"
+            aria-label="Claim rejected? Get appeal help"
+            title="Claim rejected? Fight it with Claim Advocate"
+            className="h-14 px-3.5 rounded-[18px] bg-white border border-[#E1E5F2] shadow-[0_6px_16px_-10px_rgba(18,26,80,0.3)] flex flex-col items-center justify-center gap-0.5 text-indigo-600 hover:bg-indigo-soft transition-colors shrink-0"
           >
-            <Scale size={20} />
+            <Scale size={18} />
+            <span className="text-[10px] font-extrabold leading-none">Rejected?</span>
           </Link>
         </div>
       }
@@ -171,7 +174,7 @@ export default function ClaimHelperNewPage() {
               Claim Helper
             </h1>
             <p className="text-[11.5px] font-semibold text-white/65 truncate">
-              Tell me what happened
+              {listening ? "Listening... speak now" : "Ask if your policy covers it"}
             </p>
           </div>
           <button
@@ -200,7 +203,7 @@ export default function ClaimHelperNewPage() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") void handleAssess();
               }}
-              placeholder="Describe what happened..."
+              placeholder="Describe what happened (e.g. Father's cataract surgery)..."
               className="flex-1 text-[13px] font-bold text-white placeholder:text-white/70 bg-transparent focus:outline-none min-w-0"
             />
             <button
@@ -265,7 +268,7 @@ export default function ClaimHelperNewPage() {
             <ScoreRing score={payoutPct} label="OF BILL" size={92} strokeWidth={8} />
             <div className="flex-1 min-w-0 space-y-2">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[12px] font-semibold text-muted">Est. payout</span>
+                <span className="text-[12px] font-semibold text-muted">Insurer may pay</span>
                 <span className="num text-[22px] font-extrabold text-ink leading-none">
                   {formatINR(assessment.payout_estimate)}
                 </span>
@@ -290,14 +293,27 @@ export default function ClaimHelperNewPage() {
         </GlassCard>
 
         {assessment.needs_human ? (
-          <GlassCard className="flex items-center justify-between gap-3 bg-[#FFF3DC]/70">
-            <div>
-              <p className="text-[13px] font-extrabold text-ink">Unsure about this edge case</p>
-              <p className="text-[11.5px] text-ink-2">Hand off with full policy context</p>
+          <GlassCard className="space-y-2 bg-[#FFF3DC]/70">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[13px] font-extrabold text-ink">Unsure about this edge case</p>
+                <p className="text-[11.5px] text-ink-2">Hand off with your full policy summary</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setHumanRequested(true)}
+                className="cursor-pointer shrink-0"
+              >
+                <Chip variant={humanRequested ? "ben" : "amb"} icon={<PhoneCall size={12} />}>
+                  {humanRequested ? "Callback queued" : "Talk to human"}
+                </Chip>
+              </button>
             </div>
-            <Chip variant="amb" icon={<PhoneCall size={12} />}>
-              Talk to human
-            </Chip>
+            {humanRequested ? (
+              <p className="text-[11px] font-semibold text-[#0B7A55]">
+                Advisor callback requested (Simulated). Your policy details and question are attached.
+              </p>
+            ) : null}
           </GlassCard>
         ) : null}
 
@@ -342,12 +358,12 @@ export default function ClaimHelperNewPage() {
         {assessment.watchouts.length > 0 ? (
           <GlassCard className="p-3.5 flex flex-wrap items-center gap-1.5">
             <Chip variant="red" sm icon>
-              Watch
+              Watch out for
             </Chip>
             {assessment.watchouts.map((w, i) => (
               <Chip key={i} variant="amb" sm icon={<AlertTriangle size={11} />}>
                 {w.text}
-                {w.citation?.clause_no ? ` · Cl.${w.citation.clause_no}` : ""}
+                {w.citation?.clause_no ? ` · Clause ${w.citation.clause_no}` : ""}
               </Chip>
             ))}
           </GlassCard>

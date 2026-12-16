@@ -37,14 +37,25 @@ const AVATAR_COLORS = [
 export default function FamilyHealthTier2Page() {
   const router = useRouter();
   const [si, setSi] = useState(500000);
+  const [extraMember, setExtraMember] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const activeTier = TIERS.find((t) => t.si === si) ?? TIERS[1];
+
+  const members = extraMember
+    ? [...DEMO_ROHAN.family, { id: "mother", relation: "Mother", age: 58 }]
+    : DEMO_ROHAN.family;
 
   const speakTelugu = () => {
     const lakhs = si / 100000;
-    void speakWithProvider(
-      `ఈ ఫ్యామిలీ హెల్త్ ప్లాన్ వరంగల్‌లోని క్యాష్‌లెస్ ఆసుపత్రులలో మీ కుటుంబానికి ₹${lakhs} లక్షల రక్షణ ఇస్తుంది.`,
-      "te"
-    );
+    setSpeaking(true);
+    void Promise.resolve(
+      speakWithProvider(
+        `ఈ ఫ్యామిలీ హెల్త్ ప్లాన్ వరంగల్‌లోని క్యాష్‌లెస్ ఆసుపత్రులలో మీ కుటుంబానికి ₹${lakhs} లక్షల రక్షణ ఇస్తుంది.`,
+        "te"
+      )
+    ).finally(() => {
+      setTimeout(() => setSpeaking(false), 3000);
+    });
   };
 
   return (
@@ -94,7 +105,7 @@ export default function FamilyHealthTier2Page() {
 
         {/* Family avatars strip */}
         <div className="glass-dark p-3.5 rounded-[24px] grid grid-cols-5 gap-2 text-center">
-          {DEMO_ROHAN.family.map((m, idx) => (
+          {members.map((m, idx) => (
             <div key={m.id} className="flex flex-col items-center">
               <div className="relative">
                 <div
@@ -114,22 +125,40 @@ export default function FamilyHealthTier2Page() {
               <p className="num text-[10px] font-semibold text-white/60">{m.age}</p>
             </div>
           ))}
-          <div className="flex flex-col items-center">
-            <div className="w-12 h-12 rounded-full border-2 border-dashed border-white/30 text-white/75 flex items-center justify-center">
-              <Plus size={18} />
-            </div>
-            <p className="text-[11px] font-bold text-white/70 mt-1.5">Add</p>
-          </div>
+          {!extraMember ? (
+            <button
+              type="button"
+              onClick={() => setExtraMember(true)}
+              aria-label="Add family member"
+              className="flex flex-col items-center cursor-pointer group"
+            >
+              <div className="w-12 h-12 rounded-full border-2 border-dashed border-white/30 group-hover:border-aqua text-white/75 group-hover:text-aqua-light flex items-center justify-center transition-colors">
+                <Plus size={18} />
+              </div>
+              <p className="text-[11px] font-bold text-white/70 mt-1.5">Add</p>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setExtraMember(false)}
+              aria-label="Remove added family member"
+              className="col-span-5 mt-1 text-[11px] font-bold text-aqua-light hover:underline cursor-pointer"
+            >
+              Added Mother (58) · Tap to remove
+            </button>
+          )}
         </div>
       </div>
 
       <div className="space-y-3 mt-3 mb-4">
         {/* Sum insured selector */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <h2 className="text-[15.5px] font-extrabold text-ink">Sum insured</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-[15.5px] font-extrabold text-ink">
+              Total cover (Sum insured)
+            </h2>
             <span className="px-2.5 py-1 rounded-full bg-white/80 border border-line text-[11px] font-bold text-ink-2">
-              Per family
+              Shared by family
             </span>
           </div>
           <div className="grid grid-cols-3 gap-2.5">
@@ -197,37 +226,52 @@ export default function FamilyHealthTier2Page() {
         </GlassCard>
 
         {/* Telugu family explainer dark card */}
-        <HeroCard
-          className="flex items-center justify-between gap-3 cursor-pointer"
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={speakTelugu}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              speakTelugu();
+            }
+          }}
+          aria-label="Play family explainer in Telugu"
+          className="cursor-pointer"
         >
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={speakTelugu}
-              aria-label="Play family explainer in Telugu"
-              className="w-11 h-11 rounded-full bg-aqua text-[#04141A] flex items-center justify-center shrink-0 cursor-pointer shadow-[0_8px_20px_-6px_rgba(67,227,208,0.7)]"
-            >
-              <Mic size={19} />
-            </button>
-            <div className="min-w-0">
-              <p className="te text-[14.5px] font-extrabold text-white truncate">
-                కుటుంబానికి వివరించు
-              </p>
-              <p className="text-[11.5px] text-white/70 truncate">
-                Explain to my family · Telugu voice
-              </p>
+          <HeroCard className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div
+                className={`w-11 h-11 rounded-full bg-aqua text-[#04141A] flex items-center justify-center shrink-0 shadow-[0_8px_20px_-6px_rgba(67,227,208,0.7)] ${
+                  speaking ? "animate-pulse ring-4 ring-aqua/30" : ""
+                }`}
+              >
+                <Mic size={19} />
+              </div>
+              <div className="min-w-0">
+                <p className="te text-[14.5px] font-extrabold text-white truncate">
+                  కుటుంబానికి వివరించు
+                </p>
+                <p className="text-[11.5px] text-white/70 truncate">
+                  {speaking
+                    ? "Speaking in Telugu..."
+                    : "Explain to my family · Telugu voice"}
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
-            {[8, 16, 11, 20, 14, 18, 10].map((h, i) => (
-              <span
-                key={i}
-                className="w-1 rounded-full bg-aqua-light/80"
-                style={{ height: `${h}px` }}
-              />
-            ))}
-          </div>
-        </HeroCard>
+            <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
+              {[8, 16, 11, 20, 14, 18, 10].map((h, i) => (
+                <span
+                  key={i}
+                  className={`w-1 rounded-full bg-aqua-light/80 ${
+                    speaking ? "animate-pulse" : ""
+                  }`}
+                  style={{ height: `${h}px` }}
+                />
+              ))}
+            </div>
+          </HeroCard>
+        </div>
 
         {/* Plan at a glance */}
         <GlassCard className="space-y-2.5">
@@ -239,7 +283,7 @@ export default function FamilyHealthTier2Page() {
           </div>
           <div className="flex flex-wrap gap-1.5">
             <Chip variant="ben" sm icon>
-              No room cap
+              No room rent limit
             </Chip>
             <Chip variant="ben" sm icon>
               Cashless
@@ -248,7 +292,7 @@ export default function FamilyHealthTier2Page() {
               2 red flags
             </Chip>
             <Chip variant="fine" sm>
-              20% co-pay 61+
+              20% co-pay for age 61+
             </Chip>
           </div>
         </GlassCard>

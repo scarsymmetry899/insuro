@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -15,6 +15,7 @@ import {
   Shield,
   Smartphone,
   User,
+  X,
   Zap,
 } from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
@@ -23,9 +24,21 @@ import { Chip } from "@/components/ui/Chip";
 import { ScoreRing } from "@/components/ui/ScoreRing";
 
 export default function SuperAppHomePage() {
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const daysPct = 0.2; // 6 of 30 days left
   const r = 37;
   const c = 2 * Math.PI * r;
+
+  const quickLinks = [
+    { label: "Bike renewal (₹2,184)", href: "/renewals" },
+    { label: "Voice health quote", href: "/quote" },
+    { label: "Trip delay cover (₹49)", href: "/pay/checkout" },
+    { label: "Family health plans", href: "/family" },
+    { label: "Shop Shield", href: "/merchant/shop-shield" },
+  ].filter((item) =>
+    item.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
+  );
 
   return (
     <PhoneShell theme="dark">
@@ -54,10 +67,16 @@ export default function SuperAppHomePage() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            aria-label="Search super-app"
-            className="w-10 h-10 rounded-[14px] bg-white/[0.08] border border-white/[0.14] flex items-center justify-center text-white/85"
+            onClick={() => setShowSearch((v) => !v)}
+            aria-label={showSearch ? "Close search" : "Search super-app"}
+            aria-expanded={showSearch}
+            className={`w-10 h-10 rounded-[14px] border flex items-center justify-center transition-colors cursor-pointer ${
+              showSearch
+                ? "bg-aqua/20 border-aqua/45 text-aqua-light"
+                : "bg-white/[0.08] border-white/[0.14] text-white/85 hover:text-white"
+            }`}
           >
-            <Search size={17} />
+            {showSearch ? <X size={17} /> : <Search size={17} />}
           </button>
           <Link
             href="/renewals"
@@ -69,6 +88,35 @@ export default function SuperAppHomePage() {
           </Link>
         </div>
       </div>
+
+      {showSearch ? (
+        <GlassCard dark className="p-3 mb-3.5 space-y-2">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search insurance, renewals, trip cover..."
+            className="w-full h-10 rounded-xl bg-white/10 border border-white/15 px-3 text-[13px] text-white placeholder:text-white/45 focus:outline-none focus:border-aqua"
+          />
+          <div className="flex flex-wrap gap-1.5">
+            {quickLinks.length > 0 ? (
+              quickLinks.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-aqua-light transition-colors"
+                >
+                  {item.label} →
+                </Link>
+              ))
+            ) : (
+              <span className="text-[11.5px] text-white/60">
+                No matching shortcuts. Try &quot;bike&quot; or &quot;trip&quot;.
+              </span>
+            )}
+          </div>
+        </GlassCard>
+      ) : null}
 
       {/* UPI money transfer */}
       <GlassCard dark className="p-4 mb-3.5">
@@ -177,8 +225,11 @@ export default function SuperAppHomePage() {
               <p className="text-[17px] font-extrabold text-white leading-[1.2]">
                 Bike cover ending
               </p>
+              <p className="text-[11.5px] text-white/70 mt-0.5 leading-snug">
+                Renew in 6 days to avoid late fees
+              </p>
               <span className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full bg-aqua/12 border border-aqua/30 text-aqua-light text-[11.5px] font-bold num">
-                <Lock size={11} /> ₹2,184
+                <Lock size={11} /> Locked price · ₹2,184
               </span>
             </div>
           </div>
@@ -222,7 +273,7 @@ export default function SuperAppHomePage() {
           {[
             { icon: Smartphone, label: "Mobile", href: "/pay/success" },
             { icon: Zap, label: "Electricity", href: "/pay/success" },
-            { icon: Send, label: "Travel", href: "/pay/success" },
+            { icon: Send, label: "Travel", href: "/pay/checkout" },
           ].map((item) => (
             <Link
               key={item.label}

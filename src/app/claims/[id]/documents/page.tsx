@@ -32,7 +32,21 @@ export default function ClaimDocumentsTrackerPage({
 
   const [docs, setDocs] = useState(claim.documents);
   const [checking, setChecking] = useState(false);
+  const [alertsOn, setAlertsOn] = useState(true);
+  const [alertNotice, setAlertNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const toggleAlerts = () => {
+    setAlertsOn((prev) => {
+      const next = !prev;
+      setAlertNotice(
+        next
+          ? "Claim status reminders turned on (Simulated)."
+          : "Claim status reminders paused (Simulated)."
+      );
+      return next;
+    });
+  };
 
   const handleUploadCheck = async (file: File | undefined) => {
     if (!file) return;
@@ -81,14 +95,18 @@ export default function ClaimDocumentsTrackerPage({
         <div className="flex items-center gap-2.5">
           <Link href={`/claims/${id}/advocate`} className="flex-1 block">
             <Button variant="pri">
-              Claim rejected? Open Advocate <ArrowRight size={17} />
+              Claim rejected? Get appeal help <ArrowRight size={17} />
             </Button>
           </Link>
           <label
-            aria-label="Upload corrected documents"
-            className="w-14 h-14 rounded-[18px] bg-white border border-[#E1E5F2] shadow-[0_6px_16px_-10px_rgba(18,26,80,0.3)] flex items-center justify-center text-indigo-600 hover:bg-indigo-soft transition-colors cursor-pointer shrink-0"
+            aria-label="Upload document to check"
+            title="Upload a bill or medical paper to check"
+            className="h-14 px-3.5 rounded-[18px] bg-white border border-[#E1E5F2] shadow-[0_6px_16px_-10px_rgba(18,26,80,0.3)] flex flex-col items-center justify-center gap-0.5 text-indigo-600 hover:bg-indigo-soft transition-colors cursor-pointer shrink-0"
           >
-            {checking ? <Loader2 size={20} className="animate-spin" /> : <Upload size={20} />}
+            {checking ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
+            <span className="text-[10px] font-extrabold leading-none">
+              {checking ? "Wait" : "Upload"}
+            </span>
             <input
               type="file"
               accept="image/*,application/pdf"
@@ -124,9 +142,19 @@ export default function ClaimDocumentsTrackerPage({
               Cataract · {claim.patient_name} · sample
             </p>
           </div>
-          <div className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
+          <button
+            type="button"
+            onClick={toggleAlerts}
+            aria-label={alertsOn ? "Pause claim reminders" : "Turn on claim reminders"}
+            title={alertsOn ? "Reminders on — tap to pause" : "Reminders paused — tap to turn on"}
+            className={`w-10 h-10 rounded-[14px] border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+              alertsOn
+                ? "bg-white/15 border-white/25 text-aqua-light"
+                : "bg-white/10 border-white/15 text-white/60"
+            }`}
+          >
             <Bell size={18} />
-          </div>
+          </button>
         </header>
 
         {/* Glass dark summary card */}
@@ -142,7 +170,9 @@ export default function ClaimDocumentsTrackerPage({
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[15px] font-extrabold text-white truncate">
-                {fixCount > 0 ? `${fixCount} document fixes` : "All documents ready"}
+                {fixCount > 0
+                  ? `${fixCount} ${fixCount === 1 ? "doc needs a fix" : "docs need a fix"}`
+                  : "All documents ready"}
               </p>
               <Chip variant={fixCount > 0 ? "amb" : "ben"} dark sm>
                 {fixCount > 0 ? "Action needed" : "Ready"}
@@ -150,7 +180,7 @@ export default function ClaimDocumentsTrackerPage({
             </div>
             <div className="mt-1.5">
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-white text-indigo-ink text-[11px] font-extrabold">
-                Est. {formatINR(claim.estimated_payout)}
+                Est. payout {formatINR(claim.estimated_payout)}
               </span>
             </div>
           </div>
@@ -158,6 +188,19 @@ export default function ClaimDocumentsTrackerPage({
       </div>
 
       <div className="space-y-3 mt-3 mb-4">
+        {alertNotice ? (
+          <div className="p-3 rounded-2xl bg-[#EEF0FF] border border-[#D9DEFF] text-[12px] font-semibold text-indigo-ink flex items-center justify-between gap-2">
+            <span>{alertNotice}</span>
+            <button
+              type="button"
+              onClick={() => setAlertNotice(null)}
+              className="text-[11px] font-extrabold text-indigo-600 cursor-pointer shrink-0"
+            >
+              Dismiss
+            </button>
+          </div>
+        ) : null}
+
         {error ? (
           <div className="p-3 rounded-2xl bg-[#FFECEE] border border-[#FFD3D6] text-[12px] text-[#C2323A]">
             {error}
@@ -166,11 +209,16 @@ export default function ClaimDocumentsTrackerPage({
 
         {/* Document check card */}
         <GlassCard className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h2 className="text-[15.5px] font-extrabold text-ink">Document check</h2>
-            <label className="inline-flex items-center gap-1 text-[11.5px] font-bold text-indigo-600 cursor-pointer hover:underline">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="text-[15.5px] font-extrabold text-ink">Document check</h2>
+              <p className="text-[11px] text-muted">
+                Upload a photo or PDF — AI checks for missing stamps or pages
+              </p>
+            </div>
+            <label className="inline-flex items-center gap-1 text-[11.5px] font-bold text-indigo-600 cursor-pointer hover:underline shrink-0 pt-0.5">
               <ScanLine size={13} />
-              <span>{checking ? "Checking..." : "OCR + AI"}</span>
+              <span>{checking ? "Checking..." : "Scan & check doc"}</span>
               <input
                 type="file"
                 accept="image/*,application/pdf"
@@ -235,9 +283,11 @@ export default function ClaimDocumentsTrackerPage({
         <GlassCard className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-[15.5px] font-extrabold text-ink">Claim journey</h2>
-            <Chip variant="soft" sm icon={<Bell size={11} />}>
-              Alerts on
-            </Chip>
+            <button type="button" onClick={toggleAlerts} className="cursor-pointer">
+              <Chip variant={alertsOn ? "soft" : "fine"} sm icon={<Bell size={11} />}>
+                {alertsOn ? "Alerts on" : "Alerts off"}
+              </Chip>
+            </button>
           </div>
 
           <div className="space-y-3 relative">
