@@ -1,38 +1,73 @@
 "use client";
 
 import React, { useState } from "react";
-import { Volume2, BadgeCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  ChevronLeft,
+  SlidersHorizontal,
+  Zap,
+  Lock,
+  QrCode,
+  Banknote,
+  Volume2,
+  Check,
+} from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
-import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { HeroCard, GlassCard } from "@/components/ui/GlassCard";
+import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
-import { SampleBadge, SimulatedBadge } from "@/components/ui/Badges";
+import { SampleBadge } from "@/components/ui/Badges";
 import { speakWithProvider } from "@/lib/voice/provider";
 import { formatINR } from "@/lib/format";
 
 const COVERS = [
-  { id: "fire", label: "Fire & stock damage", desc: "Up to ₹5L inventory", price: 118 },
-  { id: "burglary", label: "Burglary & theft", desc: "Shop break-in cover", price: 94 },
-  { id: "upi_fraud", label: "UPI fraud protection", desc: "Fake QR / chargeback", price: 58 },
-  { id: "cash", label: "Cash in counter", desc: "Up to ₹50,000 daily", price: 42 },
+  {
+    id: "fire",
+    label: "Fire & stock damage",
+    desc: "Up to ₹5L inventory",
+    price: 118,
+    icon: Zap,
+  },
+  {
+    id: "burglary",
+    label: "Burglary",
+    desc: "Shop break-in cover",
+    price: 94,
+    icon: Lock,
+  },
+  {
+    id: "upi_fraud",
+    label: "UPI fraud protection",
+    desc: "Fake QR / chargeback",
+    price: 58,
+    icon: QrCode,
+  },
+  {
+    id: "cash",
+    label: "Cash in counter",
+    desc: "Up to ₹50,000 daily",
+    price: 42,
+    icon: Banknote,
+  },
 ];
 
 export default function ShopShieldPage() {
+  const router = useRouter();
   const [selected, setSelected] = useState<Record<string, boolean>>({
     fire: true,
     burglary: true,
     upi_fraud: true,
-    cash: true,
+    cash: false,
   });
   const [saved, setSaved] = useState(false);
 
   const monthly = COVERS.reduce((sum, c) => sum + (selected[c.id] ? c.price : 0), 0);
-  const daily = Math.max(1, Math.round(monthly / 30));
+  const daily = monthly > 0 ? Math.max(1, Math.round(monthly / 30)) : 0;
 
   const playSoundbox = () => {
     setSaved(true);
     void speakWithProvider(
-      `షాప్ షీల్డ్ కవర్ అప్‌డేట్ అయింది. నెలవారీ ప్రీమియం ${monthly} రూపాయలు.`,
+      `మీ షాప్ బీమా ఈ నెల చెల్లింపు పూర్తయింది. ${monthly} రూపాయలు చెల్లించబడింది.`,
       "te"
     );
   };
@@ -42,105 +77,196 @@ export default function ShopShieldPage() {
       theme="light"
       bottomCta={
         <Button variant="pri" onClick={playSoundbox}>
-          Update my cover · {formatINR(monthly)}/mo
+          <Check size={17} strokeWidth={2.6} /> Update my cover
         </Button>
       }
     >
-      <ScreenHeader
-        title="Shop Shield"
-        subtitle="Merchant protection"
-        backHref="/"
-        right={<SimulatedBadge label="Soundbox · simulated" />}
-      />
-
-      {/* Merchant profile */}
-      <HeroCard className="mb-3.5">
-        <div className="flex items-center justify-between gap-3 mb-2">
-          <div className="flex items-center gap-2.5">
-            <img src="/3d/shop.png" alt="" className="w-11 h-11 object-contain" />
-            <div>
-              <div className="flex items-center gap-1.5">
-                <h2 className="text-[16px] font-extrabold text-white">
-                  Sri Sai Kirana (Sample)
-                </h2>
-                <BadgeCheck size={16} className="text-aqua-light" />
-              </div>
-              <p className="text-[11.5px] text-white/65">Warangal · Soundbox linked</p>
-            </div>
-          </div>
-          <SampleBadge label="Sample price" dark />
-        </div>
-
-        <div className="flex items-baseline justify-between pt-2 border-t border-white/15">
-          <div>
-            <p className="text-[11px] text-white/60">Paid from daily UPI settlements</p>
-            <p className="num text-[26px] font-extrabold text-aqua-light">
-              {formatINR(monthly)}
-              <span className="text-[13px] text-white/70 font-semibold">/month</span>
+      {/* Dark curved header matching 15_shop_shield */}
+      <div
+        className="-mx-5 -mt-2 px-5 pt-4 pb-8 rounded-b-[36px] text-white"
+        style={{
+          background:
+            "radial-gradient(80% 80% at 85% 0%, rgba(91,104,255,.75), transparent 60%), radial-gradient(60% 60% at 0% 40%, rgba(67,227,208,.28), transparent 65%), linear-gradient(170deg, #0A0F2C, #121A4A 70%, #18225E)",
+        }}
+      >
+        <header className="flex items-center justify-between gap-3 pb-3.5">
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            aria-label="Go back"
+            className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+          >
+            <ChevronLeft size={20} strokeWidth={2.2} />
+          </button>
+          <div className="text-center min-w-0 flex-1">
+            <h1 className="text-[17px] font-extrabold tracking-[-0.02em] text-white truncate">
+              Shop Shield
+            </h1>
+            <p className="text-[11.5px] font-semibold text-white/65 truncate">
+              Micro cover for your shop
             </p>
           </div>
-          <span className="num text-[13px] font-bold text-white/85">
-            ~₹{daily}/day
-          </span>
-        </div>
-      </HeroCard>
+          <div className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
+            <SlidersHorizontal size={17} />
+          </div>
+        </header>
 
-      {/* Cover toggles */}
-      <div className="space-y-2.5 mb-3.5">
-        {COVERS.map((c) => {
-          const on = Boolean(selected[c.id]);
-          return (
-            <GlassCard
-              key={c.id}
-              className="flex items-center justify-between gap-3"
-              onClick={() => setSelected((prev) => ({ ...prev, [c.id]: !on }))}
-            >
-              <div>
-                <p className="text-[14px] font-extrabold text-ink">{c.label}</p>
-                <p className="text-[11.5px] text-muted">
-                  {c.desc} · <span className="num font-bold">{formatINR(c.price)}/mo</span>
-                </p>
+        {/* Merchant profile card */}
+        <div className="glass-dark p-3.5 rounded-[22px] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/3d/shop.png"
+              alt="Shop"
+              className="w-12 h-12 rounded-2xl object-contain bg-white/10 p-1 shrink-0"
+            />
+            <div className="min-w-0">
+              <h2 className="text-[15px] font-extrabold text-white truncate">
+                Sample Kirana Store
+              </h2>
+              <div className="flex items-center gap-1.5 mt-1 flex-wrap">
+                <span className="px-2 py-0.5 rounded-full bg-white/10 text-[10.5px] font-bold text-white/80">
+                  Mid-size town
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-white/10 text-[10.5px] font-bold text-white/80">
+                  3 staff
+                </span>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={on}
-                className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 cursor-pointer ${
-                  on ? "bg-aqua-600" : "bg-line"
-                }`}
-              >
-                <div
-                  className={`w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                    on ? "translate-x-5" : "translate-x-0"
-                  }`}
-                />
-              </button>
-            </GlassCard>
-          );
-        })}
+            </div>
+          </div>
+          <Chip variant="ben" dark sm>
+            Active
+          </Chip>
+        </div>
       </div>
 
-      {/* Soundbox Telugu line */}
-      <GlassCard className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-indigo-600">
-            Soundbox confirmation (Telugu)
-          </p>
-          <p className="te text-[13px] font-bold text-ink mt-0.5">
+      {/* Consistent R3 spacing: 12px gaps (space-y-3), 16px card padding */}
+      <div className="-mt-4 space-y-3 mb-4">
+        {/* Toggles grouped card */}
+        <GlassCard className="p-0 px-4 divide-y divide-line">
+          {COVERS.map((c) => {
+            const on = Boolean(selected[c.id]);
+            const Icon = c.icon;
+            return (
+              <div
+                key={c.id}
+                onClick={() => setSelected((prev) => ({ ...prev, [c.id]: !on }))}
+                className="flex items-center justify-between gap-3 py-3.5 cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                      on ? "bg-[#EEF0FF] text-indigo-600" : "bg-paper text-muted"
+                    }`}
+                  >
+                    <Icon size={17} />
+                  </div>
+                  <div className="min-w-0">
+                    <p
+                      className={`text-[14px] font-extrabold truncate ${
+                        on ? "text-ink" : "text-muted"
+                      }`}
+                    >
+                      {c.label}
+                    </p>
+                    <p className="text-[11px] text-muted truncate">
+                      {c.desc} · {formatINR(c.price)}/mo
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={on}
+                  aria-label={`Toggle ${c.label}`}
+                  className={`w-12 h-7 rounded-full p-1 transition-colors shrink-0 cursor-pointer ${
+                    on ? "bg-aqua-600" : "bg-line"
+                  }`}
+                >
+                  <div
+                    className={`w-5 h-5 rounded-full bg-white shadow transition-transform ${
+                      on ? "translate-x-5" : "translate-x-0"
+                    }`}
+                  />
+                </button>
+              </div>
+            );
+          })}
+        </GlassCard>
+
+        {/* Daily settlement grid card */}
+        <GlassCard className="flex items-center justify-between gap-3">
+          <div className="space-y-2">
+            <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink">
+              From daily settlement
+            </p>
+            <p className="num text-[32px] font-extrabold text-ink leading-none">
+              ₹{daily}{" "}
+              <span className="text-[13px] font-semibold text-muted">/ day</span>
+            </p>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <Chip variant="soft" sm>
+                {formatINR(monthly)} / month
+              </Chip>
+              <SampleBadge label="Sample price" />
+            </div>
+          </div>
+
+          {/* 7x4 daily deduction visual grid */}
+          <div className="grid grid-cols-7 gap-1 shrink-0" aria-hidden="true">
+            {Array.from({ length: 28 }).map((_, i) => (
+              <span
+                key={i}
+                className={`w-2.5 h-2.5 rounded-[3px] ${
+                  monthly > 0 ? "bg-aqua-600/85" : "bg-line"
+                }`}
+              />
+            ))}
+          </div>
+        </GlassCard>
+
+        {/* Telugu Soundbox dark card */}
+        <HeroCard className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={playSoundbox}
+                aria-label="Play Telugu Soundbox announcement"
+                className="w-8 h-8 rounded-xl bg-aqua/20 text-aqua-light flex items-center justify-center cursor-pointer hover:bg-aqua/30"
+              >
+                <Volume2 size={16} />
+              </button>
+              <span className="text-[13px] font-extrabold text-white">
+                Soundbox says
+              </span>
+            </div>
+            <span className="te px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-white/85">
+              తెలుగు
+            </span>
+          </div>
+
+          <p className="te text-[14.5px] font-extrabold text-white leading-relaxed">
             {saved
-              ? "షాప్ షీల్డ్ కవర్ అప్‌డేట్ అయింది!"
-              : "షాప్ షీల్డ్ యాక్టివ్ — రోజువారీ సెటిల్మెంట్ నుండి చెల్లింపు."}
+              ? `మీ షాప్ బీమా ఈ నెల చెల్లింపు పూర్తయింది. ₹${monthly} చెల్లించబడింది.`
+              : `మీ షాప్ బీమా యాక్టివ్‌లో ఉంది. రోజువారీ సెటిల్మెంట్ నుండి ₹${daily} చెల్లించబడుతుంది.`}
           </p>
-        </div>
-        <button
-          type="button"
-          onClick={playSoundbox}
-          aria-label="Play Telugu Soundbox announcement"
-          className="w-10 h-10 rounded-xl bg-[#EEF0FF] text-indigo-600 flex items-center justify-center shrink-0 cursor-pointer"
-        >
-          <Volume2 size={18} />
-        </button>
-      </GlassCard>
+
+          <div className="flex items-center justify-between gap-3 pt-1">
+            <div className="flex items-center gap-1" aria-hidden="true">
+              {[8, 14, 10, 18, 22, 16, 24, 18, 12, 16, 10, 8].map((h, i) => (
+                <span
+                  key={i}
+                  className="w-1 rounded-full bg-aqua-light/85"
+                  style={{ height: `${h}px` }}
+                />
+              ))}
+            </div>
+            <span className="text-[11px] font-semibold text-white/60">
+              Played after settlement · simulated
+            </span>
+          </div>
+        </HeroCard>
+      </div>
     </PhoneShell>
   );
 }

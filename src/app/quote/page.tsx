@@ -2,13 +2,23 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Mic, Lock, PhoneOff, Send, Volume2, Loader2 } from "lucide-react";
+import {
+  ChevronRight,
+  Keyboard,
+  Loader2,
+  Lock,
+  Mic,
+  PhoneOff,
+  Send,
+  Sparkles,
+  Volume2,
+} from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
-import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { ScoreRing } from "@/components/ui/ScoreRing";
+import { Logo } from "@/components/ui/Logo";
 import { speakWithProvider } from "@/lib/voice/provider";
 import { formatINR, formatLakhs } from "@/lib/format";
 
@@ -28,14 +38,21 @@ interface QuoteResult {
   followUp?: string | null;
 }
 
+const WAVE_HEIGHTS = [16, 26, 18, 34, 24, 44, 30, 52, 40, 56, 36, 46, 28, 34, 22, 16];
+
+const DEFAULT_PROMPTS: Record<"hi" | "te" | "en", string> = {
+  hi: "बिना रूम रेंट लिमिट वाला फैमिली प्लान बताइए",
+  te: "రూమ్ రెంట్ పరిమితి లేని ఫ్యామిలీ హెల్త్ ప్లాన్ చెప్పండి",
+  en: "Suggest a ₹5L family health plan with no room rent cap",
+};
+
 export default function VoiceQuotePage() {
   const [lang, setLang] = useState<"hi" | "te" | "en">("hi");
   const [listening, setListening] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showInput, setShowInput] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [prompt, setPrompt] = useState(
-    "मुझे परिवार के लिए ₹5 लाख का हेल्थ प्लान चाहिए, जिसमें रूम रेंट की सीमा न हो"
-  );
+  const [prompt, setPrompt] = useState(DEFAULT_PROMPTS.hi);
   const [secondsLeft, setSecondsLeft] = useState(30 * 60);
   const [quote, setQuote] = useState<QuoteResult>({
     recommended: {
@@ -45,7 +62,7 @@ export default function VoiceQuotePage() {
       insuro_score: 88,
       verdict: "कोई रूम रेंट सीमा नहीं · कंज्यूमेबल्स कवर",
     },
-    pricing: { base: 13898, gst: 2502, final_price: 16400 },
+    pricing: { base: 12000, gst: 2160, final_price: 14160 },
     followUp: null,
   });
 
@@ -59,12 +76,18 @@ export default function VoiceQuotePage() {
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
 
+  const handleLangChange = (nextLang: "hi" | "te" | "en") => {
+    setLang(nextLang);
+    setPrompt(DEFAULT_PROMPTS[nextLang]);
+  };
+
   const handleVoice = () => {
     const SpeechRecognition =
       (window as unknown as Record<string, unknown>).SpeechRecognition ||
       (window as unknown as Record<string, unknown>).webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      setError("Voice input not supported in this browser; please type below.");
+      setShowInput(true);
+      setError("Voice input not supported in this browser; type below.");
       return;
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -120,72 +143,169 @@ export default function VoiceQuotePage() {
     void speakWithProvider(summary, lang);
   };
 
+  const monthly = Math.round(quote.pricing.final_price / 12);
+
   return (
     <PhoneShell
       theme="dark"
       bottomCta={
-        <Link href="/pay/success" className="block">
-          <Button variant="aqua">
-            <span className="hi">आगे बढ़ें ·</span> {formatINR(quote.pricing.final_price)}
-          </Button>
-        </Link>
-      }
-    >
-      <ScreenHeader
-        dark
-        title="Voice Quote"
-        subtitle="Speak in your language"
-        backHref="/"
-        right={
-          <Chip variant="ok" dark sm icon={<PhoneOff size={11} />}>
-            No calls
-          </Chip>
-        }
-      />
-
-      {/* Language chips */}
-      <div className="flex items-center gap-2 mb-3">
-        {(
-          [
-            { id: "hi", label: "हिन्दी" },
-            { id: "te", label: "తెలుగు" },
-            { id: "en", label: "English" },
-          ] as const
-        ).map((l) => (
+        <div className="flex items-center gap-2.5">
+          <Link href="/pay/success" className="flex-1">
+            <Button variant="aqua">
+              <Mic size={17} strokeWidth={2.3} />
+              <span className="hi">
+                {lang === "hi"
+                  ? "आगे बढ़ें"
+                  : lang === "te"
+                  ? "ముందుకు వెళ్ళండి"
+                  : "Proceed"}
+              </span>
+              <span className="num">· {formatINR(quote.pricing.final_price)}</span>
+            </Button>
+          </Link>
           <button
-            key={l.id}
             type="button"
-            onClick={() => setLang(l.id)}
-            className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold cursor-pointer ${
-              lang === l.id ? "bg-aqua text-[#04141A]" : "bg-white/10 text-white/75"
+            onClick={() => setShowInput((v) => !v)}
+            aria-label="Type your insurance question"
+            className={`w-[54px] h-[54px] rounded-[18px] border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+              showInput
+                ? "bg-indigo border-indigo-400 text-white"
+                : "bg-white/[0.08] border-white/15 text-white/85 hover:text-white"
             }`}
           >
-            {l.label}
+            <Keyboard size={19} />
           </button>
-        ))}
+        </div>
+      }
+    >
+      {/* Top bar: Logo + Language pill */}
+      <div className="flex items-center justify-between pt-3 pb-3">
+        <Link href="/" aria-label="Back to Insuro home">
+          <Logo dark size={32} />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() =>
+            handleLangChange(lang === "hi" ? "te" : lang === "te" ? "en" : "hi")
+          }
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-[12px] font-bold text-white cursor-pointer"
+        >
+          <Sparkles size={13} className="text-aqua-light" />
+          <span className={lang === "hi" ? "hi" : lang === "te" ? "te" : ""}>
+            {lang === "hi" ? "हिन्दी" : lang === "te" ? "తెలుగు" : "English"}
+          </span>
+          <ChevronRight size={13} className="text-white/60" />
+        </button>
       </div>
 
-      {/* Voice Orb */}
-      <GlassCard dark className="mb-3.5 text-center py-5">
+      {/* Segmented language bar + Listening status pill */}
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="inline-flex items-center p-1 rounded-full bg-white/[0.07] border border-white/12">
+          {(
+            [
+              { id: "hi", label: "हिन्दी", cls: "hi" },
+              { id: "te", label: "తెలుగు", cls: "te" },
+              { id: "en", label: "English", cls: "" },
+            ] as const
+          ).map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              onClick={() => handleLangChange(l.id)}
+              className={`px-3 py-1 rounded-full text-[11.5px] font-bold transition-colors cursor-pointer ${
+                l.cls
+              } ${
+                lang === l.id
+                  ? "bg-indigo text-white shadow-sm"
+                  : "text-white/70 hover:text-white"
+              }`}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleVoice}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.08] border border-white/12 text-[11.5px] font-bold text-white/90 cursor-pointer"
+        >
+          <span
+            className={`w-2 h-2 rounded-full bg-aqua ${
+              listening ? "animate-ping" : ""
+            }`}
+          />
+          <span>{listening ? "Listening..." : "Tap mic"}</span>
+        </button>
+      </div>
+
+      {/* 3D Voice Orb + Waveform */}
+      <div className="flex items-center justify-between gap-4 px-2 py-2 mb-4">
         <button
           type="button"
           onClick={handleVoice}
           aria-label="Toggle voice input"
-          className={`mx-auto w-20 h-20 rounded-full flex items-center justify-center transition-transform active:scale-95 cursor-pointer ${
-            listening ? "animate-pulse scale-105" : ""
+          className={`relative w-24 h-24 rounded-full p-1 flex items-center justify-center shrink-0 transition-transform active:scale-95 cursor-pointer ${
+            listening ? "scale-105" : ""
           }`}
           style={{
-            background: "linear-gradient(135deg, #7DF0E1 0%, #4B5BFF 65%, #3B49E6 100%)",
-            boxShadow: "0 0 40px rgba(67, 227, 208, 0.45)",
+            background:
+              "conic-gradient(from 180deg, rgba(67,227,208,0.85), rgba(75,91,255,0.6), rgba(67,227,208,0.2), rgba(67,227,208,0.85))",
+            boxShadow: "0 0 38px rgba(67, 227, 208, 0.35)",
           }}
         >
-          <Mic size={30} className="text-white" />
+          <div className="w-full h-full rounded-full bg-[#09102D] overflow-hidden flex items-center justify-center">
+            <img
+              src="/3d/voice.png"
+              alt="Voice orb"
+              className="w-20 h-20 object-contain"
+            />
+          </div>
         </button>
-        <p className="text-[12px] font-bold text-aqua-light mt-3">
-          {listening ? "Listening..." : "Tap mic or edit below"}
-        </p>
 
-        <div className="mt-3 flex items-center gap-2">
+        <div
+          className="flex-1 flex items-center justify-center gap-1.5 h-16"
+          aria-hidden="true"
+        >
+          {WAVE_HEIGHTS.map((h, i) => (
+            <span
+              key={i}
+              className={`w-1 rounded-full transition-all ${
+                listening || loading ? "animate-pulse" : ""
+              }`}
+              style={{
+                height: `${h}px`,
+                background:
+                  i % 3 === 0
+                    ? "linear-gradient(180deg, #7DF0E1 0%, #4B5BFF 100%)"
+                    : "linear-gradient(180deg, #43E3D0 0%, #3B49E6 100%)",
+                opacity: i % 2 === 0 ? 0.95 : 0.6,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* User Transcript Bubble */}
+      <div className="flex justify-end mb-4">
+        <button
+          type="button"
+          onClick={() => setShowInput((v) => !v)}
+          className="max-w-[88%] text-left rounded-[22px] rounded-tr-md px-4 py-3 text-[14px] font-bold text-white leading-snug shadow-[0_14px_28px_-12px_rgba(75,91,255,0.7)] cursor-pointer"
+          style={{
+            background: "linear-gradient(135deg, #5B68FF 0%, #3B49E6 100%)",
+          }}
+        >
+          <span className={lang === "hi" ? "hi" : lang === "te" ? "te" : ""}>
+            {prompt}
+          </span>
+        </button>
+      </div>
+
+      {/* Expandable text input */}
+      {showInput ? (
+        <div className="mb-3.5 flex items-center gap-2">
           <input
             type="text"
             value={prompt}
@@ -193,19 +313,24 @@ export default function VoiceQuotePage() {
             onKeyDown={(e) => {
               if (e.key === "Enter") void handleFetchQuote();
             }}
-            className="flex-1 h-10 rounded-xl bg-white/10 border border-white/15 px-3 text-[12.5px] text-white focus:outline-none focus:border-aqua hi"
+            placeholder="Ask in Hindi, Telugu, or English..."
+            className="flex-1 h-11 rounded-2xl bg-white/10 border border-white/15 px-3.5 text-[13px] text-white placeholder:text-white/45 focus:outline-none focus:border-aqua"
           />
           <button
             type="button"
             onClick={() => void handleFetchQuote()}
             disabled={loading}
-            className="w-10 h-10 rounded-xl bg-indigo flex items-center justify-center text-white shrink-0 cursor-pointer"
+            className="w-11 h-11 rounded-2xl bg-indigo flex items-center justify-center text-white shrink-0 cursor-pointer"
             aria-label="Update quote"
           >
-            {loading ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
+            {loading ? (
+              <Loader2 size={16} className="animate-spin" />
+            ) : (
+              <Send size={16} />
+            )}
           </button>
         </div>
-      </GlassCard>
+      ) : null}
 
       {error ? (
         <div className="p-3 rounded-2xl bg-danger/20 border border-danger/35 text-[12px] text-[#FF9A9A] mb-3">
@@ -213,37 +338,65 @@ export default function VoiceQuotePage() {
         </div>
       ) : null}
 
-      {/* Recommended Plan */}
-      <GlassCard dark className="space-y-3">
+      {/* Recommended Plan Card */}
+      <GlassCard dark className="p-4 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
-          <Chip variant="ok" dark sm icon={<Lock size={11} />}>
-            <span className="num">
-              Price locked {mm}:{ss}
-            </span>
+          <Chip variant="ok" dark sm icon={<Sparkles size={11} />}>
+            Best real value
           </Chip>
-          <button
-            type="button"
-            onClick={handleSpeak}
-            className="inline-flex items-center gap-1 text-[11px] font-bold text-aqua-light cursor-pointer"
-          >
-            <Volume2 size={13} /> Listen
-          </button>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSpeak}
+              aria-label="Listen to quote summary"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-aqua-light cursor-pointer"
+            >
+              <Volume2 size={13} /> Listen
+            </button>
+            <ScoreRing
+              score={quote.recommended.insuro_score}
+              size={48}
+              strokeWidth={5}
+              dark
+            />
+          </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-[11px] font-bold text-aqua-light uppercase tracking-wider">
-              Best real-value match
-            </p>
-            <h2 className="text-[17px] font-extrabold text-white">
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[13px] font-bold text-white/80 truncate">
               {quote.recommended.display_name} ·{" "}
               {formatLakhs(quote.recommended.default_sum_insured)}
-            </h2>
-            <p className="text-[12px] text-white/70 mt-0.5 hi">
-              {quote.recommended.verdict}
             </p>
+            <div className="flex items-baseline gap-1 mt-1">
+              <span className="num text-[32px] font-extrabold text-white leading-none">
+                {formatINR(monthly)}
+              </span>
+              <span className="text-[12.5px] font-semibold text-white/60">
+                /month
+              </span>
+            </div>
           </div>
-          <ScoreRing score={quote.recommended.insuro_score} size={56} strokeWidth={5} dark />
+
+          <img
+            src="/3d/family.png"
+            alt="Family health plan"
+            className="w-22 h-22 object-contain shrink-0 drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)]"
+          />
+        </div>
+
+        {/* Feature chips */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Chip variant="ben" dark sm icon>
+            No room cap
+          </Chip>
+          <Chip variant="ben" dark sm icon>
+            No co-pay
+          </Chip>
+          <Chip variant="red" dark sm icon>
+            2 flags
+          </Chip>
         </div>
 
         {quote.followUp ? (
@@ -252,21 +405,41 @@ export default function VoiceQuotePage() {
           </p>
         ) : null}
 
-        <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-3 space-y-1.5 text-[12.5px]">
-          <div className="flex justify-between text-white/75">
-            <span>Base premium (1 yr)</span>
-            <span className="num font-bold text-white">{formatINR(quote.pricing.base)}</span>
+        {/* Base + GST = Final */}
+        <div className="rounded-2xl bg-white/[0.06] border border-white/10 px-3.5 py-2.5 flex items-center justify-between text-center">
+          <div>
+            <p className="text-[10.5px] text-white/55">Base</p>
+            <p className="num text-[14px] font-extrabold text-white">
+              {formatINR(quote.pricing.base)}
+            </p>
           </div>
-          <div className="flex justify-between text-white/75">
-            <span>GST (18%)</span>
-            <span className="num font-bold text-white">{formatINR(quote.pricing.gst)}</span>
+          <span className="text-white/40 font-bold">+</span>
+          <div>
+            <p className="text-[10.5px] text-white/55">GST</p>
+            <p className="num text-[14px] font-extrabold text-white">
+              {formatINR(quote.pricing.gst)}
+            </p>
           </div>
-          <div className="border-t border-white/10 pt-1.5 flex justify-between font-extrabold text-[14px]">
-            <span className="text-white">Final locked price</span>
-            <span className="num text-aqua-light">
+          <span className="text-white/40 font-bold">=</span>
+          <div>
+            <p className="text-[10.5px] text-white/55">Final (1 yr)</p>
+            <p className="num text-[14px] font-extrabold text-aqua-light">
               {formatINR(quote.pricing.final_price)}
-            </span>
+            </p>
           </div>
+        </div>
+
+        {/* Price locked strip */}
+        <div className="rounded-2xl bg-aqua/10 border border-aqua/25 px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-aqua-light">
+            <Lock size={13} /> Price locked
+          </span>
+          <span className="num text-[15px] font-extrabold text-white">
+            {mm}:{ss}
+          </span>
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white/75">
+            <PhoneOff size={12} /> No calls
+          </span>
         </div>
       </GlassCard>
     </PhoneShell>

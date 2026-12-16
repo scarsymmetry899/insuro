@@ -1,10 +1,48 @@
 insurer,product,category,source_url,fetched_at,uin
+Sample Health General Insurance,Family Floater Care (Sample),health,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-HLTH-001
 HDFC ERGO,Optima Secure,health,https://www.hdfcergo.com/docs/default-source/downloads/policy-wordings/health/optima-secure-pw.pdf,2026-12-01,HDFHLIP22049V022122
-Niva Bupa,ReAssure 2.0,health,https://www.nivabupa.com/health-insurance-plans/reassure-2-0.html,2026-12-01,NBHHLIP23151V012223
-Star Health,Star Comprehensive,health,https://www.starhealth.in/health-insurance/comprehensive-plan,2026-12-01,SHAHLIP22028V072122
-Care Health,Care Supreme,health,https://www.careinsurance.com/product/care-supreme,2026-12-01,CHIHLIP23128V012223
+Sample Public Insurer,Arogya Plus (Sample),health,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-HLTH-003
+Sample Motor General,Two-Wheeler Comprehensive,motor,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-MOT-012
+Sample Life Insurance,Pure Term Life Protect,life,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-LIFE-009
+Sample Travel General,Domestic Trip Instant,travel,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-TRV-004
+Niva Bupa Health Insurance,ReAssure 2.0,health,https://www.nivabupa.com/health-insurance-plans/reassure-2-0.html,2026-12-01,NBHHLIP23151V012223
+Star Health & Allied,Star Comprehensive Insurance,health,https://www.starhealth.in/health-insurance/comprehensive-plan,2026-12-01,SHAHLIP22028V072122
+Care Health Insurance,Care Supreme,health,https://www.careinsurance.com/product/care-supreme,2026-12-01,CHIHLIP23128V012223
 ICICI Lombard,Elevate Health,health,https://www.icicilombard.com/health-insurance/elevate,2026-12-01,ICIHLIP25014V012425
+Star Health & Allied,Senior Citizens Red Carpet,health,https://www.starhealth.in/health-insurance/senior-citizen-red-carpet,2026-12-01,SHAHLIP22199V062122
+Sample Health General,Medisure Super Top-Up,health,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-HLTH-010
+Sample Health General,CritiCare Benefit Plan,health,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-HLTH-011
+HDFC ERGO General,Private Car Package + Zero Dep,motor,https://www.hdfcergo.com/motor-insurance/car-insurance,2026-12-01,IRDAN125RP0001V01201819
+IRDAI Standard Wording,Standalone Third-Party Motor,motor,https://irdai.gov.in/motor-insurance,2026-12-01,IRDAI-TP-STD
+Acko General Insurance,Own Damage Car Cover,motor,https://www.acko.com/car-insurance/,2026-12-01,IRDAN157RP0005V01201920
 HDFC Life,Click 2 Protect Super,life,https://www.hdfclife.com/term-insurance-plans/click-2-protect-super,2026-12-01,101N145V04
-LIC of India,LIC Tech Term,life,https://licindia.in/lic-s-tech-term,2026-12-01,512N333V02
-IRDAI Standard,Bharat Griha Raksha,home,https://irdai.gov.in/bharat-griha-raksha,2026-12-01,IRDAI-BGR-STD
-IRDAI Standard,Bharat Sookshma Udyam Suraksha,shop,https://irdai.gov.in/bharat-sookshma-udyam-suraksha,2026-12-01,IRDAI-BSUS-STD
+LIC of India,LIC's Tech Term,life,https://licindia.in/lic-s-tech-term,2026-12-01,512N333V02
+Tata AIG General,International Travel Guard,travel,https://www.tataaig.com/travel-insurance,2026-12-01,TATHLIP21236V022021
+Sample General Insurance,Personal Accident Guard,accident,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-PA-001
+IRDAI Standard Home,Bharat Griha Raksha (Standard Home),home,https://irdai.gov.in/bharat-griha-raksha,2026-12-01,IRDAI-BGR-STD
+IRDAI Standard SME,Bharat Sookshma Udyam Suraksha,shop,https://irdai.gov.in/bharat-sookshma-udyam-suraksha,2026-12-01,IRDAI-BSUS-STD
+Sample General Insurance,Retail Cyber & UPI Fraud Cover,cyber,https://irdai.gov.in/policy-wordings-directory,2026-12-01,SAMPLE-CYB-001
+Bajaj Allianz General,My Health Care Plan,health,https://www.bajajallianz.com/health-insurance-plans/my-health-care-plan.html,2026-12-01,BAJHLIP23045V012223
+Tata AIG General,MediCare Premier,health,https://www.tataaig.com/health-insurance/medicare-premier,2026-12-01,TATHLIP22189V042122
+SBI General Insurance,Arogya Sanjeevani Policy,health,https://www.sbigeneral.in/health-insurance/arogya-sanjeevani-policy,2026-12-01,SBIGLIP21023V022021
+Aditya Birla Health,Activ One MAX,health,https://www.adityabirlacapital.com/healthinsurance/activ-one,2026-12-01,ABHIHLIP24098V012324
+ManipalCigna Health,ProHealth Prime Advantage,health,https://www.manipalcigna.com/health-insurance/prohealth-prime,2026-12-01,MCIHLIP23012V012223
+ICICI Lombard,Two Wheeler Package Policy,motor,https://www.icicilombard.com/two-wheeler-insurance,2026-12-01,IRDAN115RP0015V03201415
+Bajaj Allianz General,Private Car Package Policy,motor,https://www.bajajallianz.com/motor-insurance/car-insurance.html,2026-12-01,IRDAN113RP0008V02201415
+Tata AIG General,Auto Secure Private Car,motor,https://www.tataaig.com/motor-insurance/car-insurance,2026-12-01,IRDAN108RP0002V01201819
+New India Assurance,New India Electric Vehicle Package,motor,https://www.newindia.co.in/motor-insurance,2026-12-01,IRDAN190RP0011V01202223
+ICICI Prudential Life,iProtect Smart,life,https://www.iciciprulife.com/term-insurance-plans/iprotect-smart-term-insurance.html,2026-12-01,105N151V07
+Axis Max Life Insurance,Smart Secure Plus Plan,life,https://www.maxlifeinsurance.com/term-insurance-plans/smart-secure-plus-plan,2026-12-01,104N118V05
+SBI Life Insurance,SBI Life eShield Next,life,https://www.sbilife.co.in/en/individual-life-insurance/protection-plans/eshield-next,2026-12-01,111N132V02
+Tata AIA Life Insurance,Sampoorna Raksha Supreme,life,https://www.tataaia.com/life-insurance-plans/term-insurance/sampoorna-raksha-supreme.html,2026-12-01,110N160V03
+Bajaj Allianz General,Travel Companion Policy,travel,https://www.bajajallianz.com/travel-insurance.html,2026-12-01,BAJTGIP22141V022122
+ICICI Lombard,International Travel Insurance,travel,https://www.icicilombard.com/travel-insurance,2026-12-01,ICICTIP22098V032122
+Care Health Insurance,Explore International Travel,travel,https://www.careinsurance.com/travel-insurance.html,2026-12-01,CHITGIP23044V012223
+IRDAI Standard PA,Saral Suraksha Bima (Standard PA),accident,https://irdai.gov.in/policy-wordings-directory,2026-12-01,IRDAI-SSB-STD
+HDFC ERGO General,Personal Accident Insurance,accident,https://www.hdfcergo.com/personal-accident-insurance,2026-12-01,HDFPAIP22078V032122
+ICICI Lombard,ICICI Bharat Griha Raksha,home,https://www.icicilombard.com/home-insurance/bharat-griha-raksha,2026-12-01,IRDAN115RP0021V01202021
+HDFC ERGO General,Home Shield Insurance,home,https://www.hdfcergo.com/home-insurance,2026-12-01,IRDAN125RP0019V01202122
+Bajaj Allianz General,Bajaj Bharat Sookshma Udyam Suraksha,shop,https://www.bajajallianz.com/commercial-insurance/bharat-sookshma-udyam-suraksha.html,2026-12-01,IRDAN113CP0004V01202021
+New India Assurance,New India Shopkeeper's Policy,shop,https://www.newindia.co.in/commercial-insurance,2026-12-01,IRDAN190CP0007V02201920
+Bajaj Allianz General,Individual Cyber Safe Insurance,cyber,https://www.bajajallianz.com/cyber-insurance.html,2026-12-01,BAJCYIP22110V022122
+HDFC ERGO General,E@Secure Cyber Insurance,cyber,https://www.hdfcergo.com/cyber-insurance,2026-12-01,HDFCYIP23051V012223

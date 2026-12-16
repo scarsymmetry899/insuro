@@ -2,10 +2,24 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Mic, Send, Check, AlertTriangle, FileCheck2, PhoneCall, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  ChevronLeft,
+  Mic,
+  Send,
+  Check,
+  X,
+  AlertTriangle,
+  PhoneCall,
+  Loader2,
+  Sparkles,
+  Scale,
+  ArrowRight,
+  Shield,
+} from "lucide-react";
 import { PhoneShell } from "@/components/ui/PhoneShell";
-import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { HeroCard, GlassCard } from "@/components/ui/GlassCard";
+import { ScoreRing } from "@/components/ui/ScoreRing";
 import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { DisclaimerNote, SampleBadge } from "@/components/ui/Badges";
@@ -27,6 +41,7 @@ interface AssessmentState {
 }
 
 export default function ClaimHelperNewPage() {
+  const router = useRouter();
   const [input, setInput] = useState(DEMO_CLAIM_2048.description);
   const [listening, setListening] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -109,179 +124,259 @@ export default function ClaimHelperNewPage() {
     }
   };
 
+  const payout = assessment.payout_estimate ?? 0;
+  const userPay = assessment.user_may_pay ?? 0;
+  const totalBill = payout + userPay;
+  const payoutPct = totalBill > 0 ? Math.round((payout / totalBill) * 100) : 58;
+
   return (
     <PhoneShell
       theme="light"
       bottomCta={
-        <Link href={`/claims/${DEMO_CLAIM_2048.id}/documents`} className="block">
-          <Button variant="pri">
-            <FileCheck2 size={18} /> Check documents &amp; track
-          </Button>
-        </Link>
+        <div className="flex items-center gap-2.5">
+          <Link href={`/claims/${DEMO_CLAIM_2048.id}/documents`} className="flex-1 block">
+            <Button variant="pri">
+              Start cashless claim <ArrowRight size={17} />
+            </Button>
+          </Link>
+          <Link
+            href={`/claims/${DEMO_CLAIM_2048.id}/advocate`}
+            aria-label="Open Claim Advocate"
+            className="w-14 h-14 rounded-[18px] bg-white border border-[#E1E5F2] shadow-[0_6px_16px_-10px_rgba(18,26,80,0.3)] flex items-center justify-center text-indigo-600 hover:bg-indigo-soft transition-colors shrink-0"
+          >
+            <Scale size={20} />
+          </Link>
+        </div>
       }
     >
-      <ScreenHeader
-        title="Claim Helper"
-        subtitle="Tell me what happened"
-        backHref="/"
-        right={assessment.is_sample ? <SampleBadge /> : <Chip variant="ben" sm>Live AI</Chip>}
-      />
-
-      {/* Input box */}
-      <GlassCard className="mb-3.5">
-        <div className="flex items-center gap-2">
+      {/* Dark curved header matching 10_claim_helper */}
+      <div
+        className="-mx-5 -mt-2 px-5 pt-4 pb-8 rounded-b-[36px] text-white"
+        style={{
+          background:
+            "radial-gradient(80% 80% at 85% 0%, rgba(91,104,255,.75), transparent 60%), radial-gradient(60% 60% at 0% 40%, rgba(67,227,208,.28), transparent 65%), linear-gradient(170deg, #0A0F2C, #121A4A 70%, #18225E)",
+        }}
+      >
+        <header className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            aria-label="Go back"
+            className="w-10 h-10 rounded-[14px] bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+          >
+            <ChevronLeft size={20} strokeWidth={2.2} />
+          </button>
+          <div className="text-center min-w-0 flex-1">
+            <h1 className="text-[17px] font-extrabold tracking-[-0.02em] text-white truncate">
+              Claim Helper
+            </h1>
+            <p className="text-[11.5px] font-semibold text-white/65 truncate">
+              Tell me what happened
+            </p>
+          </div>
           <button
             type="button"
             onClick={handleVoice}
             aria-label="Speak claim issue"
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 cursor-pointer ${
-              listening ? "bg-aqua text-[#04141A] animate-pulse" : "bg-indigo text-white"
+            className={`w-10 h-10 rounded-[14px] border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+              listening
+                ? "bg-aqua text-[#04141A] border-aqua animate-pulse"
+                : "bg-white/10 border-white/15 text-aqua-light hover:bg-white/15"
             }`}
           >
-            <Mic size={17} />
+            <Mic size={18} />
           </button>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") void handleAssess();
-            }}
-            placeholder="Describe what happened..."
-            className="flex-1 text-[13.5px] font-semibold text-ink bg-transparent focus:outline-none"
-          />
-          <button
-            type="button"
-            onClick={() => void handleAssess()}
-            disabled={loading}
-            aria-label="Analyse claim"
-            className="w-9 h-9 rounded-xl bg-[#EEF0FF] text-indigo-600 flex items-center justify-center shrink-0 cursor-pointer"
-          >
-            {loading ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
-          </button>
-        </div>
-      </GlassCard>
+        </header>
+      </div>
 
-      {error ? (
-        <div className="p-3 rounded-2xl bg-[#FFECEE] border border-[#FFD3D6] text-[12px] text-[#C2323A] mb-3">
-          {error}
+      {/* Overlapping user prompt pill + policy context */}
+      <div className="-mt-5 space-y-3 mb-4">
+        <div className="flex items-center gap-2">
+          <div className="flex-1 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5664FF] to-[#3B49E6] px-4 py-2.5 shadow-[0_12px_24px_-10px_rgba(59,73,230,0.65)]">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") void handleAssess();
+              }}
+              placeholder="Describe what happened..."
+              className="flex-1 text-[13px] font-bold text-white placeholder:text-white/70 bg-transparent focus:outline-none min-w-0"
+            />
+            <button
+              type="button"
+              onClick={() => void handleAssess()}
+              disabled={loading}
+              aria-label="Analyse claim"
+              className="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0 cursor-pointer hover:bg-white/30"
+            >
+              {loading ? <Loader2 size={14} className="animate-spin" /> : <Send size={13} />}
+            </button>
+          </div>
+          <div className="w-8 h-8 rounded-full bg-[#F59E0B] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm">
+            RS
+          </div>
         </div>
-      ) : null}
 
-      {/* Hero Assessment */}
-      <HeroCard className="mb-3.5 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <Chip
-            variant={
-              assessment.covered === "yes"
-                ? "ben"
-                : assessment.covered === "no"
-                  ? "red"
-                  : "amb"
-            }
-            dark
-            sm
-          >
-            {assessment.covered === "yes"
-              ? "Covered"
-              : assessment.covered === "no"
-                ? "Not covered"
-                : assessment.covered === "unknown"
-                  ? "Needs review"
-                  : "Partly covered"}
-          </Chip>
-          <span className="text-[11.5px] font-bold text-white/70">
-            {assessment.policy_name}
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-line text-[11px] font-bold text-indigo-ink">
+            <Shield size={12} /> {assessment.policy_name} · Father, 63
           </span>
+          {assessment.is_sample ? <SampleBadge /> : <Chip variant="ben" sm>Live AI</Chip>}
         </div>
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-[11px] text-white/65 uppercase font-bold tracking-wider">
-              Estimated payout
-            </p>
-            <p className="num text-[30px] font-extrabold text-aqua-light leading-none mt-1">
-              {formatINR(assessment.payout_estimate)}
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="text-[11px] text-white/65">You may pay</p>
-            <p className="num text-[15px] font-extrabold text-[#FFCB73]">
-              ~{formatINR(assessment.user_may_pay)}
-            </p>
-          </div>
-        </div>
-        <p className="text-[12.5px] text-white/85 leading-snug">
-          {assessment.covered_reason}
-        </p>
-      </HeroCard>
 
-      {assessment.needs_human ? (
-        <GlassCard className="mb-3 flex items-center justify-between gap-3 bg-[#FFF3DC]/70">
-          <div>
-            <p className="text-[13px] font-extrabold text-ink">Unsure about this edge case</p>
-            <p className="text-[11.5px] text-ink-2">Hand off with full policy context</p>
+        {error ? (
+          <div className="p-3 rounded-2xl bg-[#FFECEE] border border-[#FFD3D6] text-[12px] text-[#C2323A]">
+            {error}
           </div>
-          <Chip variant="amb" icon={<PhoneCall size={12} />}>
-            Talk to human
-          </Chip>
-        </GlassCard>
-      ) : null}
+        ) : null}
 
-      {/* Included & Watchouts */}
-      {assessment.included.length > 0 ? (
-        <GlassCard className="mb-3 space-y-2">
-          <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-ok">
-            What&apos;s included
-          </p>
-          {assessment.included.map((item) => (
-            <div key={item} className="flex items-start gap-2 text-[12.5px] text-ink">
-              <Check size={15} className="text-ok shrink-0 mt-0.5" />
-              <span>{item}</span>
+        {/* Main AI Verdict Card */}
+        <GlassCard className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-[10px] bg-gradient-to-br from-[#6B78FF] to-[#3B49E6] text-white flex items-center justify-center">
+                <Sparkles size={14} />
+              </div>
+              <span className="text-[13px] font-extrabold text-ink">Insuro AI</span>
             </div>
-          ))}
-        </GlassCard>
-      ) : null}
+            <Chip
+              variant={
+                assessment.covered === "yes"
+                  ? "ben"
+                  : assessment.covered === "no"
+                    ? "red"
+                    : "amb"
+              }
+              sm
+              icon
+            >
+              {assessment.covered === "yes"
+                ? "Covered"
+                : assessment.covered === "no"
+                  ? "Not covered"
+                  : assessment.covered === "unknown"
+                    ? "Needs review"
+                    : "Partly covered"}
+            </Chip>
+          </div>
 
-      {assessment.watchouts.length > 0 ? (
-        <GlassCard className="mb-3 space-y-2">
-          <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-warn">
-            Watch-outs
-          </p>
-          {assessment.watchouts.map((w, i) => (
-            <div key={i} className="flex items-start gap-2 text-[12.5px] text-ink-2">
-              <AlertTriangle size={14} className="text-warn shrink-0 mt-0.5" />
-              <span>
-                {w.text}{" "}
-                {w.citation?.clause_no ? (
-                  <strong className="text-ink">
-                    (Cl. {w.citation.clause_no}
-                    {w.citation.page ? `, p.${w.citation.page}` : ""})
-                  </strong>
-                ) : null}
-              </span>
+          <div className="flex items-center gap-4">
+            <ScoreRing score={payoutPct} label="OF BILL" size={92} strokeWidth={8} />
+            <div className="flex-1 min-w-0 space-y-2">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[12px] font-semibold text-muted">Est. payout</span>
+                <span className="num text-[22px] font-extrabold text-ink leading-none">
+                  {formatINR(assessment.payout_estimate)}
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[12px] font-semibold text-muted">You may pay</span>
+                <span className="num text-[17px] font-extrabold text-[#C2323A] leading-none">
+                  {formatINR(assessment.user_may_pay)}
+                </span>
+              </div>
+              <div className="h-2 rounded-full bg-[#FFD3D6] overflow-hidden flex">
+                <div
+                  className="bg-gradient-to-r from-[#5B68FF] to-[#3B49E6] rounded-full"
+                  style={{ width: `${payoutPct}%` }}
+                />
+              </div>
+              <p className="text-[11px] font-semibold text-muted leading-snug">
+                {assessment.covered_reason}
+              </p>
             </div>
-          ))}
+          </div>
         </GlassCard>
-      ) : null}
 
-      {/* Best way to proceed */}
-      <GlassCard className="mb-4 space-y-2">
-        <div className="flex items-center justify-between">
-          <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-indigo-600">
-            Best way to proceed
-          </p>
-          <Chip variant="soft" sm>
-            {assessment.best_way.route}
-          </Chip>
-        </div>
-        <ol className="space-y-1.5 text-[12.5px] text-ink-2 list-decimal list-inside">
-          {assessment.best_way.steps.map((s, i) => (
-            <li key={i}>{s}</li>
-          ))}
-        </ol>
-      </GlassCard>
+        {assessment.needs_human ? (
+          <GlassCard className="flex items-center justify-between gap-3 bg-[#FFF3DC]/70">
+            <div>
+              <p className="text-[13px] font-extrabold text-ink">Unsure about this edge case</p>
+              <p className="text-[11.5px] text-ink-2">Hand off with full policy context</p>
+            </div>
+            <Chip variant="amb" icon={<PhoneCall size={12} />}>
+              Talk to human
+            </Chip>
+          </GlassCard>
+        ) : null}
 
-      <DisclaimerNote />
+        {/* Included & Not included 2-column grid */}
+        {assessment.included.length > 0 || assessment.not_included.length > 0 ? (
+          <div className="grid grid-cols-2 gap-2.5">
+            <GlassCard className="p-3.5 space-y-2">
+              <Chip variant="ben" sm icon>
+                Included
+              </Chip>
+              <div className="space-y-1.5">
+                {assessment.included.slice(0, 3).map((item) => (
+                  <div key={item} className="flex items-start gap-1.5 text-[11.5px] font-bold text-ink">
+                    <span className="w-4 h-4 rounded-full bg-[#E2F7EF] text-[#0B7A55] flex items-center justify-center shrink-0 mt-0.5">
+                      <Check size={10} strokeWidth={3} />
+                    </span>
+                    <span className="leading-snug">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </GlassCard>
+
+            <GlassCard className="p-3.5 space-y-2">
+              <Chip variant="red" sm>
+                ✕ Not included
+              </Chip>
+              <div className="space-y-1.5">
+                {assessment.not_included.slice(0, 3).map((item) => (
+                  <div key={item} className="flex items-start gap-1.5 text-[11.5px] font-bold text-ink-2">
+                    <span className="w-4 h-4 rounded-full bg-[#FFECEE] text-[#C2323A] flex items-center justify-center shrink-0 mt-0.5">
+                      <X size={10} strokeWidth={3} />
+                    </span>
+                    <span className="leading-snug">{item}</span>
+                  </div>
+                ))}
+              </div>
+            </GlassCard>
+          </div>
+        ) : null}
+
+        {/* Watch-outs pills */}
+        {assessment.watchouts.length > 0 ? (
+          <GlassCard className="p-3.5 flex flex-wrap items-center gap-1.5">
+            <Chip variant="red" sm icon>
+              Watch
+            </Chip>
+            {assessment.watchouts.map((w, i) => (
+              <Chip key={i} variant="amb" sm icon={<AlertTriangle size={11} />}>
+                {w.text}
+                {w.citation?.clause_no ? ` · Cl.${w.citation.clause_no}` : ""}
+              </Chip>
+            ))}
+          </GlassCard>
+        ) : null}
+
+        {/* Best way to proceed (dark HeroCard) */}
+        <HeroCard className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <p className="eyebrow text-[10px] font-extrabold uppercase tracking-[0.14em] text-aqua-light">
+              Best way to proceed
+            </p>
+            <Chip variant="ben" dark sm>
+              {assessment.best_way.route}
+            </Chip>
+          </div>
+          <ol className="space-y-1.5 text-[12px] text-white/90">
+            {assessment.best_way.steps.map((s, i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span className="w-5 h-5 rounded-full bg-white/15 text-aqua-light text-[10.5px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                  {i + 1}
+                </span>
+                <span className="leading-snug">{s}</span>
+              </li>
+            ))}
+          </ol>
+        </HeroCard>
+
+        <DisclaimerNote />
+      </div>
     </PhoneShell>
   );
 }

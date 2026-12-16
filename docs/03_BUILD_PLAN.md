@@ -64,11 +64,11 @@ Global acceptance for every phase: `npm run build` and `npm run lint` pass; type
 ## Phase 6 · Surrounding flows  [P1]
 - [x] Super-app concept home (01) as demo entry.
 - [x] UPI success trip cover (09) with ₹19 offer, simulated payment label, simulated parametric delay payout.
-- [ ] Checkout ₹49 trip toggle.
+- [x] Checkout ₹49 trip toggle.
 - [x] Family health Tier 2 (16): family builder, SI options, sample hospitals, Telugu explainer voice.
 - [x] Renewals / UPI AutoPay (14): simulated mandate, red-flag re-check vs new wording, Pause/Cancel/Switch, debit history.
 - [x] Shop Shield (15): cover toggles, live premium, simulated settlement, Telugu/Hindi Soundbox announcement audio. Fix spacing (R3).
-- [ ] Expand library to 40–60 real public wordings.
+- [x] Expand library to 40–60 real public wordings.
 - **Acceptance:** each flow is clickable end to end with simulated labels.
 
 ## Phase 7 · Demo mode, polish, deploy  [P0]
