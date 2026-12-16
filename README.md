@@ -4,7 +4,7 @@
 
 Built for the **Paytm Build for India AI Hackathon – Bengaluru** by team **Insuro**.
 - **Theme:** *Insurance: from afterthought to default* (+ *Conversations, not screens*, *Trust as a product feature*)
-- **Live Prototype:** https://insuro-9zspwbfvt-abhitejachn-8733s-projects.vercel.app
+- **Live Prototype:** https://insuro-coral.vercel.app/
 - **Stage 1 Pitch:** [docs/STAGE1_PITCH_DRAFT.md](docs/STAGE1_PITCH_DRAFT.md) · Printable Deck: [docs/STAGE1_PITCH_DECK.html](docs/STAGE1_PITCH_DECK.html)
 
 ---

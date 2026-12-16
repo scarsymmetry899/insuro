@@ -366,7 +366,13 @@ export default function ClaimHelperNewPage() {
               Watch out for
             </Chip>
             {assessment.watchouts.map((w, i) => (
-              <Chip key={i} variant="amb" sm icon={<AlertTriangle size={11} />}>
+              <Chip
+                key={i}
+                variant="amb"
+                sm
+                icon={<AlertTriangle size={11} className="shrink-0" />}
+                className="!whitespace-normal text-left leading-snug"
+              >
                 {w.text}
                 {w.citation?.clause_no ? ` · Clause ${w.citation.clause_no}` : ""}
               </Chip>
