@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Noto_Sans_Devanagari, Noto_Sans_Telugu } from "next/font/google";
+import { ThemeProvider } from "@/components/ui/ThemeContext";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -49,7 +50,9 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${notoDevanagari.variable} ${notoTelugu.variable} h-full antialiased`}
     >
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full font-sans">
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

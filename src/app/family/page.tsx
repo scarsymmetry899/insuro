@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/Button";
 import { SampleBadge } from "@/components/ui/Badges";
 import { speakWithProvider } from "@/lib/voice/provider";
 import { DEMO_ROHAN, WARANGAL_HOSPITALS } from "@/lib/demo/seedData";
+import { loadUserSession } from "@/lib/user/session";
 
 const TIERS = [
   { si: 300000, label: "₹3L", price: "₹799/mo" },
@@ -36,14 +37,19 @@ const AVATAR_COLORS = [
 
 export default function FamilyHealthTier2Page() {
   const router = useRouter();
+  const [session] = useState(() => loadUserSession());
   const [si, setSi] = useState(500000);
   const [extraMember, setExtraMember] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const activeTier = TIERS.find((t) => t.si === si) ?? TIERS[1];
 
+  const baseFamily =
+    session.mode === "user" && session.family.length > 0
+      ? session.family
+      : DEMO_ROHAN.family;
   const members = extraMember
-    ? [...DEMO_ROHAN.family, { id: "mother", relation: "Mother", age: 58 }]
-    : DEMO_ROHAN.family;
+    ? [...baseFamily, { id: "mother-extra", relation: "Parent", age: 58 }]
+    : baseFamily;
 
   const speakTelugu = () => {
     const lakhs = si / 100000;

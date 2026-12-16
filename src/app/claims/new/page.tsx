@@ -24,6 +24,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { DisclaimerNote, SampleBadge } from "@/components/ui/Badges";
 import { DEMO_CLAIM_2048 } from "@/lib/demo/seedData";
+import { loadUserSession } from "@/lib/user/session";
 import { formatINR } from "@/lib/format";
 
 interface AssessmentState {
@@ -42,7 +43,11 @@ interface AssessmentState {
 
 export default function ClaimHelperNewPage() {
   const router = useRouter();
-  const [input, setInput] = useState(DEMO_CLAIM_2048.description);
+  const [session] = useState(() => loadUserSession());
+  const isUserMode = session.mode === "user";
+  const [input, setInput] = useState(() =>
+    isUserMode ? "" : DEMO_CLAIM_2048.description
+  );
   const [listening, setListening] = useState(false);
   const [loading, setLoading] = useState(false);
   const [humanRequested, setHumanRequested] = useState(false);
