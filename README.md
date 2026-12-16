@@ -1,78 +1,111 @@
 # Insuro: Insurance, by default.
 
-**Insuro** is an AI insurance expert for Bharat. It reads the fine print of Indian insurance policies, tells people in their own language (English, हिन्दी, తెలుగు) what they are really covered for, helps them buy the right cover at the moment they need it, and argues their claim alongside them.
+**Insuro** is an AI insurance expert for Bharat. It reads the fine print of Indian insurance policies, tells people in their own language (**English, हिन्दी, తెలుగు**) what they are really covered for, helps them buy the right cover at the moment they need it, and argues their claim alongside them.
 
-Built for the **Paytm Build for India AI Hackathon – Bengaluru** by team **Insuro**. Theme: *Insurance: from afterthought to default* (+ *Conversations, not screens*, *Trust as a product feature*).
+Built for the **Paytm Build for India AI Hackathon – Bengaluru** by team **Insuro**.
+- **Theme:** *Insurance: from afterthought to default* (+ *Conversations, not screens*, *Trust as a product feature*)
+- **Live Prototype:** https://insuro-9zspwbfvt-abhitejachn-8733s-projects.vercel.app
+- **Stage 1 Pitch:** [docs/STAGE1_PITCH_DRAFT.md](docs/STAGE1_PITCH_DRAFT.md) · Printable Deck: [docs/STAGE1_PITCH_DECK.html](docs/STAGE1_PITCH_DECK.html)
 
-> **Status:** functional Next.js App Router prototype built with Tailwind CSS, Framer Motion, Vercel AI SDK (`@ai-sdk/google`), Supabase-ready schema, and `VoiceProvider` (Sarvam AI + browser Web Speech fallback).
+---
 
-## Architecture & Setup
+## What Insuro Does (M1–M10)
+
+| Module | What It Does | Route(s) |
+|---|---|---|
+| **Onboarding & Real Profile** | Personalized registration (Name, City, EN/HI/TE, family & owned covers) with no demo clutter; optional 1-click Rohan Sample Demo for judges | `/onboarding`, `/`, `/profile` |
+| **M1 · Policy Library** | 105+ Indian insurance policies across 8 categories (Health, Motor, Life, Travel, Accident, Home, Shop, Cyber) with strict category-scoped search, inline **Coverage & Details** dropdowns, and live **Add PDF / URL** AI ingestion | `/library`, `/library/ingest` |
+| **M2 · Policy X-ray & Real Cover Value** | AI classifies every clause into **green benefits**, **ranked red flags** (High/Med/Low), and **fine print** with verified verbatim quotes and EN/HI/TE explanations; deterministic payout maths for real scenarios; 2–3 policy side-by-side comparison | `/policy/[id]`, `/policy/[id]/clause/[clauseId]`, `/policy/[id]/value`, `/compare` |
+| **M3 · Voice Buy & Moment-of-Need** | Speak/type in Hindi, Telugu, or English for a **30-minute locked quote** with **No calls**; ₹49 checkout toggle; ₹19 UPI-success trip cover with simulated parametric delay payout; Tier-2 family health with Warangal cashless hospitals | `/quote`, `/pay/checkout`, `/pay/success`, `/family` |
+| **M4 · Policy Vault & Protection Score** | Computed protection score ring, cover-gap nudges, uploaded policies, nominee & family details, DPDP consent & Delete-my-data controls | `/`, `/profile` |
+| **M5 · Claim Helper & Document Checker** | Voice/text incident intake ("what happened to me") matched to saved policy clauses with payout estimate, watch-outs, checklist, multimodal vision bill check, and 5-step claim tracker | `/claims/new`, `/claims/[id]/documents` |
+| **M6 · Claim Advocate** | Reads rejection/query letters, builds **point-by-point rebuttals** citing policy clauses and IRDAI rules (visibly displayed), drafts editable appeal letters (`mailto:` / Copy — Insuro never sends emails), and shows escalation timeline | `/claims/[id]/advocate`, `/claims/[id]/advocate/letter` |
+| **M7 · AutoPay Renewals** | Simulated UPI AutoPay mandate with **red-flag re-check** against updated renewal wording, 1-tap Pause / Cancel (no retention calls), and debit history | `/renewals` |
+| **M8 · Shop Shield** | Merchant micro-cover toggles (fire & stock, burglary, UPI fraud, cash in counter) funded from daily UPI/Soundbox settlements (simulated) with Telugu Soundbox audio confirmation | `/merchant/shop-shield` |
+| **M9 · Super-app Integration (Concept)** | Labelled *"Sample super-app"* / *"Super-app integration (concept)"* entry point showing cover-gap nudges with **no Paytm logo** | `/superapp` |
+| **M10 · Ask Insuro & Admin** | Floating voice assistant on every screen answering only from saved/library clauses with citations; `/admin` demo reset, claim step advance, and live `ai_logs` | TabBar Mic, `/admin` |
+
+---
+
+## Tech Stack & Architecture
+
+- **Framework:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · PWA (`src/app/manifest.ts`) · Vercel
+- **AI & OCR:** Vercel AI SDK (`ai`, `@ai-sdk/google`, Gemini `gemini-2.5-flash` + `text-embedding-004`) with Zod structured outputs (`generateObject`), `unpdf` text extraction + multimodal PDF/image vision OCR fallback, and verbatim quote verification (`src/lib/ai/verify.ts`)
+- **Voice (`VoiceProvider`):** Sarvam AI TTS (`bulbul:v3`, speaker `priya`) & STT (`saarika:v2.5`) for English, Hindi, and Telugu, with automatic browser Web Speech API fallback
+- **Database & Storage:** Supabase Postgres + `pgvector` (`supabase/schema.sql`, `match_clauses` RPC) + `policy-docs` (public) and `user-docs` (private) buckets
+- **UI/UX:** Mobile-first 390px layout in a centered desktop phone frame (`PhoneShell`), global **Light / Dark mode** toggle (`ThemeContext`), `Manrope` + `Noto Sans Devanagari` + `Noto Sans Telugu`, Indian currency formatting (`₹2,61,500`)
+
+```text
+src/
+  app/
+    page.tsx                 Home dashboard (user-scoped or demo mode) + PDF upload CTA + 4-step guide
+    onboarding/              User registration & Judge Demo Mode launcher
+    superapp/                01 · Sample super-app concept
+    library/                 03 · 105-policy library with category segregation & coverage dropdowns
+    library/ingest/          Live PDF / URL AI X-ray ingestion
+    policy/[id]/             04–06 · X-ray summary, clause detail (EN/HI/TE), Real Cover Value
+    compare/                 07 · Side-by-side real-value comparison
+    quote/                   08 · Voice quote with 30:00 locked price & No calls
+    pay/checkout/ & success/ 09 · ₹49 checkout toggle & ₹19 UPI success parametric trip cover
+    claims/new/ & [id]/      10–13 · Claim Helper, Document Checker, Tracker, Advocate & Letter Draft
+    renewals/                14 · UPI AutoPay with red-flag re-check
+    merchant/shop-shield/    15 · Merchant Shop Shield with Telugu Soundbox audio
+    family/                  16 · Tier-2 Family Health & cashless hospitals
+    profile/                 DPDP consent switches, family vault, Delete my data
+    admin/                   Demo reset, claim/payout controls, live AI logs
+    api/                     ingest, policies, claims/assess, claims/check-document, advocate/rebut,
+                             advocate/draft, quote, ask, voice/tts, voice/stt, admin
+  components/ui/             PhoneShell, ThemeContext, TabBar, AskInsuroSheet, GlassCard, HeroCard,
+                             ScoreRing, Chip, Segmented, Button, Badges, Logo
+  lib/
+    ai/                      Provider config, Zod schemas, quote verification, ai_logs
+    ingest/                  PDF extraction, clause splitting, classification pipeline
+    cover-value/             Deterministic scenario payout engine
+    voice/                   Sarvam AI + Web Speech VoiceProvider
+    supabase/                Browser & service-role clients
+    user/                    User onboarding session & protection score calculator
+    demo/                    105-policy catalog, coverage details, Rohan demo data, IRDAI excerpts
+scripts/
+  ingest.ts                  CLI batch PDF ingestion
+  seed_supabase.ts           Idempotent Supabase seeder (insurers, policies, clauses, scenarios, regulations)
+supabase/
+  schema.sql                 Full Postgres + pgvector + RLS schema
 ```
-src/app/                 16 screen routes + /profile + /admin + /api/* routes
-src/components/ui/       Design system (PhoneShell, GlassCard, HeroCard, ScoreRing, Chip, TabBar, AskInsuroSheet)
-src/lib/ai/              Vercel AI SDK provider config, Zod schemas, quote verification, ai_logs
-src/lib/ingest/          PDF extraction (unpdf + vision OCR fallback), clause splitting, classification
-src/lib/cover-value/     Deterministic Real Cover Value payout maths
-src/lib/voice/           VoiceProvider (Sarvam AI TTS + Web Speech fallback)
-src/lib/supabase/        Browser & server service-role clients
-src/lib/demo/            Rohan Warangal persona, 22-policy catalog, IRDAI regulation excerpts
-```
 
-### Local Setup
-1. Install dependencies:
+---
+
+## Local Setup
+
+1. **Install dependencies:**
    ```bash
    npm install
    ```
-2. Copy `.env.example` to `.env.local` and set:
-   - `GOOGLE_GENERATIVE_AI_API_KEY` (required for live AI Policy X-ray, Claim Helper, Claim Advocate, Voice Quote, Ask Insuro)
-   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (optional — app runs with in-memory/seed fallback if unset)
-   - `SARVAM_API_KEY` (optional — falls back to browser Web Speech API if unset)
-   - `ADMIN_SECRET` (optional — protects `/admin` and `/api/admin`)
-3. Run dev server:
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and fill in:
+   - `GOOGLE_GENERATIVE_AI_API_KEY` — required for live AI X-ray, Claim Helper, Claim Advocate, Voice Quote, and Ask Insuro
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — optional (falls back to in-memory/seed catalog if unset)
+   - `SARVAM_API_KEY` — optional (falls back to browser Web Speech if unset)
+   - `ADMIN_SECRET` — optional (protects `/admin` and `/api/admin`)
+3. **Initialize Supabase (optional):**
+   Run [supabase/schema.sql](supabase/schema.sql) in your Supabase SQL Editor, create `policy-docs` (public) and `user-docs` (private) storage buckets, and seed the database:
+   ```bash
+   npx tsx scripts/seed_supabase.ts
+   ```
+4. **Run locally:**
    ```bash
    npm run dev
    ```
-
-### Simulated & Honesty Notes
-- **Simulated (labelled in UI):** UPI payments, UPI AutoPay mandate, Soundbox settlement, insurer/TPA APIs, and email sending (`mailto:` / copy only — Insuro never sends emails).
-- **Library honesty:** Library is growing; always verify with the insurer's latest wording.
-- **No Paytm logo:** Super-app integration screen (`/superapp`) is labelled "Sample super-app" and "Super-app integration (concept)".
-
-## Deadlines (IST)
-| What | When |
-|---|---|
-| Stage 1 pitch submission closes | **16 Dec 2026, 11:59 PM IST** |
-| In-person hackathon, Paytm, Bellandur, Bengaluru | **19–20 Dec 2026** |
-
-Stage 1 needs: a one-page 8-point idea, a public Google Drive demo link, a GitHub repo link, and the ₹10 Paytm UPI task screenshot. Shortlisted teams must show a **functional prototype** where AI does the core job. Details: [docs/07_HACKATHON_BRIEF.md](docs/07_HACKATHON_BRIEF.md).
-
-## What Insuro does
-| Module | Screens |
-|---|---|
-| M1 Policy Library: public Indian policy wordings, decoded | 03 |
-| M2 Policy X-ray: green benefits, ranked red flags, fine print, Real Cover Value, Insuro Score, compare | 04, 05, 06, 07 |
-| M3 Buy: voice quote with locked price, moment-of-need trip cover, family health for Tier 2 | 08, 09, 16 |
-| M4 My Policies: vault + protection score | 02 |
-| M5 Claim Helper: "tell me what happened", document checker, claim tracker | 10, 11 |
-| M6 Claim Advocate: rebuttal builder and letter drafts, escalation timeline | 12, 13 |
-| M7 Renewals: UPI AutoPay with red-flag re-check (simulated) | 14 |
-| M8 Shop Shield: merchant cover paid from settlements (simulated) | 15 |
-| M9 Super-app integration concept | 01 |
-| M10 Ask Insuro: voice assistant everywhere | all |
-
-## Using this repo with Google Antigravity
-1. Clone and open the repo folder in Antigravity:
+5. **Lint, typecheck & build:**
    ```bash
-   git clone https://github.com/scarsymmetry899/insuro.git
-   cd insuro
+   npm run lint
+   npx tsc --noEmit
+   npm run build
    ```
-2. Antigravity reads [`AGENTS.md`](AGENTS.md) (and [`GEMINI.md`](GEMINI.md), which points to it). Workspace rules are in [`.agent/rules/insuro.md`](.agent/rules/insuro.md).
-3. Start with this instruction:
-   > **Read AGENTS.md and follow it. Build Insuro phase by phase as in docs/03_BUILD_PLAN.md, matching the designs in design/screens, and tick off each task as you finish it.**
-4. Work phase by phase. After each phase the agent should run the build, compare against the mockups, tick the checkboxes in `docs/03_BUILD_PLAN.md` and commit.
-5. Copy `.env.example` to `.env.local` and fill in keys locally. Never commit keys.
 
-## Design gallery
+---
+
+## Design Gallery
+
 ![Insuro overview board: 16 screens](design/screens/overview_board.png)
 
 ![Hero](design/screens/hero_3phones.png)
@@ -93,39 +126,12 @@ Stage 1 needs: a one-page 8-point idea, a public Google Drive demo link, a GitHu
 |---|---|---|---|
 | ![](design/screens/13_advocate_letter_draft.png) | ![](design/screens/14_autopay_renewal_recheck.png) | ![](design/screens/15_shop_shield.png) | ![](design/screens/16_family_health_tier2.png) |
 
-Mockups use fictional sample data and no Paytm logo.
+---
 
-## Planned stack
-- Next.js (App Router) · TypeScript · Tailwind CSS · Framer Motion · PWA · Vercel
-- Supabase: Postgres, Storage, pgvector
-- LLM via Vercel AI SDK with structured JSON output (provider-agnostic; Gemini by default), embeddings for clause search, vision/OCR for PDFs and bills
-- Voice: Sarvam AI STT/TTS for Hindi/Telugu/English (default, swappable; pending confirmation) with browser Web Speech fallback
-- Simulated and labelled: UPI payments, UPI AutoPay, Soundbox settlement, insurer APIs, email sending
+## Trust, Simulated Features & Known Limitations
 
-## Repo map
-```
-README.md                 this file
-AGENTS.md                 primary instructions for the coding agent
-GEMINI.md                 points to AGENTS.md
-.agent/rules/insuro.md    Antigravity workspace rules
-.env.example              required environment variables (no values)
-docs/
-  01_PRODUCT_SPEC.md      final product spec (v2, aligned with the mockups)
-  02_DESIGN_SYSTEM.md     tokens, components, screen → route map
-  03_BUILD_PLAN.md        phased checkbox plan with acceptance criteria
-  04_DATA_MODEL.md        Supabase data model
-  05_AI_PROMPTS.md        system prompts + JSON/Zod schemas
-  06_DEMO_SCRIPT.md       3–4 min Rohan walkthrough
-  07_HACKATHON_BRIEF.md   rules, deliverables, deadlines
-  08_POLICY_INGESTION.md  policy library pipeline
-  research/               competitor snapshot
-  history/                build prompt v1 and original v2 (reference only)
-design/
-  screens/                16 mockup screens + overview board + hero
-  source/                 HTML/CSS source of the mockups
-  assets/3d/              3D illustration assets (transparent PNG)
-supabase/schema.sql       database schema incl. pgvector
-```
-
-## Disclaimer
-Insuro is a hackathon prototype. It does not provide financial or legal advice. All payments, mandates, settlements, insurer connections and emails are simulated. Policy information should always be verified against the insurer's latest wording.
+- **Simulated & labelled in UI:** UPI payments, UPI AutoPay mandates, Soundbox settlements, insurer/TPA APIs, and email sending (Insuro drafts letters for you to copy or open in your mail app; it never sends emails autonomously).
+- **Library honesty:** *"Library is growing; always verify with the insurer's latest wording."* Only policies with decoded `clauses` show clause-level X-rays until full PDFs are uploaded/ingested.
+- **No Paytm brand assets:** `/superapp` is strictly labelled *"Sample super-app"* and *"Super-app integration (concept)"*.
+- **IRDAI references:** Regulatory excerpts in `src/lib/demo/regulations.ts` include `TODO` notes to confirm exact circular clause numbers against the latest IRDAI PDFs.
+- **Disclaimer:** Insuro is a hackathon prototype and does not provide financial or legal advice.
