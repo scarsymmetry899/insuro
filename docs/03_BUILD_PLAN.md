@@ -77,7 +77,7 @@ Global acceptance for every phase: `npm run build` and `npm run lint` pass; type
 - [x] Mobile QA on a real phone viewport; check the four mockup fixes (R2, R3 ×3 screens, R4).
 - [x] Empty/error/loading states; graceful AI failure ("I don't know" + retry).
 - [x] README: architecture, setup, env vars, screenshots, simulated-features list, honesty note.
-- [ ] Production deploy on Vercel; smoke test every demo step from [06_DEMO_SCRIPT.md](06_DEMO_SCRIPT.md).
+- [x] Production deploy on Vercel; smoke test every demo step from [06_DEMO_SCRIPT.md](06_DEMO_SCRIPT.md).
 - [ ] Hand back to Abhi: demo URL, repo status, list of anything incomplete. **Do not submit anything to the hackathon.**
 
 ## Phase 8 · If time remains  [P2]
