@@ -1,7 +1,9 @@
 # Insuro — Deployment, Demo Recording & Submission Guide
 
 Target deadline: **16 Dec 2026, 11:59 PM IST** (Paytm Build for India AI Hackathon – Bengaluru, Paytm × devSemble).  
-Repository: `scarsymmetry899/insuro`
+Repository: `scarsymmetry899/insuro`  
+Live Production URL: `https://insuro-9zspwbfvt-abhitejachn-8733s-projects.vercel.app`  
+devSemble Stage 1: `https://devsemble.com/hackathons/paytm-build-for-india-ai-hackathon-bengaluru-by-paytm#stages`
 
 ---
 
@@ -23,7 +25,7 @@ In Vercel → **Project Settings → Environment Variables** (select **Productio
 
 | Variable | Required? | Value / Notes |
 |---|---|---|
-| `NEXT_PUBLIC_APP_URL` | Recommended | Your production Vercel URL (e.g., `https://insuro.vercel.app`) — update after first deploy if unknown |
+| `NEXT_PUBLIC_APP_URL` | Recommended | `https://insuro-9zspwbfvt-abhitejachn-8733s-projects.vercel.app` (verified live production URL) |
 | `DEMO_MODE` | Yes | `true` |
 | `ADMIN_SECRET` | Yes | Copy from `.env.local` (protects `/admin` actions) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Copy from `.env.local` |
@@ -97,13 +99,14 @@ Complete and verify every item **before 11:30 PM IST** to leave a 30-minute buff
 - [ ] **2. Public Google Drive Demo Video Link:**
   - 2:30–3:00 video uploaded, sharing set to **Anyone with the link → Viewer**, verified in an Incognito window.
 - [ ] **3. Live Vercel URL:**
+  - Verified live production URL: `https://insuro-9zspwbfvt-abhitejachn-8733s-projects.vercel.app`
   - `scarsymmetry899/insuro` deployed on Vercel with all required env vars from `.env.local`.
   - Smoke-test checklist (§1.3) passed on the live URL.
 - [ ] **4. GitHub Repository Visibility (`scarsymmetry899/insuro`):**
   - Confirm all final commits are pushed and `.env.local` / secrets are **not** in git history (`git status` clean, `.gitignore` covers `.env*`).
   - **Only after Abhi's explicit approval:** switch `scarsymmetry899/insuro` visibility to **Public** in GitHub → Settings → Danger Zone → Change repository visibility (if required by the devSemble form).
 - [ ] **5. devSemble Submission Form Review (Abhi):**
-  - Open `https://devsemble.com/hackathons/paytm-build-for-india-ai-hackathon-bengaluru-by-paytm`.
+  - Open `https://devsemble.com/hackathons/paytm-build-for-india-ai-hackathon-bengaluru-by-paytm#stages`.
   - Verify all 8 points of the Stage 1 one-page pitch (Team & Theme, Customer & Problem, The Idea & AI core, Market & Capture with cited sources, Why Paytm, Regulatory & Partner Route, 30–60 day First Pilot, What You Need).
   - Paste the **Vercel URL**, **GitHub repo URL**, **public Google Drive video link**, and attach the **₹10 Paytm UPI task screenshot**.
   - Final review by Abhi → **Submit before 16 Dec 2026, 11:59 PM IST**.

@@ -36,17 +36,17 @@ Insuro turns insurance from a neglected PDF into an always-on, voice-first AI ad
 
 ## 4. Market and Capture
 - **Target Segments:**
-  1. **Retail UPI & Travel Users:** `TODO: add cited public source` (addressable Indian digital payment / travel-booking users for micro-trip and motor/health cover).
-  2. **Tier-2/3 Families:** `TODO: add cited public source` (uninsured / under-insured households outside metros needing vernacular health & accident cover).
-  3. **Offline Merchants:** `TODO: add cited public source` (Kirana and SME merchants using QR/Soundbox terminals needing Shop Shield stock, fire, burglary, and UPI-fraud cover).
-- **Addressable Market:** `TODO: add cited public source` (IRDAI Annual Report / public industry figures for India health, motor, and SME non-life gross direct premium).
-- **12–24 Month Capture (Pilot → Scale):** `TODO: add cited public source` (modelled on conversion from UPI payment-success/travel checkout nudges, renewal X-rays, and Soundbox merchant opt-ins; all live numbers to be validated in the 30–60 day pilot).
+  1. **Retail UPI & Travel Users:** **7.4 crore (74M) Monthly Transacting Users (MTUs)** on Paytm (*Source: One 97 Communications Ltd. / Paytm Q1 FY26 & Q4 FY25 official earnings releases*) — addressable digital payment and travel-booking users for micro-trip, motor, and health cover.
+  2. **Tier-2/3 Families:** Households across an under-penetrated market where non-life (health/motor/general) insurance penetration remains flat at **1.0% of GDP** (overall penetration **3.7% of GDP**; life at **2.7% in FY25**) (*Source: IRDAI Annual Report, FY 2023–24 & FY 2024–25*) — uninsured and under-insured families outside metros needing vernacular health & accident cover.
+  3. **Offline Merchants:** **4.5 crore (45M) registered merchants**, including **1.24 crore+ subscription-paying merchant devices (Soundboxes)** (*Source: One 97 Communications Ltd. / Paytm Q1 FY26 & Q4 FY25 official earnings releases*) — Kirana and SME merchants needing Shop Shield stock, fire, burglary, and UPI-fraud cover.
+- **Addressable Market:** India's overall insurance penetration stands at **3.7% of GDP**, with non-life (health/motor/general) penetration flat at **1.0% of GDP** (life at **2.7% in FY25**), while health insurance premiums reached **~₹1,27,454 crore in FY 2024–25** (*Source: IRDAI Annual Report, FY 2023–24 & FY 2024–25*).
+- **12–24 Month Capture (Pilot → Scale):** Conversion funnel anchored on Paytm's **7.4 crore MTUs** and **1.24 crore+ Soundbox devices** via UPI payment-success/travel checkout nudges, AutoPay renewal X-rays, and Soundbox merchant opt-ins; exact capture targets to be calibrated from the 30–60 day pilot (`TODO: finalize 12–24 month capture % after pilot baseline`).
 
 ---
 
 ## 5. Why Paytm
-- **Unmatched Distribution at High-Intent Moments:** Paytm already sits at the exact financial moments where insurance belongs—travel/ticket checkout (₹49 trip toggle), UPI payment-success screens (₹19 delay cover), and UPI AutoPay mandates (red-flag re-check before yearly debit).
-- **Merchant & Soundbox Network:** Paytm's QR and Soundbox footprint enables **Shop Shield**—micro-cover (e.g., fire, stock, burglary, UPI fraud) funded via small daily settlement deductions and confirmed in the merchant's local language (Telugu/Hindi) right on the Soundbox.
+- **Unmatched Distribution at High-Intent Moments:** With **7.4 crore (74M) MTUs** (*Paytm Q1 FY26 / Q4 FY25 official earnings releases*), Paytm already sits at the exact financial moments where insurance belongs—travel/ticket checkout (₹49 trip toggle), UPI payment-success screens (₹19 delay cover), and UPI AutoPay mandates (red-flag re-check before yearly debit).
+- **Merchant & Soundbox Network:** Paytm's footprint of **4.5 crore (45M) registered merchants** and **1.24 crore+ subscription-paying Soundbox devices** (*Paytm Q1 FY26 / Q4 FY25 official earnings releases*) enables **Shop Shield**—micro-cover (e.g., fire, stock, burglary, UPI fraud) funded via small daily settlement deductions and confirmed in the merchant's local language (Telugu/Hindi) right on the Soundbox.
 - **Trust & Retention Flywheel:** Turning a payments super-app into a transparent **Policy Vault + Claim Advocate** drives repeat engagement beyond transactions, without spam calls.
 - **Prototype Boundary:** Our prototype demonstrates this via a clearly labelled **"Sample super-app"** / **"Super-app integration (concept)"** screen (`/superapp`) with **no Paytm logo or brand assets**.
 
