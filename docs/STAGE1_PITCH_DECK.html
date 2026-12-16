@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insuro — Stage 1 One-Page 8-Point Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0A0F2C;
+      --navy-2: #121A4A;
+      --indigo: #4B5BFF;
+      --aqua: #43E3D0;
+      --ink: #0B1130;
+      --ink-2: #3A4368;
+      --muted: #5B6386;
+      --line: #E1E5F2;
+      --paper: #F4F6FC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: #E9EDFB;
+      color: var(--ink);
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .toolbar {
+      max-width: 1120px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .toolbar-note {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .print-btn {
+      background: linear-gradient(135deg, #6B78FF, #3B49E6);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -10px rgba(59, 73, 230, 0.7);
+    }
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -24px rgba(10, 15, 44, 0.32);
+      border: 1px solid #DFE4F4;
+    }
+    .hero {
+      background:
+        radial-gradient(60% 100% at 88% 0%, rgba(75, 91, 255, 0.45), transparent 65%),
+        radial-gradient(45% 80% at 5% 100%, rgba(67, 227, 208, 0.22), transparent 65%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #7C88FF, #3B49E6 60%, #222C9E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .wordmark {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+    .wordmark span { color: var(--aqua); }
+    .tagline {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+      max-width: 650px;
+      line-height: 1.4;
+    }
+    .meta {
+      text-align: right;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.55;
+      flex: none;
+    }
+    .meta strong { color: var(--aqua); font-weight: 800; }
+    .meta a { color: #C3CAFF; text-decoration: none; font-weight: 700; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding: 20px 24px 24px;
+      background: var(--paper);
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: #EEF0FF;
+      color: #3340C9;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .card h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .card p, .card li {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+    .card ul {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card strong { color: var(--ink); }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #EEF0FF;
+      color: #3340C9;
+    }
+    .pill.ok { background: #E2F7EF; color: #0B7A55; }
+    .pill.warn { background: #FFF3DC; color: #9A6208; }
+    .foot {
+      padding: 10px 24px 14px;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; border: 0; border-radius: 0; max-width: 100%; }
+      .grid { padding: 14px 16px; gap: 10px; }
+      .hero { padding: 16px 20px; }
+      @page { size: landscape; margin: 8mm; }
+    }
+    @media (max-width: 820px) {
+      .hero { flex-direction: column; align-items: flex-start; }
+      .meta { text-align: left; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="toolbar-note">Insuro — Stage 1 One-Page 8-Point Pitch (Paytm Build for India AI Hackathon)</span>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="hero">
+      <div>
+        <div class="brand">
+          <div class="mark">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+              <path d="M12 2.6l7.6 2.9v5.8c0 4.7-3.1 8.4-7.6 10.1-4.5-1.7-7.6-5.4-7.6-10.1V5.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M8.4 12.2l2.6 2.6 4.8-5.2" fill="none" stroke="#7DF0E1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="wordmark">insuro<span>.</span></div>
+        </div>
+        <p class="tagline">
+          <strong>Insurance, by default.</strong> An AI insurance expert for Bharat that decodes fine print in English, हिन्दी &amp; తెలుగు, recommends cover by real payout, and fights rejected claims with clause + IRDAI citations.
+        </p>
+      </div>
+      <div class="meta">
+        <div><strong>Paytm Build for India AI Hackathon</strong> · Bengaluru</div>
+        <div>Live Demo: <a href="https://insuro-9zspwbfvt-abhitejachn-8733s-projects.vercel.app" target="_blank">insuro-9zspwbfvt...vercel.app</a></div>
+        <div>Stack: Next.js · Vercel AI SDK (Gemini) · Supabase pgvector · Sarvam Voice</div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-head"><span class="num">1</span><h2>Team &amp; Theme</h2></div>
+        <ul>
+          <li><strong>Team:</strong> Insuro · Lead: Abhi Teja (up to 3 members)</li>
+          <li><strong>Primary Theme:</strong> <em>Insurance: from afterthought to default</em></li>
+          <li><strong>Cross-Cutting Plays:</strong> <em>Conversations, not screens</em> &amp; <em>Trust as a product feature</em></li>
+        </ul>
+        <div class="pills">
+          <span class="pill ok">Live AI Prototype</span>
+          <span class="pill">EN · हिन्दी · తెలుగు</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="num">2</span><h2>Customer &amp; Problem</h2></div>
+        <ul>
+          <li><strong>Who:</strong> Tier-2/3 Indian families buying health/motor/travel cover and small kirana/UPI merchants with unprotected stock &amp; cashflows.</li>
+          <li><strong>Today:</strong> People buy without reading 40–80 page English PDFs and discover room-rent caps, proportionate cuts, and waiting periods only at claim rejection.</li>
+          <li><strong>Broken:</strong> Headline "₹5L cover" pays far less; quotes trigger spam calls; zero affordable help when claims are denied.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="num">3</span><h2>The Idea (AI Is Core)</h2></div>
+        <ul>
+          <li><strong>Policy X-ray &amp; Real Cover Value:</strong> Multimodal OCR + Gemini structured output splits any PDF into green benefits, ranked red flags, and fine print with verified verbatim quotes + EN/HI/TE explanations, plus deterministic scenario payout math.</li>
+          <li><strong>Voice Buy &amp; Moment-of-Need:</strong> Hindi/Telugu/English voice quote locked for 30 mins with <strong>No calls</strong>; ₹19/₹49 parametric trip delay cover at UPI/travel checkout.</li>
+          <li><strong>Claim Helper &amp; Advocate:</strong> Matches incidents to saved clauses, flags blurry bills via vision AI, and drafts point-by-point rejection rebuttals citing clauses + IRDAI rules (user reviews &amp; sends).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="num">4</span><h2>Market &amp; Capture</h2></div>
+        <ul>
+          <li><strong>Under-Penetration:</strong> India's overall insurance penetration is <strong>3.7% of GDP</strong>, with non-life flat at <strong>1.0% of GDP</strong> (life <strong>2.7%</strong>); health premiums hit <strong>~₹1,27,454 Cr</strong> in FY25 <em>(IRDAI Annual Report FY24/FY25)</em>.</li>
+          <li><strong>Paytm Reach:</strong> <strong>7.4 Cr (74M) MTUs</strong>, <strong>4.5 Cr registered merchants</strong>, and <strong>1.24 Cr+ Soundbox devices</strong> <em>(Paytm Q4 FY25 / Q1 FY26 earnings)</em>.</li>
+          <li><strong>Capture:</strong> Embedded conversion at UPI success, travel checkout, AutoPay renewal re-checks, and Soundbox merchant opt-ins (calibrated from 30–60d pilot).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="num">5</span><h2>Why Paytm</h2></div>
+        <ul>
+          <li><strong>High-Intent Moments:</strong> Paytm's 7.4 Cr MTUs already transact at travel checkout (₹49 toggle), UPI payment success (₹19 delay cover), and UPI AutoPay renewals (red-flag re-check).</li>
+          <li><strong>Soundbox Merchant Network:</strong> 1.24 Cr+ Soundbox devices enable <strong>Shop Shield</strong> (fire, stock, burglary, UPI fraud) paid via daily settlements with Telugu/Hindi voice confirmation.</li>
+          <li><strong>Concept Boundary:</strong> Prototype uses a labelled <em>"Sample super-app integration (concept)"</em> with zero Paytm brand assets.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="num">6</span><h2>Regulatory &amp; Partner Route</h2></div>
+        <ul>
+          <li><strong>IRDAI:</strong> Tech/AI intelligence layer integrated with an <strong>IRDAI-licensed Broker / Corporate Agent</strong> (who handles KYC, issuance &amp; regulated servicing).</li>
+          <li><strong>RBI / NPCI:</strong> UPI collections, AutoPay mandates &amp; parametric payouts via licensed NPCI rails <em>(simulated &amp; labelled in prototype)</em>.</li>
+          <li><strong>DPDP Act &amp; AI Guardrails:</strong> Per-purpose consent, private storage, one-tap <em>Delete my data</em>, verified clause citations, <em>"I don't know"</em> + human handoff, and no phone number at quote stage.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="num">7</span><h2>First Pilot (30–60 Days)</h2></div>
+        <ul>
+          <li><strong>Scope:</strong> Cohort rollout of Policy X-ray + Trip/Bike Renewal + Claim Helper in one Tier-2 city (e.g. Warangal/Pune) with an IRDAI-licensed partner.</li>
+          <li><strong>Kill/Prove Metric:</strong> <strong>X-ray-to-Action Conversion Rate</strong> — % of users who inspect a policy or renewal flag and complete a protection action (buy/switch, trip cover, or claim pack) within 14 days <strong>without</strong> telecalling.</li>
+          <li><strong>Gate:</strong> If users still require human sales calls to convert after reading the X-ray, pivot the self-serve AI trust flow.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><span class="num">8</span><h2>What We Need</h2></div>
+        <ul>
+          <li><strong>Partners:</strong> 1 IRDAI-licensed broker/corporate agent (quote &amp; issuance APIs) + 1–2 insurers for parametric trip-delay &amp; micro-merchant Shop Shield wordings.</li>
+          <li><strong>Sandbox &amp; Hooks:</strong> Super-app checkout/UPI-success placement, UPI AutoPay mandate webhooks, and Soundbox TTS notification hooks.</li>
+          <li><strong>Team &amp; Infra:</strong> 2–3 core AI/product builders + modest 60-day pilot inference budget (Gemini, Sarvam AI, Supabase).</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>Insuro · Hackathon Prototype · Not financial or legal advice · Simulated payments &amp; insurer APIs</span>
+      <span>Sources: IRDAI Annual Report (FY24/FY25) · One 97 Communications / Paytm Earnings (Q4 FY25 / Q1 FY26)</span>
+    </footer>
+  </main>
+</body>
+</html>
