@@ -988,8 +988,12 @@ const EXTRA_CATALOG: DemoPolicy[] = [
   },
 ];
 
-export const ALL_SEED_POLICIES: DemoPolicy[] = [
+const RAW_POLICIES: DemoPolicy[] = [
   ...DEMO_POLICIES,
   ...EXTRA_CATALOG,
   ...MORE_CATALOG,
 ];
+
+export const ALL_SEED_POLICIES: DemoPolicy[] = Array.from(
+  new Map(RAW_POLICIES.map((p) => [p.id, p])).values()
+);

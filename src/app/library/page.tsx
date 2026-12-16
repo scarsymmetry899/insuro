@@ -73,11 +73,15 @@ export default function PolicyLibraryPage() {
       const matchCat = cat === "all" || p.category === cat;
       const matchCsr =
         sortBy !== "csr" || typeof p.claim_settlement_ratio === "number";
+      const q = query.trim().toLowerCase();
       const matchQ =
-        !query.trim() ||
-        p.display_name.toLowerCase().includes(query.toLowerCase()) ||
-        p.insurer.toLowerCase().includes(query.toLowerCase()) ||
-        p.uin.toLowerCase().includes(query.toLowerCase());
+        !q ||
+        p.display_name.toLowerCase().includes(q) ||
+        p.name.toLowerCase().includes(q) ||
+        p.insurer.toLowerCase().includes(q) ||
+        p.uin.toLowerCase().includes(q) ||
+        p.sub_category.toLowerCase().includes(q) ||
+        p.verdict.toLowerCase().includes(q);
       return matchCat && matchCsr && matchQ;
     })
     .sort((a, b) => {

@@ -40,8 +40,9 @@ export default function FamilyHealthTier2Page() {
   const activeTier = TIERS.find((t) => t.si === si) ?? TIERS[1];
 
   const speakTelugu = () => {
+    const lakhs = si / 100000;
     void speakWithProvider(
-      "ఈ ఫ్యామిలీ హెల్త్ ప్లాన్ వరంగల్‌లోని క్యాష్‌లెస్ ఆసుపత్రులలో మీ కుటుంబానికి ₹5 లక్షల రక్షణ ఇస్తుంది.",
+      `ఈ ఫ్యామిలీ హెల్త్ ప్లాన్ వరంగల్‌లోని క్యాష్‌లెస్ ఆసుపత్రులలో మీ కుటుంబానికి ₹${lakhs} లక్షల రక్షణ ఇస్తుంది.`,
       "te"
     );
   };

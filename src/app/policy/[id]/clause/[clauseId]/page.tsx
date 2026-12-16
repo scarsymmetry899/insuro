@@ -18,6 +18,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Button } from "@/components/ui/Button";
 import { SampleBadge, DisclaimerNote } from "@/components/ui/Badges";
 import { findPolicySync } from "@/lib/demo/policyLookup";
+import { speakWithProvider } from "@/lib/voice/provider";
 
 export default function ClauseDetailPage({
   params,
@@ -51,13 +52,8 @@ export default function ClauseDetailPage({
         : clause?.explain_en;
 
   const speakExplanation = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window) || !explanation) {
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(explanation);
-    u.lang = lang === "hi" ? "hi-IN" : lang === "te" ? "te-IN" : "en-IN";
-    window.speechSynthesis.speak(u);
+    if (!explanation) return;
+    void speakWithProvider(explanation, lang);
   };
 
   return (

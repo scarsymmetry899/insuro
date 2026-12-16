@@ -5,6 +5,7 @@ import { X, Mic, Send, Sparkles, Volume2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Chip } from "./Chip";
 import { DisclaimerNote } from "./Badges";
+import { speakWithProvider } from "@/lib/voice/provider";
 
 interface AskInsuroSheetProps {
   open: boolean;
@@ -67,11 +68,8 @@ export function AskInsuroSheet({ open, onClose }: AskInsuroSheetProps) {
   };
 
   const speakAnswer = (text: string, targetLang: string) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = targetLang === "hi" ? "hi-IN" : targetLang === "te" ? "te-IN" : "en-IN";
-    window.speechSynthesis.speak(utter);
+    const normalized = targetLang === "hi" || targetLang === "te" ? targetLang : "en";
+    void speakWithProvider(text, normalized);
   };
 
   const submitQuery = async (textToAsk?: string) => {
