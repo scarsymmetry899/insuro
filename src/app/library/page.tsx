@@ -3,9 +3,14 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowRight,
   Bike,
+  Check,
+  ChevronDown,
   Clock,
   ExternalLink,
+  FileText,
+  Flag,
   GitCompare,
   Heart,
   HeartPulse,
@@ -24,8 +29,9 @@ import { Chip } from "@/components/ui/Chip";
 import { ScoreRing } from "@/components/ui/ScoreRing";
 import { HonestyBanner } from "@/components/ui/Badges";
 import { ALL_SEED_POLICIES } from "@/lib/demo/catalog";
+import { getPolicyCoverageDetails } from "@/lib/demo/coverageDetails";
 import type { DemoPolicy } from "@/lib/demo/seedData";
-import { formatLakhs } from "@/lib/format";
+import { formatINR, formatLakhs } from "@/lib/format";
 
 type PolicyWithOptionalCSR = DemoPolicy & {
   claim_settlement_ratio?: number | null;
@@ -51,6 +57,7 @@ export default function PolicyLibraryPage() {
   const [query, setQuery] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState<"score" | "benefits" | "flags" | "csr">("score");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/policies")
@@ -120,7 +127,11 @@ export default function PolicyLibraryPage() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search policies, insurer, UIN..."
+            placeholder={
+              cat === "all"
+                ? "Search 100+ policies, insurer, UIN..."
+                : `Search within ${activeCategoryLabel} policies...`
+            }
             className="w-full h-11 rounded-2xl bg-white/[0.08] border border-white/15 pl-10 pr-4 text-[13.5px] text-white placeholder:text-white/45 focus:outline-none focus:border-aqua"
           />
         </div>
@@ -275,62 +286,170 @@ export default function PolicyLibraryPage() {
             </button>
           </GlassCard>
         ) : (
-          filtered.map((policy) => (
-            <Link key={policy.id} href={`/policy/${policy.id}`} className="block">
-              <GlassCard dark className="p-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-12 h-12 rounded-2xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
-                    <img
-                      src={policy.icon_3d}
-                      alt=""
-                      className="w-10 h-10 object-contain"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="text-[15px] font-extrabold text-white truncate">
-                        {policy.display_name}
-                      </h3>
-                      {policy.source_url ? (
-                        <ExternalLink
-                          size={11}
-                          className="text-white/45 shrink-0"
+          filtered.map((policy) => {
+            const isOpen = expandedId === policy.id;
+            const details = isOpen ? getPolicyCoverageDetails(policy) : null;
+            return (
+              <GlassCard key={policy.id} dark className="p-3.5 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => setExpandedId(isOpen ? null : policy.id)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between gap-3 text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-12 h-12 rounded-2xl bg-white/[0.07] border border-white/10 flex items-center justify-center shrink-0">
+                      <img
+                        src={policy.icon_3d}
+                        alt=""
+                        className="w-10 h-10 object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <h3 className="text-[15px] font-extrabold text-white truncate">
+                          {policy.display_name}
+                        </h3>
+                        <ChevronDown
+                          size={15}
+                          className={`text-aqua-light shrink-0 transition-transform ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
                         />
-                      ) : null}
-                    </div>
-                    <p className="text-[11px] text-white/55 truncate mt-0.5">
-                      {policy.insurer}
-                    </p>
-                    <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                      <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] font-bold bg-white/10 text-white/90 border border-white/15 num">
-                        {formatLakhs(policy.default_sum_insured)}
-                      </span>
-                      <Chip variant="ben" dark sm icon>
-                        {policy.benefit_count}
-                      </Chip>
-                      <Chip variant="red" dark sm icon>
-                        {policy.red_flag_count}
-                      </Chip>
-                      <Chip variant="fine" dark sm>
-                        {policy.fine_print_count}
-                      </Chip>
-                      {typeof policy.claim_settlement_ratio === "number" ? (
-                        <Chip variant="ok" dark sm>
-                          CSR {policy.claim_settlement_ratio}%
+                      </div>
+                      <p className="text-[11px] text-white/55 truncate mt-0.5">
+                        {policy.insurer} · {policy.category.toUpperCase()}
+                      </p>
+                      <div className="flex items-center gap-1.5 mt-2 flex-wrap">
+                        <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] font-bold bg-white/10 text-white/90 border border-white/15 num">
+                          {formatLakhs(policy.default_sum_insured)}
+                        </span>
+                        <Chip variant="ben" dark sm icon>
+                          {policy.benefit_count}
                         </Chip>
-                      ) : null}
+                        <Chip variant="red" dark sm icon>
+                          {policy.red_flag_count}
+                        </Chip>
+                        <Chip variant="fine" dark sm>
+                          {policy.fine_print_count}
+                        </Chip>
+                        {typeof policy.claim_settlement_ratio === "number" ? (
+                          <Chip variant="ok" dark sm>
+                            CSR {policy.claim_settlement_ratio}%
+                          </Chip>
+                        ) : null}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ScoreRing
-                  score={policy.insuro_score}
-                  size={50}
-                  strokeWidth={5}
-                  dark
-                />
+                  <ScoreRing
+                    score={policy.insuro_score}
+                    size={50}
+                    strokeWidth={5}
+                    dark
+                  />
+                </button>
+
+                {isOpen && details ? (
+                  <div className="pt-3 border-t border-white/12 space-y-3 text-[12px]">
+                    <p className="text-white/85 leading-relaxed">{details.summary}</p>
+
+                    <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white/[0.05] border border-white/10 p-2.5">
+                      <div>
+                        <p className="text-[10px] font-bold uppercase text-white/50">
+                          Sum Insured
+                        </p>
+                        <p className="text-white font-bold mt-0.5">
+                          {details.sumInsuredOptions.join(" · ")}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold uppercase text-white/50">
+                          Starts from
+                        </p>
+                        <p className="num text-aqua-light font-extrabold mt-0.5">
+                          {formatINR(policy.premium_from)}/yr
+                        </p>
+                      </div>
+                      <div className="col-span-2 pt-1 border-t border-white/10">
+                        <p className="text-[10px] font-bold uppercase text-white/50">
+                          Room / Limit Rule
+                        </p>
+                        <p className="text-white/85 mt-0.5">{details.roomRentRule}</p>
+                      </div>
+                      <div className="col-span-2">
+                        <p className="text-[10px] font-bold uppercase text-white/50">
+                          Waiting &amp; Co-pay
+                        </p>
+                        <p className="text-white/85 mt-0.5">
+                          {details.waitingPeriod} · {details.copayRule}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#6EE7BE]">
+                        Full Coverage Included
+                      </p>
+                      {details.benefits.map((b, i) => (
+                        <div key={i} className="flex items-start gap-1.5 text-white/85">
+                          <Check size={13} className="text-[#6EE7BE] shrink-0 mt-0.5" />
+                          <span>{b}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#FF9A9A]">
+                        Watch-outs &amp; Exclusions
+                      </p>
+                      {details.exclusions.map((ex, i) => (
+                        <div key={i} className="flex items-start gap-1.5 text-white/80">
+                          <Flag size={12} className="text-[#FF9A9A] shrink-0 mt-0.5" />
+                          <span>{ex}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-white/60">
+                        Fine Print &amp; Claim Rules
+                      </p>
+                      {details.finePrint.map((fp, i) => (
+                        <div key={i} className="flex items-start gap-1.5 text-white/70">
+                          <FileText size={12} className="text-white/50 shrink-0 mt-0.5" />
+                          <span>{fp}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                      <div className="min-w-0">
+                        <p className="text-[10.5px] text-white/55 truncate">
+                          UIN: {policy.uin} · {policy.fetched_at}
+                        </p>
+                        {policy.source_url ? (
+                          <a
+                            href={policy.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-aqua-light hover:underline"
+                          >
+                            Official wording <ExternalLink size={10} />
+                          </a>
+                        ) : null}
+                      </div>
+                      <Link
+                        href={`/policy/${policy.id}`}
+                        className="btn-aqua h-9 px-3.5 rounded-xl text-[12px] font-extrabold inline-flex items-center gap-1 shrink-0"
+                      >
+                        Full X-ray <ArrowRight size={13} />
+                      </Link>
+                    </div>
+                  </div>
+                ) : null}
               </GlassCard>
-            </Link>
-          ))
+            );
+          })
         )}
       </div>
 

@@ -1,4 +1,5 @@
 import { DEMO_POLICIES, type DemoPolicy } from "./seedData";
+import { MORE_CATALOG } from "./catalogExtra";
 
 const EXTRA_CATALOG: DemoPolicy[] = [
   {
@@ -987,4 +988,8 @@ const EXTRA_CATALOG: DemoPolicy[] = [
   },
 ];
 
-export const ALL_SEED_POLICIES: DemoPolicy[] = [...DEMO_POLICIES, ...EXTRA_CATALOG];
+export const ALL_SEED_POLICIES: DemoPolicy[] = [
+  ...DEMO_POLICIES,
+  ...EXTRA_CATALOG,
+  ...MORE_CATALOG,
+];

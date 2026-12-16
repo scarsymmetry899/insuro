@@ -22,10 +22,10 @@ export async function POST(req: NextRequest) {
         "api-subscription-key": apiKey,
       },
       body: JSON.stringify({
-        inputs: [text.slice(0, 480)],
+        text: text.slice(0, 480),
         target_language_code: targetLanguageCode,
-        speaker: "anushka",
-        model: "bulbul:v2",
+        speaker: "priya",
+        model: "bulbul:v3",
       }),
     });
 
