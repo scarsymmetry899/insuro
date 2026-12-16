@@ -8,6 +8,7 @@ import { PhoneShell } from "@/components/ui/PhoneShell";
 import { ScreenHeader } from "@/components/ui/ScreenHeader";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
+import { addUploadedPolicyToSession } from "@/lib/user/session";
 
 const STEPS = [
   "Extracting text & page numbers...",
@@ -73,6 +74,7 @@ export default function IngestPolicyPage() {
       }
 
       if (data?.policy?.id) {
+        addUploadedPolicyToSession(data.policy.id);
         try {
           sessionStorage.setItem(`insuro_policy_${data.policy.id}`, JSON.stringify(data.policy));
         } catch {
